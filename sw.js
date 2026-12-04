@@ -1,6 +1,6 @@
 /* Funciona offline: guarda os arquivos do app e as fontes.
    Ao publicar uma versão nova, aumente VERSAO. */
-const VERSAO = 'calc-cg-v3';
+const VERSAO = 'calc-cg-v4';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -16,7 +16,8 @@ const ARQUIVOS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  // cache: 'reload' ignora o cache do navegador, para não guardar uma versão antiga
+  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -38,7 +39,7 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => { const copia = res.clone(); caches.open(VERSAO).then((c) => c.put('./index.html', copia)); return res; })
         .catch(() => caches.match('./index.html'))
     );
@@ -47,7 +48,7 @@ self.addEventListener('fetch', (e) => {
 
   e.respondWith(
     caches.open(VERSAO).then((c) => c.match(req).then((cache) => {
-      const rede = fetch(req).then((res) => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => cache);
+      const rede = fetch(fonte ? req : new Request(req, { cache: 'no-cache' })).then((res) => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => cache);
       return cache || rede;
     }))
   );
