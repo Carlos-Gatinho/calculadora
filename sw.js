@@ -1,13 +1,13 @@
 /* Funciona offline: guarda os arquivos do app e as fontes.
-   Ao publicar uma versão nova, aumente VERSAO. */
-const VERSAO = 'calc-cg-v4';
+   Ao publicar uma versão nova, aumente VERSAO aqui e o ?v= dos arquivos no index.html. */
+const VERSAO = 'calc-cg-v5';
 const ARQUIVOS = [
   './',
   './index.html',
-  './css/style.css',
-  './js/dados.js',
-  './js/config.js',
-  './js/app.js',
+  './css/style.css?v=5',
+  './js/dados.js?v=5',
+  './js/config.js?v=5',
+  './js/app.js?v=5',
   './manifest.webmanifest',
   './assets/logo-icone.png',
   './assets/logo-texto.png',

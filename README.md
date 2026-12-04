@@ -6,4 +6,4 @@ Site estático (HTML, CSS e JavaScript, sem build), instalável como app (PWA) e
 
 Para testar localmente: `python -m http.server 8080` nesta pasta e abrir http://localhost:8080.
 
-Ao publicar uma versão nova, aumente `VERSAO` em `sw.js` para os aparelhos baixarem a atualização.
+Ao publicar uma versão nova, aumente `VERSAO` em `sw.js` e o `?v=` dos arquivos no `index.html` para os aparelhos baixarem a atualização.
