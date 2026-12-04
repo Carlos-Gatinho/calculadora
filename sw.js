@@ -1,0 +1,54 @@
+/* Funciona offline: guarda os arquivos do app e as fontes.
+   Ao publicar uma versão nova, aumente VERSAO. */
+const VERSAO = 'calc-cg-v1';
+const ARQUIVOS = [
+  './',
+  './index.html',
+  './css/style.css',
+  './js/dados.js',
+  './js/config.js',
+  './js/app.js',
+  './manifest.webmanifest',
+  './assets/logo-icone.png',
+  './assets/logo-texto.png',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((chaves) => Promise.all(chaves.filter((k) => k !== VERSAO).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+// Página: tenta a rede primeiro (para pegar atualizações) e usa o cache sem internet.
+// Demais arquivos e fontes: responde do cache e atualiza em segundo plano.
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const fonte = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (url.origin !== location.origin && !fonte) return;
+
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req)
+        .then((res) => { const copia = res.clone(); caches.open(VERSAO).then((c) => c.put('./index.html', copia)); return res; })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.open(VERSAO).then((c) => c.match(req).then((cache) => {
+      const rede = fetch(req).then((res) => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => cache);
+      return cache || rede;
+    }))
+  );
+});
