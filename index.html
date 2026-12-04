@@ -16,223 +16,325 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <div class="wrap">
-    <header class="topo">
-      <div class="marca">
-        <img class="marca-icone" src="assets/logo-icone.png" alt="">
-        <div>
-          <img class="marca-nome" src="assets/logo-texto.png" alt="Carlos Gatinho">
-          <p class="eyebrow">Calculadora de precificação</p>
+
+    <!-- ===== Aba Trabalho ===== -->
+    <section class="tela" id="vTrabalho" aria-label="Trabalho">
+      <header class="topo">
+        <div class="marca">
+          <img class="marca-icone" src="assets/logo-icone.png" alt="">
+          <div>
+            <img class="marca-nome" src="assets/logo-texto.png" alt="Carlos Gatinho">
+            <p class="eyebrow">Calculadora de precificação</p>
+          </div>
         </div>
-      </div>
-      <div class="topo-dir">
-        <p class="meta-chip" id="metaChip"></p>
-        <a class="btn-icone" id="btnConfig" href="#config" aria-label="Configurações" title="Configurações">
+        <a class="btn-icone" href="#config" aria-label="Configurações" title="Configurações">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
         </a>
+      </header>
+
+      <div class="faixa-fixa">
+        <a class="faixa-preco" href="#preco" aria-label="Ver o preço">
+          <span class="fp-txt"><b id="fpTitulo"></b><small id="fpSub"></small></span>
+          <span class="fp-pill"><small>Preço final</small><b id="fpPreco"></b>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </a>
       </div>
-    </header>
 
-    <main class="grade" id="vCalc">
-      <!-- ===== Entradas ===== -->
-      <section class="col-entradas" aria-label="Dados do trabalho">
+      <div class="blocos">
+        <button type="button" class="linha-toque" id="btnLocal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span id="localTxt" class="lt-txt"></span>
+          <span class="lt-acao">Mudar</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
 
         <div class="bloco">
-          <h2 class="rotulo">Localização</h2>
-          <div class="linha3 loc">
-            <label class="campo"><span class="sr">País</span>
-              <select disabled><option>Brasil</option></select>
-            </label>
-            <label class="campo"><span class="sr">Estado</span>
-              <select id="estado"></select>
-            </label>
-            <label class="campo"><span class="sr">Porte da cidade</span>
-              <select id="porte"></select>
-            </label>
-          </div>
+          <div class="rotulo-linha"><h2 class="titulo-sec">Tipo de serviço</h2><span class="dica-sm so-cel">deslize para ver todos</span></div>
+          <div class="chips chips-rolam" id="servicos" role="radiogroup" aria-label="Tipo de serviço"></div>
         </div>
 
         <div class="bloco">
-          <h2 class="rotulo">Tipo de serviço</h2>
-          <div class="chips" id="servicos" role="radiogroup" aria-label="Tipo de serviço"></div>
-        </div>
-
-        <div class="bloco">
-          <h2 class="rotulo">Mídia</h2>
+          <h2 class="titulo-sec">Mídia</h2>
           <div class="seg" id="midia" role="radiogroup" aria-label="Mídia">
-            <button type="button" data-v="foto">Foto</button>
-            <button type="button" data-v="video">Vídeo</button>
-            <button type="button" data-v="ambos">Foto + Vídeo</button>
+            <button type="button" role="radio" data-v="foto">Foto</button>
+            <button type="button" role="radio" data-v="video">Vídeo</button>
+            <button type="button" role="radio" data-v="ambos">Foto + Vídeo</button>
           </div>
-          <div id="videoBox" hidden>
+          <div id="videoBox" class="bloco" hidden>
             <p class="dica">Entregas de vídeo (pode marcar mais de uma)</p>
             <div class="chips" id="videos"></div>
           </div>
         </div>
 
         <div class="bloco">
-          <h2 class="rotulo">Pacote</h2>
+          <h2 class="titulo-sec">Pacote</h2>
           <div class="pacotes" id="pacotes" role="radiogroup" aria-label="Pacote"></div>
         </div>
 
         <div class="bloco">
           <div class="rotulo-linha">
-            <h2 class="rotulo">Tempo de trabalho</h2>
-            <button type="button" class="link" id="restaurar">Restaurar padrão</button>
+            <h2 class="titulo-sec">Tempo de trabalho</h2>
+            <button type="button" class="link" id="restaurar">Voltar ao do pacote</button>
           </div>
-          <div class="sliders" id="tempos"></div>
+          <div class="cartao lista-passos" id="tempos"></div>
+          <p class="dica" id="tempoFixo"></p>
         </div>
 
         <div class="bloco">
-          <h2 class="rotulo">Deslocamento (Uber / 99, ida e volta)</h2>
+          <h2 class="titulo-sec">Deslocamento · Uber / 99</h2>
           <div class="cartao">
             <div class="slider-topo">
-              <label for="km">Distância de casa até o local (só ida)</label>
+              <label for="km">Distância de casa (só ida)</label>
               <output id="kmOut" class="valor-slider"></output>
             </div>
             <input type="range" id="km" min="0" max="40" step="1">
-            <div class="chips chips-sm" id="atalhos"></div>
+            <div class="chips chips-sm chips-linha" id="atalhos"></div>
+            <p class="aviso-caixa" id="avisoViagem" hidden></p>
+            <div class="linha-valor" id="deslLinha"><span id="deslTxt"></span><b id="deslVal"></b></div>
             <div class="toggles">
-              <label class="toggle"><input type="checkbox" id="noite"><span id="noiteRot">Volta após 22 h (+20%)</span></label>
+              <label class="toggle"><input type="checkbox" id="noite"><span id="noiteRot">Volta após 22 h</span></label>
               <label class="toggle"><input type="checkbox" id="viagem"><span>Modo viagem</span></label>
             </div>
-            <p class="aviso" id="avisoViagem" hidden>Acima de 25 km: considere o modo viagem.</p>
-            <div class="linha3" id="viagemBox" hidden>
-              <label class="campo"><span>Transporte ida e volta</span><input type="number" id="vTransp" min="0" step="10" inputmode="decimal" value="0"></label>
-              <label class="campo"><span>Alimentação</span><input type="number" id="vAlim" min="0" step="10" inputmode="decimal" value="0"></label>
-              <label class="campo"><span>Hospedagem</span><input type="number" id="vHosp" min="0" step="10" inputmode="decimal" value="0"></label>
+            <div id="viagemBox" class="bloco" hidden>
+              <div class="linha3 l3-fixo">
+                <label class="campo"><span>Transporte</span><input type="number" id="vTransp" min="0" step="10" inputmode="decimal" value="0"></label>
+                <label class="campo"><span>Alimentação</span><input type="number" id="vAlim" min="0" step="10" inputmode="decimal" value="0"></label>
+                <label class="campo"><span>Hospedagem</span><input type="number" id="vHosp" min="0" step="10" inputmode="decimal" value="0"></label>
+              </div>
+              <p class="dica">Transporte já de ida e volta: ônibus, barco, carro ou Uber intermunicipal.</p>
             </div>
           </div>
         </div>
 
         <div class="bloco">
-          <h2 class="rotulo">Margem de lucro</h2>
+          <h2 class="titulo-sec">Margem de lucro</h2>
           <div class="cartao">
             <div class="slider-topo">
-              <label for="margem">Percentual sobre os custos</label>
+              <label for="margem">Sobre os custos</label>
               <output id="margemOut" class="valor-slider"></output>
             </div>
             <input type="range" id="margem" min="0" max="80" step="5">
           </div>
         </div>
 
-        <details class="bloco recolhe">
-          <summary><span class="rotulo">Premissas</span><span class="resumo" id="premResumo"></span></summary>
-          <div class="cartao">
-            <div class="linha3">
-              <label class="campo"><span>Semestre</span>
-                <select id="semestre">
-                  <option value="auto">Pela data</option>
-                  <option value="s1">1º semestre</option>
-                  <option value="s2">2º semestre</option>
-                </select>
-              </label>
-              <label class="campo"><span id="horaRot">Sua hora (R$)</span><input type="number" id="horaValor" min="1" step="5" inputmode="decimal"></label>
-              <label class="campo"><span>Imposto (%)</span><input type="number" id="imposto" min="0" max="40" step="1" inputmode="decimal"></label>
-              <label class="campo"><span>Arredondar</span>
-                <select id="arredondar">
-                  <option value="10">Múltiplo de 10</option>
-                  <option value="50">Múltiplo de 50</option>
-                  <option value="final7">Terminado em 7</option>
-                </select>
-              </label>
-            </div>
-            <p class="dica">A hora de cada semestre também fica em Configurações.</p>
-          </div>
-        </details>
-      </section>
-
-      <!-- ===== Resultado ===== -->
-      <section class="col-resultado" aria-label="Resultado" aria-live="polite">
-        <div class="resultado">
-          <div class="kpi"><span class="kpi-rot">Custos</span><b class="kpi-val" id="rCusto"></b></div>
-          <div class="kpi"><span class="kpi-rot">Você recebe</span><b class="kpi-val" id="rRecebe"></b></div>
-          <div class="kpi kpi-final"><span class="kpi-rot">Preço final</span><b class="kpi-val" id="rPreco"></b></div>
-        </div>
-        <p class="aviso" id="avisoPiso" hidden></p>
-
-        <p class="hora-linha">Sua hora: <b id="iHora"></b> <span id="iHoraSub"></span></p>
-
-        <div class="cartao regua-box">
-          <div class="rotulo-linha">
-            <span class="rotulo">Mercado</span>
-            <span class="selo" id="selo"></span>
-          </div>
-          <p class="dica" id="reguaLocal"></p>
-          <div class="regua" id="regua">
-            <div class="regua-faixa" id="reguaFaixa"></div>
-            <div class="regua-marca" id="reguaMarca"></div>
-          </div>
-          <div class="regua-lim"><span id="reguaMin"></span><span id="reguaMax"></span></div>
-        </div>
-
-        <details class="cartao recolhe" open>
-          <summary><span class="rotulo">Composição do preço</span></summary>
-          <dl class="comp" id="composicao"></dl>
-        </details>
-
         <details class="cartao recolhe">
-          <summary><span class="rotulo">Pagamento</span><span class="resumo" id="pagResumo"></span></summary>
-          <div class="linha3">
-            <label class="campo"><span>Desconto no Pix (%)</span><input type="number" id="pix" min="0" max="20" step="1" inputmode="decimal"></label>
+          <summary><span class="titulo-sec">Premissas</span><span class="resumo" id="premResumo"></span></summary>
+          <div class="linha3 l3-2">
+            <label class="campo"><span>Semestre</span>
+              <select id="semestre">
+                <option value="auto">Pela data</option>
+                <option value="s1">1º semestre</option>
+                <option value="s2">2º semestre</option>
+              </select>
+            </label>
+            <label class="campo"><span id="horaRot">Sua hora (R$)</span><input type="number" id="horaValor" min="1" step="5" inputmode="decimal"></label>
+            <label class="campo"><span>Imposto (%)</span><input type="number" id="imposto" min="0" max="40" step="1" inputmode="decimal"></label>
+            <label class="campo"><span>Arredondar</span>
+              <select id="arredondar">
+                <option value="10">Múltiplo de 10</option>
+                <option value="50">Múltiplo de 50</option>
+                <option value="final7">Terminado em 7</option>
+              </select>
+            </label>
+          </div>
+          <p class="dica">A hora de cada semestre também fica em Configurações.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Aba Preço ===== -->
+    <section class="tela" id="vPreco" aria-label="Preço" hidden>
+      <header class="cab-tela">
+        <h1 class="titulo">Preço</h1>
+        <p class="dica" id="precoCtx"></p>
+      </header>
+
+      <div class="blocos" aria-live="polite">
+        <div class="hero">
+          <div class="rotulo-linha"><span class="hero-rot">Preço final</span><span class="selo" id="selo"></span></div>
+          <b class="hero-val" id="rPreco"></b>
+          <span class="hero-sub" id="rPagLinha"></span>
+          <span class="hero-piso" id="avisoPiso" hidden></span>
+        </div>
+
+        <div class="kpis">
+          <div class="cartao kpi"><span class="kpi-rot">Você recebe</span><b class="kpi-val" id="rRecebe"></b><span class="kpi-sub">mão de obra + margem</span></div>
+          <div class="cartao kpi"><span class="kpi-rot">Custos</span><b class="kpi-val" id="rCusto"></b><span class="kpi-sub">operação + imposto</span></div>
+        </div>
+
+        <div class="linha-hora">
+          <span class="lh-txt"><span>Sua hora neste trabalho</span><small id="iHoraSub"></small></span>
+          <span class="lh-val"><b id="iHora"></b><small id="iHoraPct"></small></span>
+        </div>
+
+        <div class="cartao">
+          <div class="rotulo-linha"><h2 class="titulo-sec">Mercado</h2><span class="dica-sm" id="reguaLocal"></span></div>
+          <div class="regua" id="regua">
+            <div class="regua-trilho"></div>
+            <div class="regua-faixa" id="reguaFaixa"></div>
+            <div class="regua-bolha" id="reguaBolha"></div>
+            <div class="regua-marca" id="reguaMarca"></div>
+            <span class="regua-lim" id="reguaMin"></span>
+            <span class="regua-lim" id="reguaMax"></span>
+          </div>
+          <p class="dica" id="reguaMsg"></p>
+        </div>
+
+        <div class="cartao comp-box">
+          <button type="button" class="comp-topo" id="compToggle" aria-expanded="false" aria-controls="composicao">
+            <span class="titulo-sec">Para onde vai cada real</span>
+            <span class="dica-sm" id="compAcao">Ver detalhes</span>
+            <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="comp-barra" id="compBarra" role="img"></div>
+          <div class="comp-legenda"><span id="compRecebe"></span><span id="compCusto"></span></div>
+          <dl class="comp" id="composicao" hidden></dl>
+        </div>
+
+        <a class="btn btn-largo" href="#orcamento">Montar orçamento</a>
+        <p class="rodape">Faixas de mercado e tarifa do Uber são estimativas de 04/12/2026 (Belém como base). Uber sempre no pior cenário: trânsito de pico e média entre econômico e Comfort.</p>
+      </div>
+    </section>
+
+    <!-- ===== Aba Orçamento ===== -->
+    <section class="tela" id="vOrcamento" aria-label="Orçamento" hidden>
+      <header class="cab-tela cab-linha">
+        <div><h1 class="titulo">Orçamento</h1><p class="dica" id="orcCtx"></p></div>
+        <b class="cab-preco" id="orcPreco"></b>
+      </header>
+
+      <div class="blocos">
+        <div class="cartao">
+          <h2 class="titulo-sec">Pagamento</h2>
+          <div class="linha3 l3-fixo">
+            <label class="campo"><span>Pix (desc. %)</span><input type="number" id="pix" min="0" max="20" step="1" inputmode="decimal"></label>
             <label class="campo"><span>Sinal (%)</span><input type="number" id="sinal" min="0" max="100" step="5" inputmode="decimal"></label>
-            <label class="campo"><span>Parcelas no cartão</span><select id="parcelas"></select></label>
+            <label class="campo"><span>Cartão</span><select id="parcelas"></select></label>
           </div>
           <dl class="comp" id="pagamento"></dl>
-          <p class="dica">Taxas do cartão são estimativas (3,5% + 1,5% por parcela). Ajuste quando souber as da sua maquininha.</p>
-        </details>
+          <p class="dica">Taxas do cartão são estimativas. Ajuste em Configurações quando souber as da sua maquininha.</p>
+        </div>
 
-        <details class="cartao recolhe" id="zapBox" open>
-          <summary><span class="rotulo">Texto para WhatsApp</span></summary>
-          <div class="linha3">
-            <label class="campo"><span>Nome do cliente</span><input type="text" id="cliente" placeholder="Ex.: Ana"></label>
-            <label class="campo"><span>Local</span><input type="text" id="local" placeholder="Ex.: Estação das Docas"></label>
+        <div class="cartao">
+          <h2 class="titulo-sec">Cliente</h2>
+          <label class="campo"><span>Nome</span><input type="text" id="cliente" placeholder="Ex.: Ana" autocomplete="off"></label>
+          <div class="linha-2-1">
+            <label class="campo"><span>Local</span><input type="text" id="local" placeholder="Ex.: Estação das Docas" autocomplete="off"></label>
             <label class="campo"><span>Validade (dias)</span><input type="number" id="validade" min="1" step="1" value="7" inputmode="numeric"></label>
           </div>
-          <textarea id="zap" rows="12" spellcheck="true"></textarea>
-          <div class="acoes">
-            <button type="button" class="btn" id="copiar">Copiar texto</button>
-            <button type="button" class="btn ghost" id="regerar">Gerar de novo</button>
-            <span class="status" id="zapStatus" role="status"></span>
-          </div>
-        </details>
+        </div>
 
-        <p class="rodape">Faixas de mercado e tarifa do Uber são estimativas de 04/12/2026 (Belém como base). Uber sempre no pior cenário: trânsito de pico e média entre econômico e Comfort.</p>
-      </section>
-    </main>
+        <div class="cartao">
+          <div class="rotulo-linha">
+            <h2 class="titulo-sec">Texto do WhatsApp</h2>
+            <a class="btn-pilula" href="#texto">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
+              Editar
+            </a>
+          </div>
+          <p class="zap-previa" id="zapPrevia"></p>
+          <p class="dica" id="zapEditadoAviso" hidden>Texto editado à mão. Mudanças no preço não entram até você usar Gerar de novo.</p>
+        </div>
+      </div>
+
+      <div class="acao-fixa" id="acaoCopiar">
+        <div class="toast" id="zapStatus" role="status" hidden></div>
+        <button type="button" class="btn btn-largo" id="copiar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+          Copiar orçamento
+        </button>
+        <div class="dois" id="depoisCopiar" hidden>
+          <button type="button" class="btn ghost" id="copiarDeNovo">Copiar de novo</button>
+          <a class="btn" id="abrirZap" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Editar texto ===== -->
+    <section class="tela tela-cheia" id="vTexto" aria-label="Texto do WhatsApp" hidden>
+      <header class="barra-volta">
+        <a class="btn-volta" href="#orcamento" aria-label="Voltar ao orçamento">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </a>
+        <h1 class="titulo-barra">Texto do WhatsApp</h1>
+        <button type="button" class="btn-pilula" id="regerar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+          Gerar de novo
+        </button>
+      </header>
+      <label class="dica" for="zap">Muda só este orçamento. Sem ícones nem emojis.</label>
+      <textarea id="zap" spellcheck="true"></textarea>
+      <button type="button" class="btn btn-largo" id="copiarTexto">Copiar texto</button>
+    </section>
 
     <!-- ===== Configurações ===== -->
-    <section id="vConfig" class="config" hidden aria-label="Configurações">
-      <div class="rotulo-linha">
-        <h1 class="titulo">Configurações</h1>
-        <a class="btn ghost" href="#">Voltar</a>
-      </div>
-      <p class="dica">Tudo fica salvo neste aparelho e muda o cálculo na hora.</p>
-      <div id="cfgSecoes" class="cfg-secoes"></div>
-      <div class="cartao">
-        <span class="rotulo">Backup</span>
-        <p class="dica">Exporte um arquivo para guardar ou passar as configurações do PC para o celular (e vice-versa).</p>
-        <div class="acoes">
-          <button type="button" class="btn" id="cfgExportar">Exportar backup</button>
-          <label class="btn ghost arquivo">Importar backup<input type="file" id="cfgImportar" accept="application/json,.json"></label>
-          <button type="button" class="btn ghost perigo" id="cfgRestaurar">Restaurar padrões</button>
+    <section class="tela tela-cheia" id="vConfig" aria-label="Configurações" hidden>
+      <header class="barra-volta">
+        <a class="btn-volta" href="#" id="cfgVolta" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </a>
+        <div class="titulo-pilha"><small id="cfgSobre" hidden>Configurações</small><h1 class="titulo-barra" id="cfgTitulo">Configurações</h1></div>
+      </header>
+
+      <div id="cfgInicio">
+        <p class="dica">Tudo fica salvo neste aparelho e muda o cálculo na hora.</p>
+        <nav class="cartao lista-nav" id="cfgLista" aria-label="Seções"></nav>
+        <div class="cartao">
+          <h2 class="titulo-sec">Backup</h2>
+          <p class="dica">Arquivo .json para passar as configurações do PC para o celular, e vice-versa.</p>
+          <div class="dois">
+            <button type="button" class="btn" id="cfgExportar">Exportar</button>
+            <label class="btn ghost arquivo">Importar<input type="file" id="cfgImportar" accept="application/json,.json"></label>
+          </div>
+          <button type="button" class="link perigo" id="cfgRestaurar">Restaurar padrões</button>
+          <span class="status" id="cfgStatus" role="status"></span>
         </div>
-        <span class="status" id="cfgStatus" role="status"></span>
       </div>
+
+      <div id="cfgSecao" hidden></div>
     </section>
   </div>
 
-  <!-- Barra fixa no celular -->
-  <div class="barra" id="barra">
-    <div><span class="kpi-rot">Preço final</span><b id="bPreco"></b></div>
-    <button type="button" class="btn" id="bCopiar">Copiar orçamento</button>
-  </div>
+  <!-- Folha de localização -->
+  <dialog class="folha" id="folhaLocal" aria-labelledby="folhaTitulo">
+    <div class="folha-alca" aria-hidden="true"></div>
+    <div class="folha-topo">
+      <div><h2 class="titulo" id="folhaTitulo">Localização</h2><p class="dica">Brasil · muda só a régua de mercado</p></div>
+      <button type="button" class="btn" id="folhaPronto">Pronto</button>
+    </div>
+    <h3 class="titulo-sec">Porte da cidade</h3>
+    <div class="portes" id="portes"></div>
+    <h3 class="titulo-sec">Estado</h3>
+    <label class="busca"><span class="sr">Buscar estado</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+      <input type="search" id="buscaUf" placeholder="Buscar estado" autocomplete="off">
+    </label>
+    <div class="ufs" id="ufs"></div>
+  </dialog>
 
-  <script src="js/dados.js?v=6"></script>
-  <script src="js/config.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <!-- Abas -->
+  <nav class="abas" id="abas" aria-label="Abas">
+    <a href="#" data-aba="trabalho">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      Trabalho
+    </a>
+    <a href="#preco" data-aba="preco">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>
+      Preço
+    </a>
+    <a href="#orcamento" data-aba="orcamento">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>
+      Orçamento
+    </a>
+  </nav>
+
+  <script src="js/dados.js?v=7"></script>
+  <script src="js/config.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

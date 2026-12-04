@@ -157,36 +157,40 @@
     return [r(faixa[0]), r(faixa[1])];
   }
 
+  /* ---------- Nomes ---------- */
+  const estadoNome = () => (REGIOES.flatMap((x) => x.estados).find((e) => e[0] === S.estado) || [, S.estado])[1];
+  const porteNome = () => (PORTES.find((p) => p.id === S.porte) || PORTES[0]).nome.split(' (')[0];
+  const MIDIA = { foto: 'foto', video: 'vídeo', ambos: 'foto + vídeo' };
+  const semestre = () => (periodo() === 's1' ? '1º' : '2º');
+
   /* ---------- Montagem da interface ---------- */
   function montaSelects() {
-    const est = $('estado');
-    est.innerHTML = REGIOES.map((r) => `<optgroup label="${r.nome}">${r.estados.map((e) => `<option value="${e[0]}">${e[1]}</option>`).join('')}</optgroup>`).join('');
-    $('porte').innerHTML = PORTES.map((p) => `<option value="${p.id}">${p.nome}</option>`).join('');
     const max = Math.max(1, Math.round(+C().pagamento.maxParcelas || 1));
     if (S.parcelas > max) S.parcelas = max;
     $('parcelas').innerHTML = Array.from({ length: max }, (_, k) => `<option value="${k + 1}">${k + 1}x</option>`).join('');
   }
 
   function montaServicos() {
-    $('servicos').innerHTML = SERVICOS.map((s) => `<button type="button" class="chip" role="radio" data-id="${s.id}">${s.nome}</button>`).join('');
-    $('videos').innerHTML = VIDEOS.map((v) => `<button type="button" class="chip" aria-pressed="false" data-id="${v.id}">${v.nome}</button>`).join('');
-    $('atalhos').innerHTML = C().atalhos.map((a) => { const km = +a.km || 0; return `<button type="button" class="chip" data-km="${km}" data-nome="${esc(a.nome)}">${esc(a.nome)} · ${km} km</button>`; }).join('');
+    $('servicos').innerHTML = SERVICOS.map((s) => `<button type="button" class="chip" role="radio" data-id="${s.id}">${esc(s.nome)}</button>`).join('');
+    $('videos').innerHTML = VIDEOS.map((v) => `<button type="button" class="chip" aria-pressed="false" data-id="${v.id}">${esc(v.nome)}</button>`).join('');
+    $('atalhos').innerHTML = C().atalhos.map((a) => { const km = +a.km || 0; return `<button type="button" class="chip" data-km="${km}" data-nome="${esc(a.nome)}">${esc(a.nome)} ${km}</button>`; }).join('');
   }
 
-  // Atendimento e entrega (0,5 h cada) entram na conta, mas não aparecem como slider.
+  // Atendimento e entrega entram na conta como tempo fixo, sem botão.
   const CAMPOS_TEMPO = [
     { k: 'captacao', nome: 'Captação', max: 12, step: 0.5 },
     { k: 'edFoto', nome: 'Edição de foto', max: 20, step: 0.5, foto: true },
     { k: 'edVideo', nome: 'Edição de vídeo', max: 40, step: 1, video: true },
   ];
+  const camposTempo = () => CAMPOS_TEMPO.filter((c) => (!c.foto || S.midia !== 'video') && (!c.video || S.midia !== 'foto'));
 
   function montaTempos() {
-    const temFoto = S.midia !== 'video', temVideo = S.midia !== 'foto';
-    const campos = CAMPOS_TEMPO.filter((c) => (!c.foto || temFoto) && (!c.video || temVideo));
-    $('tempos').innerHTML = campos.map((c) => `
-      <div class="cartao">
-        <div class="slider-topo"><label for="t-${c.k}">${c.nome}</label><output id="o-${c.k}" class="valor-slider"></output></div>
-        <input type="range" id="t-${c.k}" data-k="${c.k}" min="0" max="${c.max}" step="${c.step}">
+    $('tempos').innerHTML = camposTempo().map((c) => `
+      <div class="passo">
+        <span class="ps-nome" id="n-${c.k}">${c.nome}</span>
+        <button type="button" class="passo-btn" data-k="${c.k}" data-d="-1" aria-label="Menos ${c.step === 1 ? '1 hora' : '30 minutos'} de ${c.nome.toLowerCase()}">−</button>
+        <output id="o-${c.k}" aria-labelledby="n-${c.k}"></output>
+        <button type="button" class="passo-btn" data-k="${c.k}" data-d="1" aria-label="Mais ${c.step === 1 ? '1 hora' : '30 minutos'} de ${c.nome.toLowerCase()}">+</button>
       </div>`).join('');
   }
 
@@ -196,61 +200,78 @@
   }
 
   /* ---------- Render ---------- */
+  let compAberta = false;   // composição do preço: fechada por padrão
+  let copiado = false;
+
   function render() {
     const s = servico();
     const r = calcula(S.pacote);
-    const sem = periodo() === 's1' ? '1º' : '2º';
+    const sem = semestre();
+    const p = r.p;
+    const vidsCurtos = p.vids.map((v) => v.nome.split(' (')[0]).join(' + ');
 
-    // Topo
-    $('metaChip').innerHTML = `${sem} semestre · sua hora <b>${brl(r.hAlvo)}/h</b>`;
-    $('premResumo').textContent = `${brl(r.hAlvo)}/h · imposto ${S.imposto}%`;
+    // Faixa do preço (aba Trabalho)
+    $('fpTitulo').textContent = `${s.nome.split(' / ')[0]} · ${p.nome}${vidsCurtos ? ' + ' + vidsCurtos : ''}`;
+    $('fpSub').textContent = `${S.viagem ? 'viagem · ' : ''}${sem} semestre · sua hora ${brl(r.hAlvo)}`;
+    $('fpPreco').textContent = brl(r.preco);
+    $('localTxt').textContent = `${estadoNome()} · ${porteNome()}`;
+    $('premResumo').textContent = `${brl(r.hAlvo)}/h · imposto ${S.imposto}% · ${{ 10: 'múltiplo de 10', 50: 'múltiplo de 50', final7: 'final 7' }[S.arredondar] || ''}`;
 
     // Seleções
-    $('estado').value = S.estado;
-    $('porte').value = S.porte;
     document.querySelectorAll('#servicos .chip').forEach((b) => b.setAttribute('aria-checked', b.dataset.id === S.servico));
     document.querySelectorAll('#midia button').forEach((b) => b.setAttribute('aria-checked', b.dataset.v === S.midia));
     $('videoBox').hidden = S.midia === 'foto';
     document.querySelectorAll('#videos .chip').forEach((b) => b.setAttribute('aria-pressed', S.videos.includes(b.dataset.id)));
 
-    // Pacotes
+    // Pacotes (lista vertical, preço de cada um)
     $('pacotes').innerHTML = [0, 1, 2].map((i) => {
       const c = calcula(i);
-      const p = c.p;
+      const q = c.p;
       const partes = [];
-      if (p.cobertura) partes.push(`${fmtH(p.cobertura)} de cobertura`);
-      if (p.fotos) partes.push(p.cobertura ? `~${p.fotos} fotos` : `${p.fotos} fotos`);
-      if (!p.cobertura) partes.push(`${fmtH(p.tempos.captacao)} de ensaio`);
-      if (p.vids.length) partes.push(p.vids.map((v) => v.nome.split(' (')[0]).join(' + '));
+      if (q.cobertura) partes.push(`${fmtH(q.cobertura)} de cobertura`);
+      if (q.fotos) partes.push(q.cobertura ? `~${q.fotos} fotos` : `${q.fotos} fotos`);
+      if (q.vids.length) partes.push(q.vids.map((v) => v.nome.split(' (')[0]).join(' + '));
+      if (!q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de ensaio`);
       const ajustado = i === S.pacote && Object.keys(S.ajustes).length;
       return `<button type="button" class="pacote" role="radio" aria-checked="${i === S.pacote}" data-i="${i}">
-        <span class="p-nome">${p.nome}</span>
-        <span class="p-desc">${partes.join(' · ')}</span>
+        <span class="radio" aria-hidden="true"></span>
+        <span class="p-txt"><span class="p-nome">${q.nome}</span><span class="p-desc">${partes.join(' · ')}</span>${ajustado ? '<span class="p-ajuste">tempos ajustados</span>' : ''}</span>
         <span class="p-preco">${brl(c.preco)}</span>
-        ${ajustado ? '<span class="p-ajuste">tempos ajustados</span>' : ''}
       </button>`;
     }).join('');
 
     // Tempos
-    const t = r.p.tempos;
-    document.querySelectorAll('#tempos input[type=range]').forEach((el) => {
-      el.value = t[el.dataset.k];
-      $('o-' + el.dataset.k).textContent = fmtH(+el.value);
-      preencheSlider(el);
+    const t = p.tempos;
+    camposTempo().forEach((c) => {
+      $('o-' + c.k).textContent = fmtH(t[c.k]);
+      document.querySelector(`#tempos [data-k="${c.k}"][data-d="-1"]`).disabled = t[c.k] <= 0;
+      document.querySelector(`#tempos [data-k="${c.k}"][data-d="1"]`).disabled = t[c.k] >= c.max;
     });
     $('restaurar').hidden = !Object.keys(S.ajustes).length;
+    $('tempoFixo').textContent = `+ ${fmtH(t.fixo)} fixa de atendimento e entrega, já somada no preço.`;
 
     // Deslocamento
+    const d = r.desl;
     $('km').value = S.km; preencheSlider($('km'));
-    $('kmOut').textContent = S.viagem ? 'viagem' : `${S.km} km`;
+    $('kmOut').textContent = `${S.km} km`;
     $('noite').checked = S.noite;
     $('viagem').checked = S.viagem;
     $('viagemBox').hidden = !S.viagem;
     $('km').disabled = S.viagem;
-    $('avisoViagem').hidden = S.viagem || S.km <= C().uber.limiteViagem;
-    $('avisoViagem').textContent = `Acima de ${C().uber.limiteViagem} km: considere o modo viagem.`;
-    $('noiteRot').textContent = `Volta após 22 h (+${Math.round(C().uber.noite * 100)}%)`;
-    $('atalhos').hidden = !C().atalhos.length;
+    $('kmOut').classList.toggle('apagado', S.viagem);
+    const lim = C().uber.limiteViagem;
+    $('avisoViagem').hidden = !(S.km > lim);
+    $('avisoViagem').textContent = S.viagem
+      ? `Modo viagem: o Uber sai da conta e entram os valores abaixo.`
+      : `Acima de ${lim} km, fora da Grande Belém: considere o modo viagem.`;
+    $('noiteRot').textContent = `Volta após 22 h`;
+    $('noite').setAttribute('aria-label', `Volta após 22 h (+${Math.round(C().uber.noite * 100)}%)`);
+    $('noite').disabled = S.viagem;
+    if (d.viagem) { $('deslTxt').textContent = 'Viagem no custo'; }
+    else if (!S.km) { $('deslTxt').textContent = 'Sem deslocamento'; }
+    else { $('deslTxt').textContent = `Ida e volta, pico · ~${Math.round(d.minutos)} min cada${S.noite ? ' · volta +' + Math.round(C().uber.noite * 100) + '%' : ''}`; }
+    $('deslVal').textContent = brl(d.total);
+    $('atalhos').hidden = !C().atalhos.length || S.viagem;
     document.querySelectorAll('#atalhos .chip').forEach((b) => b.setAttribute('aria-pressed', !S.viagem && b.dataset.nome === S.atalho && +b.dataset.km === S.km));
 
     // Margem e premissas
@@ -259,80 +280,108 @@
     $('semestre').value = S.semestre;
     $('imposto').value = S.imposto;
     $('arredondar').value = S.arredondar;
-    $('horaRot').textContent = `Sua hora no ${sem} semestre (R$)`;
+    $('horaRot').textContent = `Sua hora (${sem} sem., R$)`;
     if (document.activeElement !== $('horaValor')) $('horaValor').value = r.hAlvo;
 
-    // Resultado
-    $('rCusto').textContent = brl(r.operacional + r.imposto);
-    $('rRecebe').textContent = brl(r.recebe);
+    // ===== Aba Preço =====
+    const pg = pagamento(r.preco);
+    $('precoCtx').textContent = `${s.nome} · ${p.nome} · ${MIDIA[S.midia]} · ${estadoNome()}, ${porteNome()}`;
     $('rPreco').textContent = brl(r.preco);
-    $('bPreco').textContent = brl(r.preco);
+    $('rPagLinha').textContent = `Pix à vista ${brl(pg.pix)}` + (S.parcelas > 1 ? ` · ou ${S.parcelas}x de ${brl(pg.parcela)} no cartão` : '');
     $('avisoPiso').hidden = !r.pisoAplicado;
-    $('avisoPiso').textContent = r.pisoAplicado ? `O cálculo deu ${brl(r.bruto)}; aplicado o piso de ${brl(C().piso)}.` : '';
+    $('avisoPiso').textContent = r.pisoAplicado ? `Subiu para o piso. O cálculo deu ${brl(r.bruto)}.` : '';
+    $('rRecebe').textContent = brl(r.recebe);
+    $('rCusto').textContent = brl(r.operacional + r.imposto);
 
-    // Indicadores
     const horaReal = r.horas ? r.recebe / r.horas : 0;
     $('iHora').textContent = brl(horaReal) + '/h';
     const hd = +C().horaDesign;
-    $('iHoraSub').textContent = hd ? `· ${num(horaReal / hd)}× a sua hora de design` : '';
+    $('iHoraSub').textContent = `base do ${sem} semestre: ${brl(r.hAlvo)}` + (hd ? ` · ${num(horaReal / hd)}× a hora de design` : '');
+    const pct = r.hAlvo ? Math.round((horaReal / r.hAlvo - 1) * 100) : 0;
+    $('iHoraPct').textContent = r.hAlvo ? `${pct >= 0 ? '+' : '−'}${Math.abs(pct)}%` : '';
+    $('iHoraPct').className = pct >= 0 ? 'mais' : 'menos';
 
     // Régua
     const faixa = faixaMercado();
-    const estadoNome = REGIOES.flatMap((x) => x.estados).find((e) => e[0] === S.estado)[1];
-    const porteNome = PORTES.find((p) => p.id === S.porte).nome.split(' (')[0];
-    const midiaNome = { foto: 'foto', video: 'vídeo', ambos: 'foto + vídeo' }[S.midia];
-    $('reguaLocal').textContent = `${s.nome} (${midiaNome}) · ${estadoNome} · ${porteNome}`;
+    $('reguaLocal').textContent = `${s.nome.split(' / ')[0]} (${MIDIA[S.midia]}) · ${estadoNome()} · ${porteNome()}`;
     const selo = $('selo');
+    const msg = $('reguaMsg');
     if (faixa) {
-      const topo = Math.max(faixa[1] * 1.35, r.preco * 1.08);
-      $('reguaFaixa').style.left = (faixa[0] / topo) * 100 + '%';
-      $('reguaFaixa').style.width = ((faixa[1] - faixa[0]) / topo) * 100 + '%';
-      $('reguaMarca').style.left = Math.min(100, (r.preco / topo) * 100) + '%';
-      $('reguaMin').textContent = `mín. ${brl(faixa[0])}`;
-      $('reguaMax').textContent = `máx. ${brl(faixa[1])}`;
-      const pos = r.preco < faixa[0] ? ['abaixo', 'Abaixo da faixa'] : r.preco > faixa[1] ? ['acima', 'Acima da faixa'] : ['ok', 'Dentro da faixa'];
-      selo.className = 'selo ' + pos[0];
-      selo.textContent = pos[1];
+      const topo = Math.max(faixa[1] * 1.25, r.preco * 1.1);
+      const pos = (v) => (v / topo) * 100;
+      const preso = (v) => Math.min(92, Math.max(8, v));
+      $('reguaFaixa').style.left = pos(faixa[0]) + '%';
+      $('reguaFaixa').style.width = (pos(faixa[1]) - pos(faixa[0])) + '%';
+      $('reguaMarca').style.left = Math.min(98, pos(r.preco)) + '%';
+      $('reguaBolha').style.left = preso(pos(r.preco)) + '%';
+      $('reguaBolha').textContent = brl(r.preco);
+      $('reguaMin').style.left = preso(pos(faixa[0])) + '%';
+      $('reguaMax').style.left = preso(pos(faixa[1])) + '%';
+      $('reguaMin').textContent = faixa[0].toLocaleString('pt-BR');
+      $('reguaMax').textContent = faixa[1].toLocaleString('pt-BR');
+      const est = r.preco < faixa[0] ? 'abaixo' : r.preco > faixa[1] ? 'acima' : 'ok';
+      selo.className = 'selo ' + est;
+      selo.textContent = { abaixo: 'Abaixo da faixa', acima: 'Acima da faixa', ok: 'Dentro da faixa' }[est];
+      msg.className = 'dica' + (est === 'ok' ? '' : ' regua-msg-' + est);
+      msg.textContent = est === 'abaixo' ? `${brl(faixa[0] - r.preco)} abaixo do mínimo de ${estadoNome()}, ${porteNome().toLowerCase()}.`
+        : est === 'acima' ? `${brl(r.preco - faixa[1])} acima do máximo. Vale explicar no texto o que está incluso.`
+        : 'Faixa com Belém como base, estimativa de 04/12/2026.';
       $('regua').hidden = false;
     } else {
-      selo.className = 'selo'; selo.textContent = 'Escolha uma entrega de vídeo';
-      $('regua').hidden = true; $('reguaMin').textContent = ''; $('reguaMax').textContent = '';
+      selo.className = 'selo vazio'; selo.textContent = 'Sem faixa';
+      msg.className = 'dica'; msg.textContent = 'Escolha uma entrega de vídeo para ver a faixa de mercado.';
+      $('regua').hidden = true;
     }
 
-    // Composição
-    const d = r.desl;
-    const deslTxt = d.viagem ? 'Viagem <small>transporte, alimentação e hospedagem</small>'
-      : `Uber / 99 ida e volta <small>${S.km} km, ~${Math.round(d.minutos)} min por trecho${S.noite ? ', volta noturna' : ''}</small>`;
+    // Composição: barra colorida + lista (recolhida por padrão)
     const n = C().trabalhosMes;
     const nomes = (lista) => esc(lista.map((x) => String(x.nome ?? '').split(' (')[0]).join(', '));
+    const margemVal = r.pisoAplicado ? r.lucro : r.preco - r.custo - r.imposto;
     const linhas = [
-      [`Mão de obra <small>${fmtH(r.horas)} × ${brl(r.hAlvo)}/h, inclui ${fmtH(r.p.tempos.fixo)} de atendimento e entrega</small>`, r.mao],
-      [deslTxt, d.total],
-      [`Custos fixos <small>${nomes(C().fixos)} ÷ ${n} trabalhos</small>`, r.fixos],
-      [`Depreciação <small>${nomes(C().equipamentos.filter((e) => e.valor))} ÷ ${n}</small>`, r.dep],
-      [`Fundo de equipamentos <small>${nomes(C().compras)} ÷ ${n}</small>`, r.fundo],
-      // o arredondamento fica dentro da margem; só o ajuste ao piso aparece à parte
-      [`Margem de lucro <small>${S.margem}% sobre o custo</small>`, r.pisoAplicado ? r.lucro : r.preco - r.custo - r.imposto],
-      [`Imposto <small>${S.imposto}% do preço</small>`, r.imposto],
+      ['mao', `Mão de obra <small>${fmtH(r.horas)} × ${brl(r.hAlvo)}, com ${fmtH(p.tempos.fixo)} de atendimento e entrega</small>`, r.mao],
+      ['margem', `Margem de lucro <small>${S.margem}% sobre o custo, com o arredondamento</small>`, margemVal],
+      ['desl', d.viagem ? 'Viagem <small>transporte, alimentação e hospedagem</small>'
+        : `Uber / 99 ida e volta <small>${S.km} km, pico, ~${Math.round(d.minutos)} min por trecho${S.noite ? ', volta noturna' : ''}</small>`, d.total],
+      ['fixos', `Custos fixos <small>${nomes(C().fixos)} ÷ ${n} trabalhos</small>`, r.fixos],
+      ['dep', `Depreciação <small>${nomes(C().equipamentos.filter((e) => e.valor))} ÷ ${n}</small>`, r.dep],
+      ['fundo', `Fundo de equipamentos <small>${nomes(C().compras)} ÷ ${n}</small>`, r.fundo],
+      ['imposto', `Imposto <small>${S.imposto}% do preço</small>`, r.imposto],
     ];
-    if (r.pisoAplicado) linhas.push([`Ajuste para o piso <small>mínimo de ${brl(C().piso)}</small>`, r.preco - (r.custo + r.lucro + r.imposto)]);
-    $('composicao').innerHTML = linhas.map(([a, v]) => `<dt>${a}</dt><dd>${brl(v)}</dd>`).join('')
+    if (r.pisoAplicado) linhas.push(['piso', `Ajuste para o piso <small>mínimo de ${brl(C().piso)}</small>`, r.preco - (r.custo + r.lucro + r.imposto)]);
+    $('composicao').innerHTML = linhas.map(([k, a, v]) => `<dt><span class="amostra cor-${k}"></span><span>${a}</span></dt><dd>${brl(v)}</dd>`).join('')
       + `<dt class="total">Preço final</dt><dd class="total">${brl(r.preco)}</dd>`;
+    const barra = $('compBarra');
+    barra.innerHTML = linhas.filter(([, , v]) => v > 0.5).map(([k]) => `<span class="cor-${k}"></span>`).join('');
+    const vis = linhas.filter(([, , v]) => v > 0.5);
+    [...barra.children].forEach((el, i) => { el.style.flex = `${vis[i][2]} 1 0`; });
+    const pRec = r.preco ? Math.round((r.recebe / r.preco) * 100) : 0;
+    $('compRecebe').textContent = `Você recebe ${pRec}%`;
+    $('compCusto').textContent = `Custos e imposto ${100 - pRec}%`;
+    barra.setAttribute('aria-label', `Você recebe ${brl(r.recebe)} de ${brl(r.preco)}; custos e imposto ${brl(r.operacional + r.imposto)}`);
+    $('composicao').hidden = !compAberta;
+    $('compToggle').setAttribute('aria-expanded', compAberta);
+    $('compAcao').textContent = compAberta ? 'Fechar' : 'Ver detalhes';
 
-    // Pagamento
-    const pg = pagamento(r.preco);
-    $('pix').value = S.pix; $('sinal').value = S.sinal; $('parcelas').value = S.parcelas;
+    // ===== Aba Orçamento =====
+    $('orcCtx').textContent = `${s.nome.split(' / ')[0]} · ${p.nome}${vidsCurtos ? ' + ' + vidsCurtos : ''}`;
+    $('orcPreco').textContent = brl(r.preco);
+    if (document.activeElement !== $('pix')) $('pix').value = S.pix;
+    if (document.activeElement !== $('sinal')) $('sinal').value = S.sinal;
+    $('parcelas').value = S.parcelas;
     $('pagamento').innerHTML = [
       ['Pix à vista', brl(pg.pix)],
-      [`Sinal (${S.sinal}%)`, brl(pg.sinal)],
-      ['Restante', brl(r.preco - pg.sinal)],
-      [`Cartão ${S.parcelas}x <small>taxa repassada: ${num(pg.taxa * 100)}%</small>`, `${S.parcelas}x ${brl(pg.parcela)} <small>(${brl(pg.total)})</small>`],
-    ].map(([a, v]) => `<dt>${a}</dt><dd>${v}</dd>`).join('');
-    $('pagResumo').textContent = `Pix ${brl(pg.pix)} · ${S.parcelas}x ${brl(pg.parcela)}`;
+      [`Sinal ${S.sinal}% · restante no dia`, `${brl(pg.sinal)} + ${brl(r.preco - pg.sinal)}`],
+      [S.parcelas > 1 ? `Cartão em ${S.parcelas}x <small>taxa de ${num(pg.taxa * 100)}% repassada · total ${brl(pg.total)}</small>` : `Cartão à vista <small>taxa de ${num(pg.taxa * 100)}% repassada</small>`,
+        S.parcelas > 1 ? `${S.parcelas}x ${brl(pg.parcela)}` : brl(pg.total)],
+    ].map(([a, v]) => `<dt><span>${a}</span></dt><dd>${v}</dd>`).join('');
 
-    // WhatsApp
-    $('cliente').value = S.cliente; $('local').value = S.local; $('validade').value = S.validade;
+    if (document.activeElement !== $('cliente')) $('cliente').value = S.cliente;
+    if (document.activeElement !== $('local')) $('local').value = S.local;
+    if (document.activeElement !== $('validade')) $('validade').value = S.validade;
     if (!zapEditado) $('zap').value = textoZap(r, pg);
+    $('zapPrevia').textContent = $('zap').value;
+    $('zapEditadoAviso').hidden = !zapEditado;
+    mostraCopiado();
 
     salvar();
   }
@@ -376,16 +425,86 @@
     return L.join('\n');
   }
 
+  /* ---------- Copiar e WhatsApp ---------- */
+  function mostraCopiado() {
+    $('copiar').hidden = copiado;
+    $('depoisCopiar').hidden = !copiado;
+    if (!copiado) $('zapStatus').hidden = true;
+  }
+
+  async function copiar() {
+    const txt = $('zap').value;
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+      const ta = $('zap');
+      const tela = $('vTexto').hidden;
+      if (tela) $('vTexto').hidden = false;
+      ta.focus(); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      if (tela) $('vTexto').hidden = true;
+    }
+    const st = $('zapStatus');
+    st.hidden = false;
+    st.classList.toggle('erro', !ok);
+    st.textContent = ok
+      ? `Texto copiado. Cole na conversa ${S.cliente ? 'com ' + S.cliente : 'do cliente'}.`
+      : 'Não deu para copiar. Abra Editar, selecione o texto e copie.';
+    copiado = ok;
+    $('abrirZap').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+    mostraCopiado();
+    if (location.hash === '#texto') location.hash = '#orcamento';
+  }
+
+  /* ---------- Folha de localização ---------- */
+  const CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  const fmtFator = (f) => f.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function renderFolha() {
+    $('portes').innerHTML = PORTES.map((p) => {
+      const [nome, sub] = p.nome.replace(')', '').split(' (');
+      return `<button type="button" class="porte" role="radio" aria-checked="${p.id === S.porte}" data-porte="${p.id}">${nome}<small>${sub || 'régua × ' + fmtFator(p.fator)}</small></button>`;
+    }).join('');
+    const busca = $('buscaUf').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const casa = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(busca);
+    $('ufs').innerHTML = REGIOES.map((r) => {
+      const ufs = r.estados.filter((e) => !busca || casa(e[1]) || casa(e[0]));
+      if (!ufs.length) return '';
+      return `<p class="reg">${r.nome} · régua × ${fmtFator(r.fator)}</p>` + ufs.map((e) =>
+        `<button type="button" class="uf" role="radio" aria-checked="${e[0] === S.estado}" data-uf="${e[0]}"><span>${e[1]}${e[2] ? ` <small class="dica-sm">× ${fmtFator(e[2])}</small>` : ''}</span>${CHECK}</button>`).join('');
+    }).join('') || '<p class="dica">Nenhum estado com esse nome.</p>';
+  }
+
+  function abreFolha() {
+    $('buscaUf').value = '';
+    renderFolha();
+    const dlg = $('folhaLocal');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  const fechaFolha = () => { const dlg = $('folhaLocal'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+
   /* ---------- Eventos ---------- */
   function muda(fn, resetaAjustes = false) {
     fn();
     if (resetaAjustes) S.ajustes = {};
+    copiado = false;
     render();
   }
 
   function liga() {
-    $('estado').addEventListener('change', (e) => muda(() => { S.estado = e.target.value; }));
-    $('porte').addEventListener('change', (e) => muda(() => { S.porte = e.target.value; }));
+    $('btnLocal').addEventListener('click', abreFolha);
+    $('folhaPronto').addEventListener('click', fechaFolha);
+    $('folhaLocal').addEventListener('click', (e) => {
+      const dlg = $('folhaLocal');
+      if (e.target === dlg) {
+        const b = dlg.getBoundingClientRect();
+        if (e.clientY < b.top || e.clientY > b.bottom || e.clientX < b.left || e.clientX > b.right) fechaFolha();
+      }
+      const po = e.target.closest('[data-porte]');
+      if (po) { muda(() => { S.porte = po.dataset.porte; }); renderFolha(); return; }
+      const uf = e.target.closest('[data-uf]');
+      if (uf) { muda(() => { S.estado = uf.dataset.uf; }); renderFolha(); }
+    });
+    $('buscaUf').addEventListener('input', renderFolha);
 
     $('servicos').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return;
@@ -393,8 +512,10 @@
     });
     $('midia').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      muda(() => { S.midia = b.dataset.v; if (S.midia !== 'foto' && !S.videos.length) S.videos = ['reels']; }, true);
-      montaTempos(); render();
+      S.midia = b.dataset.v;
+      if (S.midia !== 'foto' && !S.videos.length) S.videos = ['reels'];
+      montaTempos();
+      muda(() => {}, true);
     });
     $('videos').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return;
@@ -408,9 +529,14 @@
       if (+b.dataset.i === S.pacote) return;
       muda(() => { S.pacote = +b.dataset.i; }, true);
     });
-    $('tempos').addEventListener('input', (e) => {
-      if (!e.target.dataset.k) return;
-      muda(() => { S.ajustes = { ...S.ajustes, [e.target.dataset.k]: +e.target.value }; });
+    $('tempos').addEventListener('click', (e) => {
+      const b = e.target.closest('.passo-btn'); if (!b) return;
+      const c = CAMPOS_TEMPO.find((x) => x.k === b.dataset.k);
+      const atual = pacoteEfetivo(S.pacote).tempos[c.k];
+      // arredonda para o passo antes de somar (ex.: 1h15 vira 1h30 ou 1h)
+      const base = +b.dataset.d > 0 ? Math.floor(atual / c.step + 1e-9) * c.step : Math.ceil(atual / c.step - 1e-9) * c.step;
+      const novo = Math.min(c.max, Math.max(0, base + c.step * +b.dataset.d));
+      muda(() => { S.ajustes = { ...S.ajustes, [c.k]: novo }; });
     });
     $('restaurar').addEventListener('click', () => muda(() => {}, true));
 
@@ -432,40 +558,38 @@
       if (Number.isFinite(v) && v > 0) Config.grava(`hora.${periodo()}`, v);
     });
 
+    $('compToggle').addEventListener('click', () => { compAberta = !compAberta; render(); });
+
     $('pix').addEventListener('input', (e) => muda(() => { S.pix = Math.min(20, Math.max(0, +e.target.value || 0)); }));
     $('sinal').addEventListener('input', (e) => muda(() => { S.sinal = Math.min(100, Math.max(0, +e.target.value || 0)); }));
     $('parcelas').addEventListener('change', (e) => muda(() => { S.parcelas = +e.target.value; }));
 
     ['cliente', 'local'].forEach((id) => $(id).addEventListener('input', (e) => { zapEditado = false; muda(() => { S[id] = e.target.value.trim(); }); }));
     $('validade').addEventListener('input', (e) => { zapEditado = false; muda(() => { S.validade = Math.max(1, +e.target.value || 7); }); });
-    $('zap').addEventListener('input', () => { zapEditado = true; });
-    $('regerar').addEventListener('click', () => { zapEditado = false; render(); });
+    $('zap').addEventListener('input', () => { zapEditado = true; copiado = false; $('zapPrevia').textContent = $('zap').value; $('zapEditadoAviso').hidden = false; mostraCopiado(); });
+    $('regerar').addEventListener('click', () => { zapEditado = false; copiado = false; render(); });
     $('copiar').addEventListener('click', copiar);
-    $('bCopiar').addEventListener('click', copiar);
+    $('copiarDeNovo').addEventListener('click', copiar);
+    $('copiarTexto').addEventListener('click', copiar);
   }
 
-  async function copiar() {
-    const txt = $('zap').value;
-    let ok = false;
-    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
-      const ta = $('zap'); ta.focus(); ta.select();
-      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
-    }
-    $('zapStatus').textContent = ok ? 'Copiado. É só colar no WhatsApp.' : 'Não deu para copiar: selecione o texto e copie.';
-    const b = $('bCopiar'); const orig = b.textContent;
-    b.textContent = ok ? 'Copiado' : 'Falhou';
-    setTimeout(() => { b.textContent = orig; $('zapStatus').textContent = ''; }, 2500);
-  }
-
-  /* ---------- Telas ---------- */
+  /* ---------- Telas (abas e telas cheias) ---------- */
+  const TELAS = { trabalho: 'vTrabalho', preco: 'vPreco', orcamento: 'vOrcamento', texto: 'vTexto', config: 'vConfig' };
+  let telaAtual = null;
   function rota() {
-    const cfg = location.hash === '#config';
-    $('vCalc').hidden = cfg;
-    $('vConfig').hidden = !cfg;
-    $('barra').hidden = cfg;
-    $('btnConfig').hidden = cfg;
-    if (cfg) TelaConfig.render();
-    window.scrollTo(0, 0);
+    const h = location.hash.replace('#', '');
+    const [nome, sub] = h.split('/');
+    const tela = TELAS[nome] ? nome : 'trabalho';
+    Object.entries(TELAS).forEach(([k, id]) => { $(id).hidden = k !== tela; });
+    const cheia = tela === 'texto' || tela === 'config';
+    document.body.classList.toggle('sem-abas', cheia);
+    document.querySelectorAll('#abas a').forEach((a) => {
+      if (a.dataset.aba === tela) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (tela === 'config') TelaConfig.mostra(sub || null);
+    if (tela !== 'orcamento' && tela !== 'texto') { copiado = false; mostraCopiado(); }
+    if (tela !== telaAtual || tela === 'config') window.scrollTo(0, 0);
+    telaAtual = tela;
   }
 
   /* ---------- Início ---------- */
