@@ -22,6 +22,8 @@
 
   /* ---------- Formatação ---------- */
   const brl = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  // escapa textos vindos das Configurações ou de um backup antes de ir para o HTML
+  const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const num = (v, d = 1) => v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: d });
   const fmtH = (h) => {
     if (h <= 0) return '0h';
@@ -168,7 +170,7 @@
   function montaServicos() {
     $('servicos').innerHTML = SERVICOS.map((s) => `<button type="button" class="chip" role="radio" data-id="${s.id}">${s.nome}</button>`).join('');
     $('videos').innerHTML = VIDEOS.map((v) => `<button type="button" class="chip" aria-pressed="false" data-id="${v.id}">${v.nome}</button>`).join('');
-    $('atalhos').innerHTML = C().atalhos.map((a) => `<button type="button" class="chip" data-km="${a.km}" data-nome="${a.nome}">${a.nome} · ${a.km} km</button>`).join('');
+    $('atalhos').innerHTML = C().atalhos.map((a) => { const km = +a.km || 0; return `<button type="button" class="chip" data-km="${km}" data-nome="${esc(a.nome)}">${esc(a.nome)} · ${km} km</button>`; }).join('');
   }
 
   // Atendimento e entrega (0,5 h cada) entram na conta, mas não aparecem como slider.
@@ -302,7 +304,7 @@
     const deslTxt = d.viagem ? 'Viagem <small>transporte, alimentação e hospedagem</small>'
       : `Uber / 99 ida e volta <small>${S.km} km, ~${Math.round(d.minutos)} min por trecho${S.noite ? ', volta noturna' : ''}</small>`;
     const n = C().trabalhosMes;
-    const nomes = (lista) => lista.map((x) => x.nome.split(' (')[0]).join(', ');
+    const nomes = (lista) => esc(lista.map((x) => String(x.nome ?? '').split(' (')[0]).join(', '));
     const linhas = [
       [`Mão de obra <small>${fmtH(r.horas)} × ${brl(r.hAlvo)}/h, inclui ${fmtH(r.p.tempos.fixo)} de atendimento e entrega</small>`, r.mao],
       [deslTxt, d.total],
@@ -476,4 +478,9 @@
   Config.on(() => { montaSelects(); montaServicos(); render(); });
   window.addEventListener('hashchange', rota);
   rota();
+
+  // app instalável e offline
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 })();
