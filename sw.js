@@ -1,6 +1,6 @@
 /* Funciona offline: guarda os arquivos do app e as fontes.
    Ao publicar uma versão nova, aumente VERSAO. */
-const VERSAO = 'calc-cg-v1';
+const VERSAO = 'calc-cg-v2';
 const ARQUIVOS = [
   './',
   './index.html',

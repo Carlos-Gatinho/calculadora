@@ -22,16 +22,16 @@ const PADRAO = {
   equipamentos: [
     { nome: 'Canon R8', valor: 10054, vidaMeses: 48 },
     { nome: 'Baterias (2)', valor: 890.46, vidaMeses: 24 },
-    { nome: 'Lente 24-105', valor: null, vidaMeses: 72 },
-    { nome: 'Cartão Lexar V60 128 GB', valor: null, vidaMeses: 36 },
-    { nome: 'Luz Colbor 220R', valor: null, vidaMeses: 48 },
+    { nome: 'Lente 24-105 (usada)', valor: 4000, vidaMeses: 72 },
+    { nome: 'Cartão Lexar V60 128 GB', valor: 480, vidaMeses: 36 },   // preço de reposição (pago 270 em 2025)
+    { nome: 'Luz Colbor 220R', valor: 2049, vidaMeses: 48 },          // comprada em 11/10/2025
   ],
 
   // Fundo para compras planejadas: valor ÷ meses até a compra
   compras: [
     { nome: 'Tablet Lenovo Tab Pro Gen 2', valor: 3000, meses: 12 },
     { nome: 'SSD 1 TB', valor: 500, meses: 12 },
-    { nome: '2º cartão Lexar V60', valor: 250, meses: 6 },
+    { nome: '2º cartão Lexar V60', valor: 480, meses: 6 },
     { nome: 'Rádio flash Godox', valor: 400, meses: 12 },
   ],
 
