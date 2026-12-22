@@ -5,7 +5,7 @@
 
   const $ = (id) => document.getElementById(id);
   // versão que está mesmo rodando: vem do ?v= deste arquivo, sem outro número para manter
-  const VERSAO_APP = +(new URL(document.currentScript.src).searchParams.get('v')) || 0;
+  const VERSAO_APP = new URL(document.currentScript.src).searchParams.get('v') || '0.0.0';
   const CHAVE = 'calc-cg-v1';
 
   /* ---------- Estado ---------- */
@@ -600,6 +600,13 @@
   }
 
   /* ---------- Versão ---------- */
+  // SemVer: compara MAIOR, MENOR e CORREÇÃO como números (2.1.10 é mais nova que 2.1.9)
+  function maisNova(a, b) {
+    const x = a.split('.').map(Number), y = b.split('.').map(Number);
+    const i = [0, 1, 2].find((k) => x[k] !== y[k]);
+    return i !== undefined && x[i] > y[i];
+  }
+
   // Compara a versão aberta com a publicada (lida do sw.js, sem passar pelo cache).
   async function confereVersao() {
     const msg = $('versaoMsg');
@@ -607,9 +614,9 @@
     $('versaoAtualizar').hidden = true;
     try {
       const res = await fetch('sw.js', { cache: 'no-store' });
-      const site = res.ok && +((await res.text()).match(/calc-cg-v(\d+)/) || [])[1];
+      const site = res.ok && ((await res.text()).match(/calc-cg-(\d+\.\d+\.\d+)/) || [])[1];
       if (!site) throw new Error('sem versão');
-      const antiga = site > VERSAO_APP;
+      const antiga = maisNova(site, VERSAO_APP);
       msg.textContent = antiga ? `Há uma versão mais nova no site: ${site}.` : 'Você está na versão mais nova.';
       $('versaoAtualizar').hidden = !antiga;
     } catch (e) {
