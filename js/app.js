@@ -17,6 +17,22 @@
   };
   let S = { ...inicial };
   try { S = { ...inicial, ...JSON.parse(localStorage.getItem(CHAVE) || '{}') }; } catch (e) { /* estado novo */ }
+  // até a v7 a captação ajustada em foto + vídeo já vinha multiplicada por 1,5
+  if (!S.base && S.midia === 'ambos') S.ajustes = {};
+
+  // Quando um padrão muda nas Configurações (ou num backup), ele passa a valer no trabalho atual.
+  // S.base guarda os últimos padrões vistos; sem ela (até a v7), compara com os de fábrica.
+  const padroes = (c) => ({
+    margem: c.margem, imposto: c.imposto, arredondar: String(c.arredondar),
+    pix: c.pagamento.pixDesconto, sinal: c.pagamento.sinal,
+  });
+  function sincronizaPadroes() {
+    const novo = padroes(C());
+    const antes = S.base || padroes(PADRAO);
+    Object.keys(novo).forEach((k) => { if (novo[k] !== antes[k]) S[k] = novo[k]; });
+    S.base = novo;
+  }
+  sincronizaPadroes();
   let zapEditado = false;
   const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) { /* sem armazenamento */ } };
 
@@ -65,7 +81,6 @@
       edFoto = captacao * (s.edicaoPorHora || 1);
     }
     if (!temFoto) { fotos = 0; edFoto = 0; }
-    if (temFoto && temVideo) captacao *= FOTO_VIDEO_CAPTACAO;
     const edVideo = vids.reduce((t, v) => t + v.edicao, 0);
     return {
       nome, fotos, cobertura: s.tipo === 'evento' ? s.cobertura[i] : null, vids,
@@ -107,10 +122,18 @@
     return Math.ceil(v / m) * m;
   }
 
+  // Menor preço cheio que, já com o desconto do Pix, ainda respeita o piso.
+  function precoMinimo() {
+    const piso = +C().piso || 0;
+    return S.pix > 0 ? arredonda(piso / (1 - S.pix / 100)) : piso;
+  }
+
   function calcula(i) {
     const p = pacoteEfetivo(i);
     const t = p.tempos;
-    const horas = t.fixo + t.captacao + t.edFoto + t.edVideo;
+    // foto + vídeo sozinho: a captação pesa mais no preço, mas o cliente vê a duração real
+    const captacao = t.captacao * (S.midia === 'ambos' ? FOTO_VIDEO_CAPTACAO : 1);
+    const horas = t.fixo + captacao + t.edFoto + t.edVideo;
     const hAlvo = horaAlvo();
     const mao = horas * hAlvo;
     const desl = deslocamento();
@@ -124,7 +147,7 @@
     const imp = S.imposto / 100;
     const bruto = (custo + lucro) / (1 - imp);
     let preco = arredonda(bruto);
-    const piso = +C().piso || 0;
+    const piso = precoMinimo();
     const pisoAplicado = preco < piso;
     if (pisoAplicado) preco = piso;
     const imposto = preco * imp;
@@ -228,7 +251,7 @@
       const c = calcula(i);
       const q = c.p;
       const partes = [];
-      if (q.cobertura) partes.push(`${fmtH(q.cobertura)} de cobertura`);
+      if (q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de cobertura`);
       if (q.fotos) partes.push(q.cobertura ? `~${q.fotos} fotos` : `${q.fotos} fotos`);
       if (q.vids.length) partes.push(q.vids.map((v) => v.nome.split(' (')[0]).join(' + '));
       if (!q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de ensaio`);
@@ -248,7 +271,7 @@
       document.querySelector(`#tempos [data-k="${c.k}"][data-d="1"]`).disabled = t[c.k] >= c.max;
     });
     $('restaurar').hidden = !Object.keys(S.ajustes).length;
-    $('tempoFixo').textContent = `+ ${fmtH(t.fixo)} fixa de atendimento e entrega, já somada no preço.`;
+    $('tempoFixo').textContent = `+ ${fmtH(t.fixo)} fixa de atendimento e entrega, já somada no preço.${S.midia === 'ambos' ? ` Em foto + vídeo, a captação conta ${num(FOTO_VIDEO_CAPTACAO)}× no preço.` : ''}`;
 
     // Deslocamento
     const d = r.desl;
@@ -257,6 +280,7 @@
     $('noite').checked = S.noite;
     $('viagem').checked = S.viagem;
     $('viagemBox').hidden = !S.viagem;
+    ['vTransp', 'vAlim', 'vHosp'].forEach((id) => { if (document.activeElement !== $(id)) $(id).value = S[id]; });
     $('km').disabled = S.viagem;
     $('kmOut').classList.toggle('apagado', S.viagem);
     const lim = C().uber.limiteViagem;
@@ -289,7 +313,7 @@
     $('rPreco').textContent = brl(r.preco);
     $('rPagLinha').textContent = `Pix à vista ${brl(pg.pix)}` + (S.parcelas > 1 ? ` · ou ${S.parcelas}x de ${brl(pg.parcela)} no cartão` : '');
     $('avisoPiso').hidden = !r.pisoAplicado;
-    $('avisoPiso').textContent = r.pisoAplicado ? `Subiu para o piso. O cálculo deu ${brl(r.bruto)}.` : '';
+    $('avisoPiso').textContent = r.pisoAplicado ? `Subiu para respeitar o piso de ${brl(C().piso)}${S.pix > 0 ? ' no Pix' : ''}. O cálculo deu ${brl(r.bruto)}.` : '';
     $('rRecebe').textContent = brl(r.recebe);
     $('rCusto').textContent = brl(r.operacional + r.imposto);
 
@@ -347,7 +371,7 @@
       ['fundo', `Fundo de equipamentos <small>${nomes(C().compras)} ÷ ${n}</small>`, r.fundo],
       ['imposto', `Imposto <small>${S.imposto}% do preço</small>`, r.imposto],
     ];
-    if (r.pisoAplicado) linhas.push(['piso', `Ajuste para o piso <small>mínimo de ${brl(C().piso)}</small>`, r.preco - (r.custo + r.lucro + r.imposto)]);
+    if (r.pisoAplicado) linhas.push(['piso', `Ajuste para o piso <small>mínimo de ${brl(C().piso)}${S.pix > 0 ? ', já com o desconto do Pix' : ''}</small>`, r.preco - (r.custo + r.lucro + r.imposto)]);
     $('composicao').innerHTML = linhas.map(([k, a, v]) => `<dt><span class="amostra cor-${k}"></span><span>${a}</span></dt><dd>${brl(v)}</dd>`).join('')
       + `<dt class="total">Preço final</dt><dd class="total">${brl(r.preco)}</dd>`;
     const barra = $('compBarra');
@@ -564,8 +588,8 @@
     $('sinal').addEventListener('input', (e) => muda(() => { S.sinal = Math.min(100, Math.max(0, +e.target.value || 0)); }));
     $('parcelas').addEventListener('change', (e) => muda(() => { S.parcelas = +e.target.value; }));
 
-    ['cliente', 'local'].forEach((id) => $(id).addEventListener('input', (e) => { zapEditado = false; muda(() => { S[id] = e.target.value.trim(); }); }));
-    $('validade').addEventListener('input', (e) => { zapEditado = false; muda(() => { S.validade = Math.max(1, +e.target.value || 7); }); });
+    ['cliente', 'local'].forEach((id) => $(id).addEventListener('input', (e) => { muda(() => { S[id] = e.target.value.trim(); }); }));
+    $('validade').addEventListener('input', (e) => { muda(() => { S.validade = Math.max(1, +e.target.value || 7); }); });
     $('zap').addEventListener('input', () => { zapEditado = true; copiado = false; $('zapPrevia').textContent = $('zap').value; $('zapEditadoAviso').hidden = false; mostraCopiado(); });
     $('regerar').addEventListener('click', () => { zapEditado = false; copiado = false; render(); });
     $('copiar').addEventListener('click', copiar);
@@ -599,7 +623,7 @@
   liga();
   render();
   TelaConfig.iniciar();
-  Config.on(() => { montaSelects(); montaServicos(); render(); });
+  Config.on(() => { sincronizaPadroes(); montaSelects(); montaServicos(); render(); });
   window.addEventListener('hashchange', rota);
   rota();
 

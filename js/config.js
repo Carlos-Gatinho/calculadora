@@ -25,8 +25,35 @@ const Config = (() => {
     return base;
   }
 
+  // Limites dos números: fora deles (ou em branco) o valor não é aceito.
+  const LIMITES = {
+    'hora.s1': [1], 'hora.s2': [1], piso: [0], trabalhosMes: [1], atendimentoEntrega: [0], imposto: [0, 40], margem: [0, 80],
+    'uber.base': [0], 'uber.porKm': [0], 'uber.porMin': [0], 'uber.minimo': [0], 'uber.comfort': [1], 'uber.velocidade': [1],
+    'uber.noite': [0], 'uber.limiteViagem': [0],
+    'fotoExtra.valor': [0], 'fotoExtra.lote': [1], 'fotoExtra.valorLote': [0],
+    'pagamento.pixDesconto': [0, 20], 'pagamento.sinal': [0, 100], 'pagamento.maxParcelas': [1, 24],
+    'pagamento.taxaBase': [0, 30], 'pagamento.taxaPorParcela': [0, 2.5],
+  };
+  const LIMITES_LISTA = { vidaMeses: [1], meses: [1], mensal: [0], km: [0] };
+  function limite(path) {
+    const ks = path.split('.');
+    return LIMITES[path] || (/^(fixos|equipamentos|compras|atalhos)$/.test(ks[0]) && LIMITES_LISTA[ks[2]])
+      || (/^(mercado|videos)$/.test(ks[0]) ? [0] : null);
+  }
+  function aceita(path, v) {
+    const l = limite(path);
+    if (!l) return true;   // texto e campos que podem ficar em branco (valor do item, hora de design)
+    return typeof v === 'number' && Number.isFinite(v) && v >= l[0] && (l[1] === undefined || v <= l[1]);
+  }
+  // Conserta números inválidos que já estavam salvos ou vieram de um backup.
+  function conserta(c) {
+    const p = padrao();
+    Object.keys(LIMITES).forEach((k) => { if (!aceita(k, lePath(c, k))) gravaPath(c, k, lePath(p, k)); });
+    return c;
+  }
+
   function carrega() {
-    try { return mescla(padrao(), JSON.parse(localStorage.getItem(CHAVE) || '{}')); } catch (e) { return padrao(); }
+    try { return conserta(mescla(padrao(), JSON.parse(localStorage.getItem(CHAVE) || '{}'))); } catch (e) { return padrao(); }
   }
 
   let cfg = carrega();
@@ -44,6 +71,7 @@ const Config = (() => {
 
   return {
     get: () => cfg,
+    aceita,
     le: (path) => lePath(cfg, path),
     grava(path, val) { gravaPath(cfg, path, val); salva(); },
     adiciona(lista, item) { cfg[lista].push(item); salva(); },
@@ -54,7 +82,7 @@ const Config = (() => {
       const dados = JSON.parse(texto);
       const c = dados.config || dados;
       if (!c || typeof c !== 'object' || !(c.hora || c.atalhos || c.horaDesign)) throw new Error('Arquivo não parece um backup desta calculadora.');
-      cfg = mescla(padrao(), c);
+      cfg = conserta(mescla(padrao(), c));
       salva();
     },
     on: (fn) => ouvintes.push(fn),
@@ -255,15 +283,23 @@ const TelaConfig = (() => {
     box.addEventListener('input', (e) => {
       const el = e.target; const p = el.dataset.p; if (!p) return;
       if (el.dataset.texto) Config.grava(p, el.value);
-      else if (el.value === '') Config.grava(p, null);
       else {
-        const v = parseFloat(el.value);
-        if (!Number.isFinite(v)) return;
-        Config.grava(p, v / (+el.dataset.esc || 1));
+        const v = el.value === '' ? null : parseFloat(el.value) / (+el.dataset.esc || 1);
+        if (Number.isNaN(v) || !Config.aceita(p, v)) return;   // vazio ou inválido: mantém o último valor
+        Config.grava(p, v);
       }
       const sec = SECOES.find((s) => s.id === atual);
       if (sec && sec.lista) atualizaItem(sec, +p.split('.')[1]);
       avisaSalvo();
+    });
+    // Ao sair de um campo recusado, mostra de novo o valor que está valendo.
+    box.addEventListener('change', (e) => {
+      const el = e.target; const p = el.dataset.p; if (!p || el.dataset.texto) return;
+      const k = +el.dataset.esc || 1;
+      const v = el.value === '' ? null : parseFloat(el.value) / k;
+      if (Config.aceita(p, v)) return;
+      const atualV = Config.le(p);
+      el.value = atualV == null ? '' : arred(atualV * k);
     });
     box.addEventListener('click', (e) => {
       const sec = SECOES.find((s) => s.id === atual); if (!sec) return;
