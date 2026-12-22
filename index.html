@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <div class="wrap">
@@ -144,6 +144,7 @@
           </div>
           <p class="dica">A hora de cada semestre também fica em Configurações.</p>
         </details>
+        <p class="rodape rodape-versao" id="versaoRodape"></p>
       </div>
     </section>
 
@@ -294,6 +295,11 @@
           <button type="button" class="link perigo" id="cfgRestaurar">Restaurar padrões</button>
           <span class="status" id="cfgStatus" role="status"></span>
         </div>
+        <div class="cartao versao">
+          <div class="rotulo-linha"><h2 class="titulo-sec">Versão do app</h2><b id="versaoNum"></b></div>
+          <p class="dica" id="versaoMsg" role="status"></p>
+          <button type="button" class="btn" id="versaoAtualizar" hidden>Atualizar agora</button>
+        </div>
       </div>
 
       <div id="cfgSecao" hidden></div>
@@ -333,8 +339,8 @@
     </a>
   </nav>
 
-  <script src="js/dados.js?v=8"></script>
-  <script src="js/config.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/dados.js?v=9"></script>
+  <script src="js/config.js?v=9"></script>
+  <script src="js/app.js?v=9"></script>
 </body>
 </html>

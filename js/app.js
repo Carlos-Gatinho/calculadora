@@ -4,6 +4,8 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
+  // versão que está mesmo rodando: vem do ?v= deste arquivo, sem outro número para manter
+  const VERSAO_APP = +(new URL(document.currentScript.src).searchParams.get('v')) || 0;
   const CHAVE = 'calc-cg-v1';
 
   /* ---------- Estado ---------- */
@@ -597,6 +599,24 @@
     $('copiarTexto').addEventListener('click', copiar);
   }
 
+  /* ---------- Versão ---------- */
+  // Compara a versão aberta com a publicada (lida do sw.js, sem passar pelo cache).
+  async function confereVersao() {
+    const msg = $('versaoMsg');
+    msg.textContent = 'Conferindo se é a mais nova…';
+    $('versaoAtualizar').hidden = true;
+    try {
+      const res = await fetch('sw.js', { cache: 'no-store' });
+      const site = res.ok && +((await res.text()).match(/calc-cg-v(\d+)/) || [])[1];
+      if (!site) throw new Error('sem versão');
+      const antiga = site > VERSAO_APP;
+      msg.textContent = antiga ? `Há uma versão mais nova no site: ${site}.` : 'Você está na versão mais nova.';
+      $('versaoAtualizar').hidden = !antiga;
+    } catch (e) {
+      msg.textContent = 'Não deu para conferir agora. Verifique a internet.';
+    }
+  }
+
   /* ---------- Telas (abas e telas cheias) ---------- */
   const TELAS = { trabalho: 'vTrabalho', preco: 'vPreco', orcamento: 'vOrcamento', texto: 'vTexto', config: 'vConfig' };
   let telaAtual = null;
@@ -611,6 +631,7 @@
       if (a.dataset.aba === tela) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (tela === 'config') TelaConfig.mostra(sub || null);
+    if (tela === 'config' && !sub) confereVersao();
     if (tela !== 'orcamento' && tela !== 'texto') { copiado = false; mostraCopiado(); }
     if (tela !== telaAtual || tela === 'config') window.scrollTo(0, 0);
     telaAtual = tela;
@@ -623,6 +644,9 @@
   liga();
   render();
   TelaConfig.iniciar();
+  $('versaoRodape').textContent = `Versão ${VERSAO_APP}`;
+  $('versaoNum').textContent = VERSAO_APP;
+  $('versaoAtualizar').addEventListener('click', () => location.reload());
   Config.on(() => { sincronizaPadroes(); montaSelects(); montaServicos(); render(); });
   window.addEventListener('hashchange', rota);
   rota();

@@ -1,13 +1,13 @@
 /* Funciona offline: guarda os arquivos do app e as fontes.
    Ao publicar uma versão nova, aumente VERSAO aqui e o ?v= dos arquivos no index.html. */
-const VERSAO = 'calc-cg-v8';
+const VERSAO = 'calc-cg-v9';
 const ARQUIVOS = [
   './',
   './index.html',
-  './css/style.css?v=8',
-  './js/dados.js?v=8',
-  './js/config.js?v=8',
-  './js/app.js?v=8',
+  './css/style.css?v=9',
+  './js/dados.js?v=9',
+  './js/config.js?v=9',
+  './js/app.js?v=9',
   './manifest.webmanifest',
   './assets/logo-icone.png',
   './assets/logo-texto.png',
@@ -33,6 +33,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.cache === 'no-store') return;   // conferência de versão: vai direto à rede
   const url = new URL(req.url);
   const fonte = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !fonte) return;
