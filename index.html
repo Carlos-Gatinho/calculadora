@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2.4.0">
+  <link rel="stylesheet" href="css/style.css?v=2.5.0">
 </head>
 <body>
   <div class="wrap">
@@ -59,7 +59,15 @@
           <p class="dica servico-desc" id="servicoDesc" aria-live="polite"></p>
         </div>
 
-        <div class="bloco">
+        <div class="bloco" id="modoBox" hidden>
+          <h2 class="titulo-sec">Como cobrar</h2>
+          <div class="seg seg-2" id="modo" role="radiogroup" aria-label="Como cobrar">
+            <button type="button" role="radio" data-v="tabela">Preço fixo</button>
+            <button type="button" role="radio" data-v="horas">Sob medida</button>
+          </div>
+        </div>
+
+        <div class="bloco" id="blocoMidia">
           <h2 class="titulo-sec">Mídia</h2>
           <div class="seg" id="midia" role="radiogroup" aria-label="Mídia">
             <button type="button" role="radio" data-v="foto">Foto</button>
@@ -75,9 +83,15 @@
         <div class="bloco">
           <h2 class="titulo-sec">Pacote</h2>
           <div class="pacotes" id="pacotes" role="radiogroup" aria-label="Pacote"></div>
+          <p class="dica" id="tabelaNota" hidden></p>
         </div>
 
-        <div class="bloco">
+        <details class="cartao recolhe" id="blocoExtras" hidden>
+          <summary><span class="titulo-sec">Adicionais</span><span class="resumo" id="extrasResumo"></span></summary>
+          <div id="extras"></div>
+        </details>
+
+        <div class="bloco" id="blocoTempo">
           <div class="rotulo-linha">
             <h2 class="titulo-sec">Tempo de trabalho</h2>
             <button type="button" class="link" id="restaurar">Voltar ao do pacote</button>
@@ -97,6 +111,7 @@
             <div class="chips chips-sm chips-linha" id="atalhos"></div>
             <p class="aviso-caixa" id="avisoViagem" hidden></p>
             <div class="linha-valor" id="deslLinha"><span id="deslTxt"></span><b id="deslVal"></b></div>
+            <p class="dica" id="deslPrevisto" hidden></p>
             <div class="toggles">
               <label class="toggle"><input type="checkbox" id="noite"><span id="noiteRot">Volta após 22 h</span></label>
               <label class="toggle"><input type="checkbox" id="viagem"><span>Modo viagem</span></label>
@@ -112,7 +127,7 @@
           </div>
         </div>
 
-        <div class="bloco">
+        <div class="bloco" id="blocoMargem">
           <h2 class="titulo-sec">Margem de lucro</h2>
           <div class="cartao">
             <div class="slider-topo">
@@ -124,7 +139,7 @@
           </div>
         </div>
 
-        <details class="cartao recolhe">
+        <details class="cartao recolhe" id="premissas">
           <summary><span class="titulo-sec">Premissas</span><span class="resumo" id="premResumo"></span></summary>
           <div class="linha3 l3-2">
             <label class="campo"><span>Semestre</span>
@@ -166,8 +181,8 @@
         </div>
 
         <div class="kpis">
-          <div class="cartao kpi"><span class="kpi-rot">Você recebe</span><b class="kpi-val" id="rRecebe"></b><span class="kpi-sub">mão de obra + margem</span></div>
-          <div class="cartao kpi"><span class="kpi-rot">Custos</span><b class="kpi-val" id="rCusto"></b><span class="kpi-sub">operação + imposto</span></div>
+          <div class="cartao kpi"><span class="kpi-rot">Você recebe</span><b class="kpi-val" id="rRecebe"></b><span class="kpi-sub" id="recebeSub"></span></div>
+          <div class="cartao kpi"><span class="kpi-rot">Custos</span><b class="kpi-val" id="rCusto"></b><span class="kpi-sub" id="custoSub"></span></div>
         </div>
 
         <div class="linha-hora">
@@ -215,12 +230,12 @@
         <div class="cartao">
           <h2 class="titulo-sec">Pagamento</h2>
           <div class="linha3 l3-fixo">
-            <label class="campo"><span>Pix (desc. %)</span><input type="number" id="pix" min="0" max="20" step="1" inputmode="decimal"></label>
+            <label class="campo" id="campoPix"><span>Pix (desc. %)</span><input type="number" id="pix" min="0" max="20" step="1" inputmode="decimal"></label>
             <label class="campo"><span>Sinal (%)</span><input type="number" id="sinal" min="0" max="100" step="5" inputmode="decimal"></label>
             <label class="campo"><span>Cartão</span><select id="parcelas"></select></label>
           </div>
           <dl class="comp" id="pagamento"></dl>
-          <p class="dica">Taxas do cartão são estimativas. Ajuste em Configurações quando souber as da sua maquininha.</p>
+          <p class="dica" id="dicaTaxas"></p>
         </div>
 
         <div class="cartao">
@@ -289,7 +304,7 @@
         <div class="cartao lista-nav" id="cfgLista"></div>
         <details class="cartao recolhe">
           <summary><span class="titulo-sec">Backup</span><span class="resumo">exportar, importar ou restaurar</span></summary>
-          <p class="dica">Arquivo .json para passar as configurações do PC para o celular, e vice-versa.</p>
+          <p class="dica">Arquivo .json para passar as configurações do PC para o celular, e vice-versa. A tabela de pacotes entra por aqui também.</p>
           <div class="dois">
             <button type="button" class="btn" id="cfgExportar">Exportar</button>
             <label class="btn ghost arquivo">Importar<input type="file" id="cfgImportar" accept="application/json,.json"></label>
@@ -340,9 +355,9 @@
     </a>
   </nav>
 
-  <script src="js/dados.js?v=2.4.0"></script>
-  <script src="js/anima.js?v=2.4.0"></script>
-  <script src="js/config.js?v=2.4.0"></script>
-  <script src="js/app.js?v=2.4.0"></script>
+  <script src="js/dados.js?v=2.5.0"></script>
+  <script src="js/anima.js?v=2.5.0"></script>
+  <script src="js/config.js?v=2.5.0"></script>
+  <script src="js/app.js?v=2.5.0"></script>
 </body>
 </html>

@@ -12,13 +12,17 @@
   const C = () => Config.get();
   const inicial = {
     estado: 'PA', porte: 'capital', servico: 'gestante', midia: 'foto',
-    pacote: 1, ajustes: {}, km: 12, atalho: '', noite: false, viagem: false, vTransp: 0, vAlim: 0, vHosp: 0,
+    modo: 'tabela', extras: {}, pacote: 1, ajustes: {}, km: KM_PADRAO, atalho: '', noite: false, viagem: false, vTransp: 0, vAlim: 0, vHosp: 0,
     margem: C().margem, semestre: 'auto', imposto: C().imposto, arredondar: String(C().arredondar),
     pix: C().pagamento.pixDesconto, sinal: C().pagamento.sinal,
     parcelas: 3, cliente: '', local: '', validade: 7,
   };
   let S = { ...inicial };
-  try { S = { ...inicial, ...JSON.parse(localStorage.getItem(CHAVE) || '{}') }; } catch (e) { /* estado novo */ }
+  let salvo = {};
+  try { salvo = JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; S = { ...inicial, ...salvo }; } catch (e) { /* estado novo */ }
+  // quem ainda estava na distância padrão antiga (12 km até a 2.4.0) passa para a nova
+  if (!S.atalho && S.km === (salvo.kmPadrao ?? 12)) S.km = KM_PADRAO;
+  S.kmPadrao = KM_PADRAO;
   // até a v7 a captação ajustada em foto + vídeo já vinha multiplicada por 1,5
   if (!S.base && S.midia === 'ambos') S.ajustes = {};
 
@@ -54,6 +58,9 @@
   const brl = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
   // escapa textos vindos das Configurações ou de um backup antes de ir para o HTML
   const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  // com centavos só quando precisa (parcelas)
+  const brlc = (v) => (Math.abs(v - Math.round(v)) < 0.005 ? brl(v) : 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const junto = (t) => t.replace(/R\$ /g, 'R$\u00a0');   // não separa o R$ do número na quebra de linha
   const num = (v, d = 1) => v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: d });
   const fmtH = (h) => {
     if (h <= 0) return '0h';
@@ -62,6 +69,7 @@
     return mm ? `${hh}h${String(mm).padStart(2, '0')}` : `${hh}h`;
   };
   const servico = () => SERVICOS.find((s) => s.id === S.servico) || SERVICOS[0];
+  const nomeCurto = (s) => s.curto || s.nome.split(' / ')[0];
   // vídeos escolhidos, com a quantidade e o que vem das Configurações (valor, horas e faixa de cada um)
   const videosSel = () => VIDEOS.filter((v) => S.qtd[v.id] > 0).map((v) => ({ ...v, ...(C().videos[v.id] || {}), qtd: S.qtd[v.id] }));
   const nomeVideo = (v) => (v.qtd > 1 ? `${v.qtd} ${v.plural}` : v.nome);
@@ -76,7 +84,45 @@
   }
   const horaAlvo = () => +C().hora[periodo()] || 0;
 
-  /* ---------- Pacotes ---------- */
+  /* ---------- Pacotes com preço fixo ----------
+     A tabela vem de um arquivo pessoal (ver config.js). O preço dela já é final: não passa pela
+     fórmula das horas, pelo desconto do Pix nem pela taxa do cartão. */
+  const tabelaDe = () => Config.tabelaDe(servico());
+  const naTabela = () => S.modo !== 'horas' && !!tabelaDe();
+  const nPacotes = () => (naTabela() ? tabelaDe().pacotes.length : 3);
+  const maxParcelas = () => Math.max(1, Math.round(+C().pagamento.maxParcelas || 1));
+  // até quantas vezes vale o preço de cartão da tabela; daí em diante entra a taxa
+  const parcelasTabela = () => +(C().tabela.pagamento || {}).parcelasMax || 3;
+  const VIDEO_DO_EXTRA = { reels: 'reels', 'video-curto': 'curto', 'video-youtube': 'longo' };
+  const FOTOS_DO_EXTRA = { 'foto-extra': 1, 'fotos-extra-10': 10 };
+
+  // Adicionais que fazem sentido no pacote: foto extra só onde a quantidade é vendida, hora extra só em cobertura.
+  const extrasDe = (pac) => C().tabela.extras.filter((x) => (FOTOS_DO_EXTRA[x.id] ? pac.fotos : x.id === 'hora-extra' ? tabelaDe().venda === 'horas' : true));
+  const albumIncluso = (x, pac) => x.id === 'album-digital' && !!pac.albumDigital;
+  const maxExtra = (x) => (x.id === 'album-digital' ? 1 : MAX_VIDEOS);
+
+  function calculaTabela(i) {
+    const pac = tabelaDe().pacotes[i];
+    const extras = extrasDe(pac).filter((x) => !albumIncluso(x, pac)).map((x) => ({ ...x, qtd: Math.min(maxExtra(x), +S.extras[x.id] || 0) })).filter((x) => x.qtd > 0);
+    const soma = (doPacote, doExtra) => (+pac[doPacote] || 0) + extras.reduce((t, x) => t + x.qtd * (+x[doExtra] || 0), 0);
+    const preco = soma('precoCartao', 'precoCartao');
+    const pix = soma('precoPix', 'precoPix');
+    const custos = C().tabela.custos || {};
+    const visitas = +pac.visitas || 1;
+    const desl = deslocamento();
+    const uber = +(custos.uberPorVisita ?? desl.total) * visitas;
+    const fixos = +(custos.fixoPorTrabalho ?? (somaFixos() + somaDep() + somaFundo()) / Math.max(1, +C().trabalhosMes || 1));
+    const imposto = pix * (S.imposto / 100);
+    // vídeos que o cliente recebe (inclusos + adicionais), para a régua e o prazo
+    const vids = VIDEOS.map((v) => ({ ...v, ...(C().videos[v.id] || {}), qtd: (v.id === 'reels' ? +pac.reels || 0 : 0) + extras.reduce((t, x) => t + (VIDEO_DO_EXTRA[x.id] === v.id ? x.qtd : 0), 0) })).filter((v) => v.qtd > 0);
+    return {
+      tabela: true, pac, extras, vids, preco, pix, visitas, desl, uber, fixos, imposto,
+      deslReal: desl.total * (desl.viagem ? 1 : visitas), horas: soma('horasTotais', 'horasMais'), hAlvo: horaAlvo(),
+      recebe: pix - imposto - uber - fixos, custosTotal: imposto + uber + fixos,
+    };
+  }
+
+  /* ---------- Pacotes pelas horas ---------- */
   function pacoteBase(i) {
     const s = servico();
     const temFoto = S.midia !== 'video';
@@ -153,7 +199,8 @@
     // vídeo com valor definido nas Configurações entra por esse valor; as horas dele não são cobradas de novo
     const edPadrao = somaVideos(p.vids, (v) => v.edicao);
     const edPorHora = somaVideos(p.vids, (v) => (v.valor ? 0 : v.edicao));
-    const vidValor = somaVideos(p.vids, (v) => v.valor || 0);
+    // o valor de cada vídeo é o do Pix; no preço cheio ele sobe o necessário para o desconto
+    const vidValor = somaVideos(p.vids, (v) => v.valor || 0) / (1 - S.pix / 100);
     const parte = edPadrao ? edPorHora / edPadrao : (vidValor ? 0 : 1);
     const horasCob = horas - t.edVideo * (1 - parte);
     const mao = horasCob * hAlvo;
@@ -173,7 +220,7 @@
     if (pisoAplicado) preco = piso;
     const imposto = preco * imp;
     const recebe = preco - imposto - operacional;
-    return { p, horas, horasCob, vidValor, vidLiquido: vidValor * (1 - imp), hAlvo, mao, desl, fixos, dep, fundo, operacional, custo, lucro, bruto, preco, pisoAplicado, imposto, recebe, ajuste: preco - bruto };
+    return { p, horas, horasCob, vidValor, vidLiquido: vidValor * (1 - imp), hAlvo, mao, desl, fixos, dep, fundo, operacional, custo, lucro, bruto, preco, pisoAplicado, imposto, recebe, custosTotal: operacional + imposto };
   }
 
   /* ---------- Mercado ---------- */
@@ -186,14 +233,13 @@
     const porte = PORTES.find((p) => p.id === S.porte);
     return f * (porte ? porte.fator : 1);
   }
-  function faixaMercado() {
+  function faixaMercado(midia, vids) {
     const s = servico();
-    const vids = videosSel();
     const fv = [0, 1].map((k) => somaVideos(vids, (v) => v.mercado[k]));
     let faixa;
     const ms = mercadoServico(s);
-    if (S.midia === 'foto') faixa = ms;
-    else if (S.midia === 'video') faixa = vids.length ? fv : null;
+    if (midia === 'foto') faixa = ms;
+    else if (midia === 'video') faixa = vids.length ? fv : null;
     else faixa = vids.length ? [(ms[0] + fv[0]) * FOTO_VIDEO_DESCONTO, (ms[1] + fv[1]) * FOTO_VIDEO_DESCONTO] : ms;
     if (!faixa) return null;
     const f = fatorLocal();
@@ -209,7 +255,7 @@
 
   /* ---------- Montagem da interface ---------- */
   function montaSelects() {
-    const max = Math.max(1, Math.round(+C().pagamento.maxParcelas || 1));
+    const max = maxParcelas();
     if (S.parcelas > max) S.parcelas = max;
     $('parcelas').innerHTML = Array.from({ length: max }, (_, k) => `<option value="${k + 1}">${k + 1}x</option>`).join('');
   }
@@ -228,8 +274,23 @@
 
   // Os botões ficam sempre os mesmos (o render só troca o conteúdo), para a seleção mudar com transição.
   function montaPacotes() {
-    $('pacotes').innerHTML = [0, 1, 2].map((i) => `<button type="button" class="pacote" role="radio" data-i="${i}">
+    $('pacotes').innerHTML = Array.from({ length: nPacotes() }, (_, i) => `<button type="button" class="pacote" role="radio" data-i="${i}">
       <span class="radio" aria-hidden="true"></span><span class="p-txt"></span><span class="p-preco"></span></button>`).join('');
+  }
+
+  // Adicionais do pacote: refaz a lista só quando ela muda, para o botão tocado não perder o foco.
+  let extrasNaTela = '';
+  function montaExtras(lista) {
+    const marca = lista.map((x) => x.id + x.nome).join('|');
+    if (marca === extrasNaTela) return;
+    extrasNaTela = marca;
+    $('extras').innerHTML = lista.map((x) => `
+      <div class="passo" data-x="${esc(x.id)}">
+        <span class="ps-nome">${esc(x.nome)}<small></small></span>
+        <button type="button" class="passo-btn" data-d="-1" aria-label="Menos: ${esc(x.nome)}">−</button>
+        <output aria-label="${esc(x.nome)}"></output>
+        <button type="button" class="passo-btn" data-d="1" aria-label="Mais: ${esc(x.nome)}">+</button>
+      </div>`).join('');
   }
 
   // Atendimento e entrega entram na conta como tempo fixo, sem botão.
@@ -261,14 +322,30 @@
 
   function render() {
     const s = servico();
-    const r = calcula(S.pacote);
+    const fixo = naTabela();
+    S.pacote = Math.min(S.pacote, nPacotes() - 1);
+    if ($('pacotes').children.length !== nPacotes()) montaPacotes();
+    if ($('parcelas').options.length !== maxParcelas()) montaSelects();
+    const r = fixo ? calculaTabela(S.pacote) : calcula(S.pacote);
     const sem = semestre();
-    const p = r.p;
-    const vidsCurtos = p.vids.map(nomeVideoCurto).join(' + ');
+    const vids = fixo ? r.vids : r.p.vids;
+    const midia = fixo ? (vids.length ? 'ambos' : 'foto') : S.midia;
+    const pg = pagamento(r);
+    const adicionais = fixo ? r.extras.reduce((t, x) => t + x.qtd, 0) : 0;
+    const mais = fixo ? (adicionais ? ` + ${adicionais} ${adicionais > 1 ? 'adicionais' : 'adicional'}` : '') : vids.map((v) => ' + ' + nomeVideoCurto(v)).join('');
+    const nomePacote = fixo ? r.pac.nome : r.p.nome;
+
+    // Preço fixo ou pelas horas: cada modo mostra só os controles que mudam o preço
+    $('modoBox').hidden = !tabelaDe();
+    document.querySelectorAll('#modo button').forEach((b) => b.setAttribute('aria-checked', b.dataset.v === (fixo ? 'tabela' : 'horas')));
+    ['blocoMidia', 'blocoTempo', 'blocoMargem', 'premissas', 'campoPix'].forEach((id) => { $(id).hidden = fixo; });
+    ['blocoExtras', 'deslPrevisto'].forEach((id) => { $(id).hidden = !fixo; });
+
+    $('dicaTaxas').textContent = (fixo ? `Até ${parcelasTabela()}x vale o preço de cartão da tabela. Acima disso, a taxa da InfinitePay entra sobre o preço no Pix.` : 'Taxas da InfinitePay, repassadas ao cliente.') + ' Para mudar: Configurações > Foto extra e pagamento.';
 
     // Faixa do preço (aba Trabalho)
-    $('fpTitulo').textContent = `${s.nome.split(' / ')[0]} · ${p.nome}${vidsCurtos ? ' + ' + vidsCurtos : ''}`;
-    $('fpSub').textContent = `${S.viagem ? 'viagem · ' : ''}${sem} semestre · sua hora ${brl(r.hAlvo)}`;
+    $('fpTitulo').textContent = `${nomeCurto(s)} · ${nomePacote}${mais}`;
+    $('fpSub').textContent = fixo ? `Pix ${brl(r.pix)} · cartão até ${parcelasTabela()}x` : `${S.viagem ? 'viagem · ' : ''}${sem} semestre · sua hora ${brl(r.hAlvo)}`;
     Anima.numero($('fpPreco'), r.preco, brl);
     $('localTxt').textContent = `${estadoNome()} · ${porteNome()}`;
     $('premResumo').textContent = `${brl(r.hAlvo)}/h · imposto ${S.imposto}% · ${{ 10: 'múltiplo de 10', 50: 'múltiplo de 50', final7: 'final 7' }[S.arredondar] || ''}`;
@@ -283,35 +360,12 @@
       const x = C().videos[v.id];
       Anima.valor($('qv-' + v.id), q);
       $('qv-' + v.id).classList.toggle('apagado', !q);
-      $('sv-' + v.id).textContent = x.valor ? `${brl(x.valor)} cada` : `${fmtH(x.edicao)} de edição cada`;
+      $('sv-' + v.id).textContent = x.valor ? `${brl(x.valor)} cada, no Pix` : `${fmtH(x.edicao)} de edição cada`;
       document.querySelector(`#videos [data-id="${v.id}"][data-d="-1"]`).disabled = !q;
       document.querySelector(`#videos [data-id="${v.id}"][data-d="1"]`).disabled = q >= MAX_VIDEOS;
     });
 
-    // Pacotes (lista vertical, preço de cada um)
-    document.querySelectorAll('#pacotes .pacote').forEach((b, i) => {
-      const c = calcula(i);
-      const q = c.p;
-      const partes = [];
-      if (q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de cobertura`);
-      if (q.fotos) partes.push(q.cobertura ? `~${q.fotos} fotos` : `${q.fotos} fotos`);
-      if (q.vids.length) partes.push(q.vids.map(nomeVideoCurto).join(' + '));
-      if (!q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de ensaio`);
-      const ajustado = i === S.pacote && Object.keys(S.ajustes).length;
-      b.setAttribute('aria-checked', i === S.pacote);
-      b.querySelector('.p-txt').innerHTML = `<span class="p-nome">${q.nome}</span><span class="p-desc">${partes.join(' · ')}</span>${ajustado ? '<span class="p-ajuste">tempos ajustados</span>' : ''}`;
-      b.querySelector('.p-preco').textContent = brl(c.preco);
-    });
-
-    // Tempos
-    const t = p.tempos;
-    camposTempo().forEach((c) => {
-      Anima.valor($('o-' + c.k), fmtH(t[c.k]));
-      document.querySelector(`#tempos [data-k="${c.k}"][data-d="-1"]`).disabled = t[c.k] <= 0;
-      document.querySelector(`#tempos [data-k="${c.k}"][data-d="1"]`).disabled = t[c.k] >= c.max;
-    });
-    $('restaurar').hidden = !Object.keys(S.ajustes).length;
-    $('tempoFixo').textContent = `+ ${fmtH(t.fixo)} fixa de atendimento e entrega, já somada no preço.${S.midia === 'ambos' ? ` Em foto + vídeo, a captação conta ${num(FOTO_VIDEO_CAPTACAO)}× no preço.` : ''}${r.vidValor ? ' Vídeo com valor definido não muda de preço com as horas.' : ''}`;
+    if (fixo) renderPacotesFixos(r); else renderPacotesHoras(r);
 
     // Deslocamento
     const d = r.desl;
@@ -337,39 +391,34 @@
     $('deslVal').textContent = brl(d.total);
     $('atalhos').hidden = !C().atalhos.length || S.viagem;
     document.querySelectorAll('#atalhos .chip').forEach((b) => b.setAttribute('aria-pressed', !S.viagem && b.dataset.nome === S.atalho && +b.dataset.km === S.km));
-
-    // Margem e premissas
-    $('margem').value = S.margem; preencheSlider($('margem'));
-    $('margemOut').textContent = S.margem + '%';
-    const mPadrao = Config.margemDe(C(), S.servico);
-    $('margemPadrao').textContent = `Padrão de ${s.nome}: ${mPadrao}%${S.margem !== mPadrao ? ' · ajustada neste trabalho' : ''}`;
-    $('semestre').value = S.semestre;
-    $('imposto').value = S.imposto;
-    $('arredondar').value = S.arredondar;
-    $('horaRot').textContent = `Sua hora (${sem} sem., R$)`;
-    if (document.activeElement !== $('horaValor')) $('horaValor').value = r.hAlvo;
+    if (fixo) {
+      const a_mais = r.deslReal - r.uber;
+      $('deslPrevisto').textContent = `O pacote já conta com ${brl(r.uber)} de deslocamento${r.visitas > 1 ? ` (${r.visitas} visitas)` : ''}.`
+        + (a_mais >= 1 ? ` Este trabalho pode custar ${brl(a_mais)} a mais: a diferença não entra no preço nem na sobra.` : '');
+    }
 
     // ===== Aba Preço =====
-    const pg = pagamento(r.preco);
-    $('precoCtx').textContent = `${s.nome} · ${p.nome} · ${MIDIA[S.midia]} · ${estadoNome()}, ${porteNome()}`;
+    $('precoCtx').textContent = `${s.nome} · ${nomePacote}${fixo ? mais : ''} · ${MIDIA[midia]} · ${estadoNome()}, ${porteNome()}`;
     $('rPreco').textContent = brl(r.preco);
-    $('rPagLinha').textContent = `Pix à vista ${brl(pg.pix)}` + (S.parcelas > 1 ? ` · ou ${S.parcelas}x de ${brl(pg.parcela)} no cartão` : '');
+    $('rPagLinha').textContent = fixo ? junto(`${S.parcelas > 1 ? `${S.parcelas}x de ${brlc(pg.parcela)} no cartão${pg.total > r.preco ? ` (total ${brl(pg.total)})` : ''}` : 'no cartão à vista'} · Pix ou dinheiro ${brl(r.pix)}`) : `Pix à vista ${brl(pg.pix)}` + (S.parcelas > 1 ? ` · ou ${S.parcelas}x de ${brl(pg.parcela)} no cartão` : '');
     $('avisoPiso').hidden = !r.pisoAplicado;
     $('avisoPiso').textContent = r.pisoAplicado ? `Subiu para respeitar o piso de ${brl(C().piso)}${S.pix > 0 ? ' no Pix' : ''}. O cálculo deu ${brl(r.bruto)}.` : '';
     $('rRecebe').textContent = brl(r.recebe);
-    $('rCusto').textContent = brl(r.operacional + r.imposto);
+    $('rCusto').textContent = brl(r.custosTotal);
+    $('recebeSub').textContent = fixo ? 'o que sobra do preço no Pix' : 'mão de obra + margem';
+    $('custoSub').textContent = fixo ? 'imposto, Uber e custo fixo' : 'operação + imposto';
 
     const horaReal = r.horas ? r.recebe / r.horas : 0;
     $('iHora').textContent = brl(horaReal) + '/h';
     const hd = +C().horaDesign;
-    $('iHoraSub').textContent = `base do ${sem} semestre: ${brl(r.hAlvo)}` + (hd ? ` · ${num(horaReal / hd)}× a hora de design` : '');
+    $('iHoraSub').textContent = (fixo ? `cerca de ${num(r.horas)} h no total${r.pac.fotosInternas ? ` · ${r.pac.fotos ? `${r.pac.fotos} + ` : ''}${r.pac.fotosInternas} fotos previstas` : ''} · ` : '') + `base do ${sem} semestre: ${brl(r.hAlvo)}` + (hd ? ` · ${num(horaReal / hd)}× a hora de design` : '');
     const pct = r.hAlvo ? Math.round((horaReal / r.hAlvo - 1) * 100) : 0;
     $('iHoraPct').textContent = r.hAlvo ? `${pct >= 0 ? '+' : '−'}${Math.abs(pct)}%` : '';
     $('iHoraPct').className = pct >= 0 ? 'mais' : 'menos';
 
     // Régua
-    const faixa = faixaMercado();
-    $('reguaLocal').textContent = `${s.nome.split(' / ')[0]} (${MIDIA[S.midia]}) · ${estadoNome()} · ${porteNome()}`;
+    const faixa = faixaMercado(midia, vids);
+    $('reguaLocal').textContent = `${nomeCurto(s)} (${MIDIA[midia]}) · ${estadoNome()} · ${porteNome()}`;
     const selo = $('selo');
     const msg = $('reguaMsg');
     if (faixa) {
@@ -400,46 +449,35 @@
     }
 
     // Composição: barra colorida + lista (recolhida por padrão)
-    const n = C().trabalhosMes;
-    const nomes = (lista) => esc(lista.map((x) => String(x.nome ?? '').split(' (')[0]).join(', '));
-    const margemVal = r.pisoAplicado ? r.lucro : r.preco - r.custo - r.imposto - r.vidLiquido;
-    const linhas = [
-      ['mao', `Mão de obra <small>${fmtH(r.horasCob)} × ${brl(r.hAlvo)}, com ${fmtH(p.tempos.fixo)} de atendimento e entrega</small>`, r.mao],
-      ['margem', `Margem de lucro <small>${S.margem}% sobre o custo, com o arredondamento</small>`, margemVal],
-      ['desl', d.viagem ? 'Viagem <small>transporte, alimentação e hospedagem</small>'
-        : `Uber / 99 ida e volta <small>${S.km} km, pico, ~${Math.round(d.minutos)} min por trecho${S.noite ? ', volta noturna' : ''}</small>`, d.total],
-      ['fixos', `Custos fixos <small>${nomes(C().fixos)} ÷ ${n} trabalhos</small>`, r.fixos],
-      ['dep', `Depreciação <small>${nomes(C().equipamentos.filter((e) => e.valor))} ÷ ${n}</small>`, r.dep],
-      ['fundo', `Fundo de equipamentos <small>${nomes(C().compras)} ÷ ${n}</small>`, r.fundo],
-      ['imposto', `Imposto <small>${S.imposto}% do preço</small>`, r.imposto],
-    ];
-    if (r.vidValor) linhas.splice(1, 0, ['video', `Vídeo <small>${esc(p.vids.filter((v) => v.valor).map((v) => `${v.qtd} ${v.nome.split(' (')[0]} × ${brl(v.valor)}`).join(', '))}${S.imposto > 0 ? ', com o imposto somado abaixo' : ''}</small>`, r.vidLiquido]);
-    if (r.pisoAplicado) linhas.push(['piso', `Ajuste para o piso <small>mínimo de ${brl(C().piso)}${S.pix > 0 ? ', já com o desconto do Pix' : ''}</small>`, r.preco - (r.custo + r.lucro + r.imposto + r.vidLiquido)]);
+    const linhas = fixo ? linhasTabela(r) : linhasHoras(r);
+    const base = fixo ? r.pix : r.preco;
     $('composicao').innerHTML = linhas.map(([k, a, v]) => `<dt><span class="amostra cor-${k}"></span><span>${a}</span></dt><dd>${brl(v)}</dd>`).join('')
-      + `<dt class="total">Preço final</dt><dd class="total">${brl(r.preco)}</dd>`;
+      + `<dt class="total">${fixo ? 'Preço no Pix' : 'Preço final'}</dt><dd class="total">${brl(base)}</dd>`;
     const barra = $('compBarra');
     barra.innerHTML = linhas.filter(([, , v]) => v > 0.5).map(([k]) => `<span class="cor-${k}"></span>`).join('');
     const vis = linhas.filter(([, , v]) => v > 0.5);
     [...barra.children].forEach((el, i) => { el.style.flex = `${vis[i][2]} 1 0`; });
-    const pRec = r.preco ? Math.round((r.recebe / r.preco) * 100) : 0;
+    const pRec = base ? Math.round((r.recebe / base) * 100) : 0;
     $('compRecebe').textContent = `Você recebe ${pRec}%`;
     $('compCusto').textContent = `Custos e imposto ${100 - pRec}%`;
-    barra.setAttribute('aria-label', `Você recebe ${brl(r.recebe)} de ${brl(r.preco)}; custos e imposto ${brl(r.operacional + r.imposto)}`);
+    barra.setAttribute('aria-label', `Você recebe ${brl(r.recebe)} de ${brl(base)}; custos e imposto ${brl(r.custosTotal)}`);
     Anima.mostra($('composicao'), compAberta);
     $('compToggle').setAttribute('aria-expanded', compAberta);
     $('compAcao').textContent = compAberta ? 'Fechar' : 'Ver detalhes';
 
     // ===== Aba Orçamento =====
-    $('orcCtx').textContent = `${s.nome.split(' / ')[0]} · ${p.nome}${vidsCurtos ? ' + ' + vidsCurtos : ''}`;
+    $('orcCtx').textContent = `${nomeCurto(s)} · ${nomePacote}${mais}`;
     $('orcPreco').textContent = brl(r.preco);
     if (document.activeElement !== $('pix')) $('pix').value = S.pix;
     if (document.activeElement !== $('sinal')) $('sinal').value = S.sinal;
     $('parcelas').value = S.parcelas;
+    const sinalDe = (v, total) => `${brl(v)} + ${brl(total - v)}`;
+    const cartao = S.parcelas > 1 ? `${S.parcelas}x ${brlc(pg.parcela)}` : brl(pg.total);
     $('pagamento').innerHTML = [
-      ['Pix à vista', brl(pg.pix)],
-      [`Sinal ${S.sinal}% · restante no dia`, `${brl(pg.sinal)} + ${brl(r.preco - pg.sinal)}`],
-      [S.parcelas > 1 ? `Cartão em ${S.parcelas}x <small>taxa de ${num(pg.taxa * 100)}% repassada · total ${brl(pg.total)}</small>` : `Cartão à vista <small>taxa de ${num(pg.taxa * 100)}% repassada</small>`,
-        S.parcelas > 1 ? `${S.parcelas}x ${brl(pg.parcela)}` : brl(pg.total)],
+      [fixo ? 'Pix ou dinheiro' : 'Pix à vista', brl(pg.pix)],
+      [`Sinal ${S.sinal}% no Pix <small>o restante no dia</small>`, sinalDe(pg.sinal, pg.pix)],
+      [S.parcelas > 1 ? `Cartão em ${S.parcelas}x <small>${pg.taxa ? `taxa de ${num(pg.taxa * 100, 2)}% repassada · ` : ''}total ${brl(pg.total)}</small>` : `Cartão à vista${pg.taxa ? ` <small>taxa de ${num(pg.taxa * 100, 2)}% repassada</small>` : ''}`, cartao],
+      [`Sinal ${S.sinal}% no cartão <small>o restante no dia</small>`, sinalDe(pg.sinalCartao, pg.total)],
     ].map(([a, v]) => `<dt><span>${a}</span></dt><dd>${v}</dd>`).join('');
 
     if (document.activeElement !== $('cliente')) $('cliente').value = S.cliente;
@@ -453,43 +491,182 @@
     salvar();
   }
 
-  function pagamento(preco) {
-    const P = C().pagamento;
-    const n = +S.parcelas || 1;
-    const taxa = (P.taxaBase + P.taxaPorParcela * (n - 1)) / 100;
-    const total = Math.ceil(preco / (1 - taxa));
-    return { pix: Math.round(preco * (1 - S.pix / 100)), sinal: Math.round((preco * S.sinal) / 100), taxa, total, parcela: total / n };
+  // Modo pelas horas: preço de cada pacote, tempos, margem e premissas
+  function renderPacotesHoras(r) {
+    const s = servico();
+    const p = r.p;
+    const sem = semestre();
+    $('tabelaNota').hidden = true;
+    // Pacotes (lista vertical, preço de cada um)
+    document.querySelectorAll('#pacotes .pacote').forEach((b, i) => {
+      const c = calcula(i);
+      const q = c.p;
+      const partes = [];
+      if (q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de cobertura`);
+      if (q.fotos) partes.push(q.cobertura ? `~${q.fotos} fotos` : `${q.fotos} fotos`);
+      if (q.vids.length) partes.push(q.vids.map(nomeVideoCurto).join(' + '));
+      if (!q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de ensaio`);
+      const ajustado = i === S.pacote && Object.keys(S.ajustes).length;
+      b.setAttribute('aria-checked', i === S.pacote);
+      b.querySelector('.p-txt').innerHTML = `<span class="p-nome">${q.nome}</span><span class="p-desc">${partes.join(' · ')}</span>${ajustado ? '<span class="p-ajuste">tempos ajustados</span>' : ''}`;
+      b.querySelector('.p-preco').textContent = brl(c.preco);
+    });
+
+    // Tempos
+    const t = p.tempos;
+    camposTempo().forEach((c) => {
+      Anima.valor($('o-' + c.k), fmtH(t[c.k]));
+      document.querySelector(`#tempos [data-k="${c.k}"][data-d="-1"]`).disabled = t[c.k] <= 0;
+      document.querySelector(`#tempos [data-k="${c.k}"][data-d="1"]`).disabled = t[c.k] >= c.max;
+    });
+    $('restaurar').hidden = !Object.keys(S.ajustes).length;
+    $('tempoFixo').textContent = `+ ${fmtH(t.fixo)} fixa de atendimento e entrega, já somada no preço.${S.midia === 'ambos' ? ` Em foto + vídeo, a captação conta ${num(FOTO_VIDEO_CAPTACAO)}× no preço.` : ''}${r.vidValor ? ' Vídeo com valor definido não muda de preço com as horas.' : ''}`;
+
+    // Margem e premissas
+    $('margem').value = S.margem; preencheSlider($('margem'));
+    $('margemOut').textContent = S.margem + '%';
+    const mPadrao = Config.margemDe(C(), S.servico);
+    $('margemPadrao').textContent = `Padrão de ${s.nome}: ${mPadrao}%${S.margem !== mPadrao ? ' · ajustada neste trabalho' : ''}`;
+    $('semestre').value = S.semestre;
+    $('imposto').value = S.imposto;
+    $('arredondar').value = S.arredondar;
+    $('horaRot').textContent = `Sua hora (${sem} sem., R$)`;
+    if (document.activeElement !== $('horaValor')) $('horaValor').value = r.hAlvo;
   }
+
+  // Modo preço fixo: os pacotes da tabela e os adicionais
+  function renderPacotesFixos(r) {
+    const t = tabelaDe();
+    document.querySelectorAll('#pacotes .pacote').forEach((b, i) => {
+      const q = t.pacotes[i];
+      b.setAttribute('aria-checked', i === S.pacote);
+      b.querySelector('.p-txt').innerHTML = `<span class="p-nome">${esc(q.nome)}</span><span class="p-desc">${esc(q.conteudo)}</span>`;
+      b.querySelector('.p-preco').innerHTML = `${brl(q.precoCartao)}<small>Pix ${brl(q.precoPix)}</small>`;
+    });
+    $('tabelaNota').hidden = !t.nota;
+    $('tabelaNota').textContent = t.nota || '';
+    const lista = extrasDe(r.pac);
+    montaExtras(lista);
+    const n = r.extras.reduce((a, x) => a + x.qtd, 0);
+    $('extrasResumo').textContent = n ? `${n} ${n > 1 ? 'escolhidos' : 'escolhido'} · Pix +${brl(r.pix - r.pac.precoPix)}` : 'vídeo, álbum, foto extra e mais';
+    lista.forEach((x, i) => {
+      const el = $('extras').children[i];
+      const q = (r.extras.find((e) => e.id === x.id) || { qtd: 0 }).qtd;
+      const incluso = albumIncluso(x, r.pac);
+      const [menos, mais] = el.querySelectorAll('.passo-btn');
+      el.querySelector('small').textContent = incluso ? 'já vem no pacote'
+        : junto(`Pix ${brl(x.precoPix)} · cartão ${brl(x.precoCartao)}`) + `${x.id === 'reels' && r.pac.reels ? ` · além ${r.pac.reels > 1 ? `dos ${r.pac.reels} inclusos` : 'do incluso'}` : ''}`;
+      Anima.valor(el.querySelector('output'), q);
+      el.querySelector('output').classList.toggle('apagado', !q);
+      menos.disabled = !q;
+      mais.disabled = incluso || q >= maxExtra(x);
+    });
+  }
+
+  function linhasTabela(r) {
+    return [
+      ['mao', `Sobra para você <small>cerca de ${num(r.horas)} h de trabalho</small>`, r.recebe],
+      ['desl', `Deslocamento previsto <small>${r.visitas} ${r.visitas > 1 ? 'visitas' : 'visita'}</small>`, r.uber],
+      ['fixos', 'Custo fixo <small>parte deste trabalho</small>', r.fixos],
+      ['imposto', `Imposto <small>${num(S.imposto)}% do preço no Pix</small>`, r.imposto],
+    ];
+  }
+
+  function linhasHoras(r) {
+    const p = r.p;
+    const d = r.desl;
+    const n = C().trabalhosMes;
+    const nomes = (lista) => esc(lista.map((x) => String(x.nome ?? '').split(' (')[0]).join(', '));
+    const margemVal = r.pisoAplicado ? r.lucro : r.preco - r.custo - r.imposto - r.vidLiquido;
+    const linhas = [
+      ['mao', `Mão de obra <small>${fmtH(r.horasCob)} × ${brl(r.hAlvo)}, com ${fmtH(p.tempos.fixo)} de atendimento e entrega</small>`, r.mao],
+      ['margem', `Margem de lucro <small>${S.margem}% sobre o custo, com o arredondamento</small>`, margemVal],
+      ['desl', d.viagem ? 'Viagem <small>transporte, alimentação e hospedagem</small>'
+        : `Uber / 99 ida e volta <small>${S.km} km, pico, ~${Math.round(d.minutos)} min por trecho${S.noite ? ', volta noturna' : ''}</small>`, d.total],
+      ['fixos', `Custos fixos <small>${nomes(C().fixos)} ÷ ${n} trabalhos</small>`, r.fixos],
+      ['dep', `Depreciação <small>${nomes(C().equipamentos.filter((e) => e.valor))} ÷ ${n}</small>`, r.dep],
+      ['fundo', `Fundo de equipamentos <small>${nomes(C().compras)} ÷ ${n}</small>`, r.fundo],
+      ['imposto', `Imposto <small>${S.imposto}% do preço</small>`, r.imposto],
+    ];
+    if (r.vidValor) linhas.splice(1, 0, ['video', `Vídeo <small>${esc(p.vids.filter((v) => v.valor).map((v) => `${v.qtd} ${v.nome.split(' (')[0]} × ${brl(v.valor)} no Pix`).join(', '))}${S.imposto > 0 ? ', com o imposto somado abaixo' : ''}</small>`, r.vidLiquido]);
+    if (r.pisoAplicado) linhas.push(['piso', `Ajuste para o piso <small>mínimo de ${brl(C().piso)}${S.pix > 0 ? ', já com o desconto do Pix' : ''}</small>`, r.preco - (r.custo + r.lucro + r.imposto + r.vidLiquido)]);
+    return linhas;
+  }
+
+  // O sinal é sempre sobre o preço da forma de pagamento escolhida.
+  function pagamento(r) {
+    const n = +S.parcelas || 1;
+    // pacote com preço fixo: o preço de cartão da tabela já cobre as primeiras parcelas
+    const coberto = r.tabela && n <= parcelasTabela();
+    const taxa = coberto ? 0 : C().pagamento.taxas[n - 1] / 100;
+    const total = coberto ? r.preco : r.tabela ? Math.max(r.preco, Math.ceil(r.pix / (1 - taxa))) : Math.ceil(r.preco / (1 - taxa));
+    const pix = r.tabela ? r.pix : Math.round(r.preco * (1 - S.pix / 100));
+    const sinal = (v) => Math.round((v * S.sinal) / 100);
+    return { pix, taxa, total, parcela: total / n, sinal: sinal(pix), sinalCartao: sinal(total) };
+  }
+
+  const TEXTO_COBERTURA = 'Você recebe todas as fotos selecionadas e tratadas do período contratado.';
+  const nomeExtra = (x) => (x.qtd > 1 ? `${x.qtd} × ` : '') + x.nome.replace(/ \([^)]*\)$/, '').replace(', junto com as fotos', '');
 
   function textoZap(r, pg) {
     const s = servico();
-    const p = r.p;
-    const midia = { foto: 'fotografia', video: 'vídeo', ambos: 'fotografia e vídeo' }[S.midia];
+    const temVideo = r.tabela ? r.vids.length > 0 : S.midia !== 'foto';
+    const midia = !r.tabela && S.midia === 'video' ? 'vídeo' : temVideo ? 'fotografia e vídeo' : 'fotografia';
+    const vids = r.tabela ? r.vids : r.p.vids;
+    const prazo = Math.max(s.prazo, vids.some((v) => v.id === 'longo') ? 30 : vids.length ? 20 : 0);
     const L = [];
     L.push(S.cliente ? `Olá, ${S.cliente}! Tudo bem?` : 'Olá! Tudo bem?');
-    L.push(`Segue o orçamento de ${midia} para ${s.nome.toLowerCase()}:`);
+    L.push(`Segue o orçamento de ${midia} para ${s.cliente || s.nome.toLowerCase()}:`);
     L.push('');
-    L.push(`Pacote ${p.nome}`);
-    if (p.cobertura) L.push(`- ${fmtH(p.tempos.captacao)} de cobertura`);
-    else L.push(`- ${fmtH(p.tempos.captacao)} de ensaio`);
-    if (p.fotos) L.push(p.cobertura ? `- Cerca de ${p.fotos} fotos editadas` : `- ${p.fotos} fotos editadas`);
-    if (p.vids.length) L.push(`- Vídeo: ${p.vids.map(nomeVideo).join(', ')}`);
+    if (r.tabela) textoPacoteFixo(L, r); else textoPacoteHoras(L, r.p);
     if (S.local) L.push(`- Local: ${S.local}`);
     L.push('');
-    L.push(`Investimento: ${brl(r.preco)}`);
-    if (S.pix > 0) L.push(`Pix à vista: ${brl(pg.pix)}`);
-    if (S.parcelas > 1) L.push(`Ou em até ${S.parcelas}x de ${brl(pg.parcela)} no cartão`);
+    const cartao = r.tabela || S.parcelas > 1;
+    if (r.tabela) {
+      const t = tabelaDe();
+      if (t.notaCliente) L.push(t.notaCliente, '');
+      L.push(`Pix ou dinheiro: ${brl(pg.pix)}`);
+      const n = Math.min(S.parcelas, parcelasTabela());
+      L.push(`Cartão: ${brl(r.preco)}${n > 1 ? ` em até ${n}x de ${brlc(r.preco / n)}` : ''}`);
+      if (S.parcelas > n) L.push(`Ou em ${S.parcelas}x de ${brlc(pg.parcela)} (total ${brl(pg.total)})`);
+    } else {
+      L.push(`Investimento: ${brl(r.preco)}`);
+      if (S.pix > 0) L.push(`Pix à vista: ${brl(pg.pix)}`);
+      if (cartao) L.push(`Ou em até ${S.parcelas}x de ${brlc(pg.parcela)} no cartão`);
+    }
     L.push('');
-    const prazo = Math.max(s.prazo, p.vids.some((v) => v.id === 'longo') ? 30 : p.vids.length ? 20 : 0);
     L.push(`Entrega em até ${prazo} dias.`);
-    if (p.fotos && !p.cobertura) {
+    if (r.tabela) {
+      if (r.pac.albumDigital || r.extras.some((x) => x.id === 'album-digital')) L.push('Álbum digital em até 7 dias depois que você escolher as fotos.');
+      const [uma, dez] = Object.keys(FOTOS_DO_EXTRA).map((id) => C().tabela.extras.find((x) => x.id === id));
+      if (r.pac.fotos && uma) L.push(`Foto extra: ${brl(uma.precoPix)} cada${dez ? ` (10 fotos: ${brl(dez.precoPix)})` : ''}, no Pix.`);
+    } else if (r.p.fotos && !r.p.cobertura) {
       const fe = C().fotoExtra;
       L.push(`Foto extra: R$ ${fe.valor} cada (a partir de ${fe.lote} fotos: R$ ${fe.valorLote} cada).`);
     }
     L.push('');
-    if (S.sinal > 0) L.push(`Para reservar a data, o sinal é de ${S.sinal}% (${brl(pg.sinal)}) via Pix.`);
+    if (S.sinal > 0) L.push(`Para reservar a data, o sinal é de ${S.sinal}%: ${brl(pg.sinal)} no Pix${cartao ? ` ou ${brl(pg.sinalCartao)} no cartão${pg.total > r.preco && r.tabela ? ` em ${S.parcelas}x` : ''}` : ''}.`);
     L.push(`Orçamento válido por ${S.validade} dias.`);
     return L.join('\n');
+  }
+
+  function textoPacoteHoras(L, p) {
+    L.push(`Pacote ${p.nome}`);
+    L.push(`- ${fmtH(p.tempos.captacao)} de ${p.cobertura ? 'cobertura' : 'ensaio'}`);
+    if (p.fotos) L.push(p.cobertura ? `- ${TEXTO_COBERTURA}` : `- ${p.fotos} fotos editadas`);
+    if (p.vids.length) L.push(`- Vídeo: ${p.vids.map(nomeVideo).join(', ')}`);
+  }
+
+  function textoPacoteFixo(L, { pac, extras }) {
+    L.push(pac.apresentacao ? pac.nome : `Pacote ${pac.nome}`);
+    if (pac.apresentacao) L.push(pac.apresentacao);
+    L.push(`- ${pac.textoCliente || pac.conteudo}`);
+    if (tabelaDe().venda === 'horas') L.push(`- ${TEXTO_COBERTURA}`);
+    const fotos = extras.reduce((t, x) => t + x.qtd * (FOTOS_DO_EXTRA[x.id] || 0), 0);
+    const nomes = extras.filter((x) => !FOTOS_DO_EXTRA[x.id]).map(nomeExtra);
+    if (fotos) nomes.push(`${fotos} ${fotos > 1 ? 'fotos extras' : 'foto extra'}`);
+    nomes.forEach((n) => L.push(`- Adicional: ${n}`));
+    if (C().tabela.entrega) L.push(`- Entrega: ${C().tabela.entrega}`);
   }
 
   /* ---------- Copiar e WhatsApp ---------- */
@@ -584,7 +761,17 @@
 
     $('servicos').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return;
-      muda(() => { S.servico = b.dataset.id; S.margem = S.base.margem = Config.margemDe(C(), S.servico); }, true);
+      muda(() => { S.servico = b.dataset.id; S.margem = S.base.margem = Config.margemDe(C(), S.servico); S.extras = {}; }, true);
+    });
+    $('modo').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      muda(() => { S.modo = b.dataset.v; }, true);
+    });
+    $('extras').addEventListener('click', (e) => {
+      const b = e.target.closest('.passo-btn'); if (!b) return;
+      const id = b.closest('[data-x]').dataset.x;
+      const x = C().tabela.extras.find((y) => y.id === id);
+      muda(() => { S.extras = { ...S.extras, [id]: Math.min(maxExtra(x), Math.max(0, (+S.extras[id] || 0) + +b.dataset.d)) }; });
     });
     $('midia').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;

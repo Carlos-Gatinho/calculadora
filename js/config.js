@@ -31,14 +31,16 @@ const Config = (() => {
     'uber.base': [0], 'uber.porKm': [0], 'uber.porMin': [0], 'uber.minimo': [0], 'uber.comfort': [1], 'uber.velocidade': [1],
     'uber.noite': [0], 'uber.limiteViagem': [0],
     'fotoExtra.valor': [0], 'fotoExtra.lote': [1], 'fotoExtra.valorLote': [0],
-    'pagamento.pixDesconto': [0, 20], 'pagamento.sinal': [0, 100], 'pagamento.maxParcelas': [1, 24],
-    'pagamento.taxaBase': [0, 30], 'pagamento.taxaPorParcela': [0, 2.5],
+    'pagamento.pixDesconto': [0, 20], 'pagamento.sinal': [0, 100], 'pagamento.maxParcelas': [1, PADRAO.pagamento.taxas.length],
+    ...Object.fromEntries(PADRAO.pagamento.taxas.map((_, i) => [`pagamento.taxas.${i}`, [0, 30]])),
   };
   const LIMITES_LISTA = { vidaMeses: [1], meses: [1], mensal: [0], km: [0] };
   // podem ficar em branco: aí vale a margem padrão, ou o cálculo pelas horas
   const OPCIONAL = /^(margens\.\w+|videos\.\w+\.valor)$/;
+  const PRECO_TABELA = /^tabela\.(servicos\.\d+\.pacotes|extras)\.\d+\.preco(Cartao|Pix)$/;
   function limite(path) {
     const ks = path.split('.');
+    if (PRECO_TABELA.test(path)) return [1];
     if (OPCIONAL.test(path)) return ks[0] === 'margens' ? [0, 80] : [1];
     return LIMITES[path] || (/^(fixos|equipamentos|compras|atalhos)$/.test(ks[0]) && LIMITES_LISTA[ks[2]])
       || (/^(mercado|videos)$/.test(ks[0]) ? [0] : null);
@@ -49,9 +51,18 @@ const Config = (() => {
     if (!l) return true;   // texto e campos que podem ficar em branco (valor do item, hora de design)
     return typeof v === 'number' && Number.isFinite(v) && v >= l[0] && (l[1] === undefined || v <= l[1]);
   }
+  // A tabela de pacotes vem de um arquivo: só entra inteira e com todos os preços.
+  function tabelaValida(t) {
+    const preco = (x) => x && typeof x.id === 'string' && [x.precoCartao, x.precoPix].every((v) => Number.isFinite(v) && v > 0);
+    return !!t && Array.isArray(t.servicos) && Array.isArray(t.extras) && t.extras.every(preco)
+      && t.servicos.every((s) => s && typeof s.id === 'string' && Array.isArray(s.pacotes) && s.pacotes.length > 0 && s.pacotes.every(preco));
+  }
   // Conserta números inválidos que já estavam salvos ou vieram de um backup.
   function conserta(c) {
     const p = padrao();
+    if (!tabelaValida(c.tabela)) c.tabela = null;
+    const tx = c.pagamento.taxas;
+    if (!Array.isArray(tx) || tx.length !== p.pagamento.taxas.length) c.pagamento.taxas = p.pagamento.taxas;
     Object.keys(LIMITES).forEach((k) => { if (!aceita(k, lePath(c, k))) gravaPath(c, k, lePath(p, k)); });
     [...SERVICOS.map((s) => `margens.${s.id}`), ...VIDEOS.map((v) => `videos.${v.id}.valor`)].forEach((k) => {
       const v = lePath(c, k);
@@ -60,8 +71,15 @@ const Config = (() => {
     return c;
   }
 
+  // Até a 2.4.0 as taxas eram estimadas e o limite vinha em 6x: quem nunca mudou o limite passa a ter 12x.
+  function atualiza(salvo) {
+    const pg = salvo.pagamento;
+    if (pg && !pg.taxas && pg.maxParcelas === 6) delete pg.maxParcelas;
+    return salvo;
+  }
+
   function carrega() {
-    try { return conserta(mescla(padrao(), JSON.parse(localStorage.getItem(CHAVE) || '{}'))); } catch (e) { return padrao(); }
+    try { return conserta(mescla(padrao(), atualiza(JSON.parse(localStorage.getItem(CHAVE) || '{}')))); } catch (e) { return padrao(); }
   }
 
   let cfg = carrega();
@@ -87,6 +105,8 @@ const Config = (() => {
   return {
     get: () => cfg,
     semestre, margemDe,
+    // pacotes com preço fixo de um serviço, se houver tabela neste aparelho
+    tabelaDe: (s) => (cfg.tabela && cfg.tabela.servicos.find((x) => x.id === (s.tabela || s.id))) || null,
     aceita,
     le: (path) => lePath(cfg, path),
     grava(path, val) { gravaPath(cfg, path, val); salva(); },
@@ -97,9 +117,15 @@ const Config = (() => {
     importa(texto) {
       const dados = JSON.parse(texto);
       const c = dados.config || dados;
-      if (!c || typeof c !== 'object' || !(c.hora || c.atalhos || c.horaDesign)) throw new Error('Arquivo não parece um backup desta calculadora.');
-      cfg = conserta(mescla(padrao(), c));
+      if (!c || typeof c !== 'object' || !(c.hora || c.atalhos || c.horaDesign || c.tabela)) throw new Error('Arquivo não parece um backup desta calculadora.');
+      if (c.tabela && !tabelaValida(c.tabela)) throw new Error('A tabela de pacotes do arquivo está incompleta. Nada foi mudado.');
+      // arquivo parcial (a tabela do ano) entra por cima do que já está no aparelho
+      const parcial = dados.tipo === 'parcial';
+      const tabela = cfg.tabela;
+      cfg = conserta(mescla(parcial ? clone(cfg) : padrao(), atualiza(c)));
+      if (!cfg.tabela) cfg.tabela = tabela;   // backup de antes da tabela não a apaga
       salva();
+      return parcial;
     },
     on: (fn) => ouvintes.push(fn),
   };
@@ -118,10 +144,27 @@ const TelaConfig = (() => {
   const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 
   // quanto uma unidade de vídeo soma no preço quando é cobrada pelas horas, com a margem padrão
-  const valorPorHoras = (c, x) => Math.round((x.edicao * c.hora[Config.semestre()] * (1 + c.margem / 100)) / (1 - c.imposto / 100));
+  const valorPorHoras = (c, x) => Math.round(((x.edicao * c.hora[Config.semestre()] * (1 + c.margem / 100)) / (1 - c.imposto / 100)) * (1 - c.pagamento.pixDesconto / 100));
   const inp = (p, rot, step = 10, dica = '') => `<input type="number" inputmode="decimal" step="${step}" data-p="${p}" data-esc="1" value="${esc(Config.le(p) ?? '')}" placeholder="${esc(dica)}" aria-label="${esc(rot)}">`;
 
   const SECOES = [
+    {
+      id: 'pacotes', titulo: 'Pacotes com preço fixo',
+      resumo: (c) => (c.tabela ? `tabela ${c.tabela.vigencia || ''} · ${c.tabela.servicos.length} serviços` : 'nenhuma tabela neste aparelho'),
+      dica: (c) => (c.tabela
+        ? 'Só neste aparelho e nos seus backups: nada daqui vai para o site. Cartão é o total em até ' + (+(c.tabela.pagamento || {}).parcelasMax || 3) + 'x.'
+        : 'Os preços não ficam no site, que é público. Importe o seu arquivo pessoal da tabela em Backup, no fim desta tela. Sem ele, o app calcula pelas horas.'),
+      vazio: (c) => !c.tabela,
+      tabela: {
+        cls: 'fx-3', cab: ['Pacote', 'Cartão (R$)', 'Pix (R$)'],
+        linhas: (c) => {
+          const linha = (p, x, sub) => [`${esc(x.nome)}<small>${esc(sub)}</small>`, inp(`${p}.precoCartao`, `${x.nome}, ${sub}, no cartão`), inp(`${p}.precoPix`, `${x.nome}, ${sub}, no Pix`)];
+          const nome = (s) => (SERVICOS.find((x) => (x.tabela || x.id) === s.id) || s).nome;
+          return [...c.tabela.servicos.flatMap((s, i) => s.pacotes.map((p, j) => linha(`tabela.servicos.${i}.pacotes.${j}`, p, nome(s)))),
+            ...c.tabela.extras.map((x, i) => linha(`tabela.extras.${i}`, x, 'Adicional'))];
+        },
+      },
+    },
     {
       id: 'regras', titulo: 'Sua hora e regras',
       resumo: (c) => `1º sem. ${brl(c.hora.s1)}/h · 2º sem. ${brl(c.hora.s2)}/h`,
@@ -195,9 +238,9 @@ const TelaConfig = (() => {
     {
       id: 'videos', titulo: 'Vídeos',
       resumo: (c) => (VIDEOS.every((v) => !c.videos[v.id].valor) ? 'cobrados pelas horas de edição' : VIDEOS.map((v) => { const x = c.videos[v.id]; return `${v.nome.split(' (')[0]} ${x.valor ? brl(x.valor) : 'por hora'}`; }).join(' · ')),
-      dica: 'Valor de cada é quanto uma unidade soma no preço do cliente, já com imposto e margem. Em branco, o app calcula pelas horas de edição (valor em cinza). A captação é cobrada à parte, pelo tempo.',
+      dica: 'Vale para trabalho calculado pelas horas. Valor de cada é quanto uma unidade soma no preço do Pix, já com imposto e margem. Em branco, o app calcula pelas horas de edição (valor em cinza). A captação é cobrada à parte, pelo tempo.',
       tabela: {
-        cls: 'fx-3', cab: ['Entrega', 'Valor de cada (R$)', 'Edição de cada (h)'],
+        cls: 'fx-3', cab: ['Entrega', 'Valor no Pix (R$)', 'Edição de cada (h)'],
         linhas: (c) => VIDEOS.map((v) => {
           const x = c.videos[v.id];
           return [`${esc(v.nome)}<small>mercado ${brl(x.mercado[0])} a ${brl(x.mercado[1])}</small>`,
@@ -209,6 +252,7 @@ const TelaConfig = (() => {
     { id: 'mercado', titulo: 'Faixas de mercado', mercado: true, resumo: () => 'mín. e máx. por serviço, Belém' },
     {
       id: 'pag', titulo: 'Foto extra e pagamento',
+      dica: 'Taxas da InfinitePay, repassadas ao cliente. Nos pacotes com preço fixo, até 3x vale o preço da tabela.',
       resumo: (c) => `extra R$ ${c.fotoExtra.valor} · Pix −${c.pagamento.pixDesconto}% · sinal ${c.pagamento.sinal}%`,
       campos: [
         { p: 'fotoExtra.valor', rot: 'Foto extra (R$)' },
@@ -217,8 +261,7 @@ const TelaConfig = (() => {
         { p: 'pagamento.pixDesconto', rot: 'Desconto no Pix (%)' },
         { p: 'pagamento.sinal', rot: 'Sinal (%)', step: 5 },
         { p: 'pagamento.maxParcelas', rot: 'Máximo de parcelas' },
-        { p: 'pagamento.taxaBase', rot: 'Taxa do cartão à vista (%)', step: 0.1 },
-        { p: 'pagamento.taxaPorParcela', rot: 'Taxa por parcela a mais (%)', step: 0.1 },
+        ...PADRAO.pagamento.taxas.map((_, i) => ({ p: `pagamento.taxas.${i}`, rot: `Taxa em ${i + 1}x (%)`, step: 0.01 })),
       ],
     },
   ];
@@ -252,7 +295,9 @@ const TelaConfig = (() => {
   }
 
   function corpo(sec, c) {
-    let h = sec.dica ? `<p class="dica">${sec.dica}</p>` : '';
+    const dica = typeof sec.dica === 'function' ? sec.dica(c) : sec.dica;
+    let h = dica ? `<p class="dica">${esc(dica)}</p>` : '';
+    if (sec.vazio && sec.vazio(c)) return h;
     if (sec.campos) {
       h += `<div class="cartao"><div class="grupo">${sec.campos.map((f) => campoNum(f.p, f.rot, Config.le(f.p), f.step, f.escala, f.largo)).join('')}</div></div>`;
     } else if (sec.lista) {
@@ -446,11 +491,11 @@ const TelaConfig = (() => {
     });
     $('cfgImportar').addEventListener('change', async (e) => {
       const f = e.target.files[0]; if (!f) return;
-      try { Config.importa(await f.text()); renderLista(); status('Backup carregado.'); } catch (err) { status(err.message || 'Não foi possível ler o arquivo.', true); }
+      try { const parcial = Config.importa(await f.text()); renderLista(); status(parcial ? 'Tabela carregada. O resto das configurações ficou como estava.' : 'Backup carregado.'); } catch (err) { status(err.message || 'Não foi possível ler o arquivo.', true); }
       e.target.value = '';
     });
     $('cfgRestaurar').addEventListener('click', () => {
-      if (!confirm('Voltar todas as configurações para os valores padrão? O que você mudou será perdido (exporte um backup antes, se quiser).')) return;
+      if (!confirm('Voltar todas as configurações para os valores padrão? O que você mudou será perdido, inclusive a tabela de pacotes (exporte um backup antes, se quiser).')) return;
       Config.restaura(); renderLista(); status('Padrões restaurados.');
     });
   }

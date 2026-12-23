@@ -7,7 +7,7 @@ const PADRAO = {
   horaDesign: null,       // sua hora no trabalho principal, só para comparar (defina em Configurações)
   piso: 480,              // nenhum trabalho sai por menos
   trabalhosMes: 4,        // para ratear custos fixos, depreciação e fundo
-  imposto: 15,            // % sobre o preço
+  imposto: 10,            // % sobre o preço (a confirmar com o contador)
   margem: 25,             // % sobre o custo (como na referência)
   margens: { casamento: 40 },   // margem própria de um serviço; quem não está aqui usa a padrão
   arredondar: '10',       // '10', '50' ou 'final7'
@@ -50,20 +50,30 @@ const PADRAO = {
   pagamento: {
     pixDesconto: 5,        // %
     sinal: 50,             // %
-    taxaBase: 3.5,         // % no cartão à vista (estimativa)
-    taxaPorParcela: 1.5,   // % a mais por parcela (estimativa)
-    maxParcelas: 6,
+    // InfinitePay, % de 1x a 12x (informadas em 23/12/2026), repassadas ao cliente
+    taxas: [4.2, 6.09, 7.01, 7.91, 8.8, 9.67, 12.59, 13.42, 14.25, 15.06, 15.87, 16.66],
+    maxParcelas: 12,
   },
+
+  /* Pacotes com preço fixo. O repositório é público: a tabela nunca entra aqui.
+     Ela vem de um arquivo pessoal, importado em Configurações > Backup, e fica só no aparelho.
+     Sem ela, o app calcula tudo pelas horas. */
+  tabela: null,
 };
 
 /* Atalhos de distância (km só de ida, a partir de casa). Pessoais: cadastre em Configurações
    ou importe o seu backup. */
 const ATALHOS = [];
 
+// Distância que já vem marcada (só ida): a que chega mais perto do deslocamento previsto nos pacotes
+const KM_PADRAO = 10;
+
 /* Serviços.
    tipo 'ensaio': pacotes por quantidade de fotos.
    tipo 'evento': pacotes por horas de cobertura.
    mercado: faixa de foto em Belém (capital do Pará), R$.
+   tabela: id do serviço na tabela de pacotes, quando é diferente do daqui.
+   curto: nome para espaços pequenos. cliente: como o serviço aparece no texto do WhatsApp.
    desc: frase curta que aparece abaixo dos chips quando o serviço está escolhido. */
 const SERVICOS = [
   { id: 'gestante', nome: 'Gestante', tipo: 'ensaio', mercado: [350, 900], prazo: 15,
@@ -74,8 +84,10 @@ const SERVICOS = [
     desc: 'Ensaio do casal antes do casamento, em um lugar que combine com a história dos dois.' },
   { id: 'book', nome: 'Moda / Book', tipo: 'ensaio', mercado: [300, 900], prazo: 15,
     desc: 'Ensaio individual para portfólio, marca pessoal ou moda, com direção de poses e trocas de roupa.' },
-  { id: 'formatura', nome: 'Formatura', tipo: 'ensaio', mercado: [350, 1000], prazo: 15,
-    desc: 'Ensaio de formando com beca ou traje. Para cobrir a festa ou a cerimônia, use Eventos.' },
+  { id: 'formatura', nome: 'Formatura: ensaio de beca', curto: 'Ensaio de beca', cliente: 'ensaio de beca', tabela: 'formatura-ensaio', tipo: 'ensaio', mercado: [350, 1000], prazo: 15,
+    desc: 'Ensaio externo de formando, com beca e roupa casual. A cerimônia e a festa ficam em Colação e festa.' },
+  { id: 'colacao', nome: 'Formatura: colação e festa', curto: 'Colação e festa', cliente: 'colação e festa de formatura', tabela: 'formatura-cobertura', tipo: 'evento', mercado: [500, 1800], prazo: 20, cobertura: [2, 3, 4],
+    desc: 'Cobertura da cerimônia e da festa para um formando e a família, sozinha ou junto com o ensaio de beca.' },
   { id: 'eventos', nome: 'Eventos', tipo: 'evento', mercado: [500, 1800], prazo: 20, cobertura: [2, 3, 4],
     desc: 'Aniversários, festas e comemorações. Cobertura dinâmica e espontânea.' },
   { id: 'corporativo', nome: 'Corporativo', tipo: 'evento', mercado: [600, 2000], prazo: 10, cobertura: [2, 3, 4],
@@ -84,8 +96,8 @@ const SERVICOS = [
     desc: 'Cerimônia no cartório ou celebração pequena. Cobertura curta: assinatura, alianças e família.' },
   { id: 'casamento', nome: 'Casamento tradicional', tipo: 'evento', mercado: [1500, 6000], prazo: 45, cobertura: [4, 6, 8], edicaoPorHora: 1.5,
     desc: 'Cobertura longa: preparativos, cerimônia e festa. Exige mais horas de captação e de edição.' },
-  { id: 'produto', nome: 'Gastronomia / Produto', tipo: 'ensaio', mercado: [400, 1500], prazo: 10, captacao: [1.5, 2, 3], minPorFoto: 5,
-    desc: 'Pratos, bebidas e produtos para cardápio, loja e redes sociais. Luz controlada e edição detalhada.' },
+  { id: 'produto', nome: 'Comércio/Gastronomia', cliente: 'o seu negócio', tabela: 'comercial', tipo: 'ensaio', mercado: [400, 1500], prazo: 10, captacao: [1.5, 2, 3], minPorFoto: 5,
+    desc: 'Espaço, equipe, pratos e produtos para site, cardápio, redes sociais e anúncios. Luz controlada e edição detalhada.' },
 ];
 
 // Serviços que saíram da lista (2.2.0) e o que entra no lugar em quem os tinha escolhido
@@ -102,7 +114,7 @@ const MIN_POR_FOTO = 3;          // seleção + preset + correções leves (40 f
 const FOTOS_POR_HORA_EVENTO = 50;
 
 /* Vídeo: horas de edição e faixa de mercado em Belém, por unidade.
-   O valor cobrado por unidade é opcional e fica nas Configurações; sem ele, conta pelas horas. */
+   O valor cobrado por unidade (no Pix) é opcional e fica nas Configurações; sem ele, conta pelas horas. */
 const VIDEOS = [
   { id: 'reels', nome: 'Reels', plural: 'Reels', edicao: 2, mercado: [300, 1000] },
   { id: 'curto', nome: 'Vídeo curto (3–5 min)', plural: 'Vídeos curtos (3–5 min)', edicao: 8, mercado: [1000, 2500] },

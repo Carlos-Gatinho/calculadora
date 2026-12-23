@@ -8,6 +8,19 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 2.5.0 (23/12/2026)
+- Pacotes com preço fixo por serviço, com dois preços: cartão em até 3x e Pix ou dinheiro. A tabela não fica no site: vem de um arquivo pessoal, importado em Configurações > Backup, e vale só no aparelho. Sem ela, o app calcula pelas horas.
+- Em cada serviço com tabela, escolha entre "Preço fixo" e "Sob medida" (pelas horas).
+- Adicionais, em um bloco que começa fechado: vídeos, álbum e convite digitais, foto extra e hora extra. O que já vem no pacote não é somado de novo.
+- Aba Preço mostra o que sobra em cada pacote e avisa quando o deslocamento passa do previsto.
+- Sinal calculado sobre o preço da forma de pagamento: um valor para o Pix, outro para o cartão.
+- Cartão em até 12x, com a taxa de cada parcela da InfinitePay (editável). Nos pacotes, até 3x vale o preço da tabela; acima disso, a taxa é repassada.
+- A distância já vem marcada em 10 km, a mais próxima do deslocamento previsto nos pacotes.
+- Texto de cobertura não cita mais a quantidade de fotos.
+- Formatura vira dois serviços: ensaio de beca, e colação e festa. "Gastronomia / Produto" passa a "Comércio/Gastronomia".
+- Valor de cada vídeo nas Configurações passa a ser o do Pix. Imposto padrão de 10%.
+- Backups antigos continuam funcionando e não apagam a tabela.
+
 ## 2.4.0 (23/12/2026)
 - Animações: tópicos, listas e blocos abrem e fecham com movimento; telas e abas trocam suavemente; o preço corre até o novo valor; a folha de localização sobe e desce.
 - Efeitos ao passar o mouse e ao tocar em botões, pacotes e controles.
