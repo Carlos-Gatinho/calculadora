@@ -8,6 +8,15 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 2.7.0 (23/12/2026)
+- Configurações reorganizadas em menu por categoria (Pacotes e serviços, Preço e pagamento, Custos do negócio, Deslocamento, Aplicativo), com uma página para cada assunto e busca. Em tela larga, menu e página ficam lado a lado.
+- Pacotes: nova página por serviço para mudar nome, fotos, duração, vídeos, looks, locais, álbum, itens inclusos e preços. O texto do pacote e as horas de trabalho acompanham os números, e a página mostra quanto sobra.
+- Novo pacote, em branco ou copiado de outro, com preço fixo ou sob medida. Aparece na aba Trabalho e no texto do WhatsApp. Funciona também sem a tabela importada.
+- Adicionais editáveis, com opção de criar e remover.
+- Importar de novo o arquivo da tabela mantém os pacotes criados no aparelho e avisa antes de trocar os que foram mudados.
+- O aviso de versão mais nova aparece já no menu das Configurações.
+- Faixas de mercado de sete serviços revistas com a pesquisa de 23/12/2026.
+
 ## 2.6.0 (23/12/2026)
 - Gestante e Moda / Book passam a aceitar pacotes com preço fixo, cada um com a sua tabela. É preciso importar o arquivo pessoal atualizado em cada aparelho; sem ele, os dois continuam pelas horas.
 - "Eventos" passa a "Eventos e aniversários", e "Comércio/Gastronomia" a "Consultório, gastronomia e comércio".

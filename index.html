@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2.6.0">
+  <link rel="stylesheet" href="css/style.css?v=2.7.0">
 </head>
 <body>
   <div class="wrap">
@@ -215,7 +215,7 @@
         </div>
 
         <a class="btn btn-largo" href="#orcamento">Montar orçamento</a>
-        <p class="rodape">Faixas de mercado e tarifa do Uber são estimativas de 04/12/2026 (Belém como base). Uber sempre no pior cenário: trânsito de pico e média entre econômico e Comfort.</p>
+        <p class="rodape">Faixas de mercado (23/12/2026) e tarifa do Uber (04/12/2026) são estimativas, com Belém como base. Uber sempre no pior cenário: trânsito de pico e média entre econômico e Comfort.</p>
       </div>
     </section>
 
@@ -290,35 +290,50 @@
       <button type="button" class="btn btn-largo" id="copiarTexto">Copiar texto</button>
     </section>
 
-    <!-- ===== Configurações ===== -->
-    <section class="tela tela-cheia" id="vConfig" aria-label="Configurações" hidden>
-      <header class="barra-volta">
-        <a class="btn-volta" href="#" aria-label="Voltar à calculadora">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-        </a>
-        <h1 class="titulo-barra">Configurações</h1>
-      </header>
-
-      <div id="cfgInicio">
+    <!-- ===== Configurações: menu por categoria e página ao lado (ou no lugar, no celular) ===== -->
+    <section class="tela tela-cheia cfg" id="vConfig" aria-label="Configurações" hidden>
+      <div class="cfg-menu">
+        <header class="barra-volta">
+          <a class="btn-volta" href="#" aria-label="Voltar à calculadora">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </a>
+          <h1 class="titulo-barra">Configurações</h1>
+        </header>
+        <label class="busca"><span class="sr">Buscar nas configurações</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+          <input type="search" id="cfgBusca" placeholder="Buscar" autocomplete="off">
+        </label>
+        <nav id="cfgLista" class="cfg-lista" aria-label="Categorias"></nav>
         <p class="dica">Tudo fica salvo neste aparelho e muda o cálculo na hora.</p>
-        <div class="cartao lista-nav" id="cfgLista"></div>
-        <details class="cartao recolhe">
-          <summary><span class="titulo-sec">Backup</span><span class="resumo">exportar, importar ou restaurar</span></summary>
-          <p class="dica">Arquivo .json para passar as configurações do PC para o celular, e vice-versa. A tabela de pacotes entra por aqui também.</p>
+      </div>
+
+      <div class="cfg-pagina">
+        <header class="barra-volta">
+          <a class="btn-volta" id="cfgVolta" href="#config" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </a>
+          <h2 class="titulo-barra" id="cfgTitulo"></h2>
+          <p class="salvo" id="cfgSalvo" role="status" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Salvo</p>
+        </header>
+        <div id="cfgSecao" class="cfg-secao"></div>
+        <div id="cfgBackup" class="cfg-secao" hidden>
+          <p class="dica">Arquivo .json para passar as configurações do PC para o celular, e vice-versa. Leva junto os pacotes que você criou ou mudou. A tabela de pacotes entra por aqui também.</p>
           <div class="dois">
             <button type="button" class="btn" id="cfgExportar">Exportar</button>
             <label class="btn ghost arquivo">Importar<input type="file" id="cfgImportar" accept="application/json,.json"></label>
           </div>
-          <button type="button" class="link perigo" id="cfgRestaurar">Restaurar padrões</button>
           <span class="status" id="cfgStatus" role="status"></span>
-        </details>
-        <div class="cartao versao">
-          <div class="rotulo-linha"><h2 class="titulo-sec">Versão do app</h2><b id="versaoNum"></b></div>
-          <p class="dica" id="versaoMsg" role="status"></p>
-          <button type="button" class="btn" id="versaoAtualizar" hidden>Atualizar agora</button>
+          <button type="button" class="link perigo" id="cfgRestaurar">Restaurar padrões</button>
+        </div>
+        <div id="cfgVersao" class="cfg-secao" hidden>
+          <div class="cartao versao">
+            <div class="rotulo-linha"><h3 class="titulo-sec">Versão instalada</h3><b id="versaoNum"></b></div>
+            <p class="dica" id="versaoMsg" role="status"></p>
+            <button type="button" class="btn" id="versaoAtualizar" hidden>Atualizar agora</button>
+          </div>
         </div>
       </div>
-
     </section>
   </div>
 
@@ -355,9 +370,10 @@
     </a>
   </nav>
 
-  <script src="js/dados.js?v=2.6.0"></script>
-  <script src="js/anima.js?v=2.6.0"></script>
-  <script src="js/config.js?v=2.6.0"></script>
-  <script src="js/app.js?v=2.6.0"></script>
+  <script src="js/dados.js?v=2.7.0"></script>
+  <script src="js/anima.js?v=2.7.0"></script>
+  <script src="js/config.js?v=2.7.0"></script>
+  <script src="js/pacotes.js?v=2.7.0"></script>
+  <script src="js/app.js?v=2.7.0"></script>
 </body>
 </html>

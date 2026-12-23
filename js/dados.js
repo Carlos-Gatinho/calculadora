@@ -76,13 +76,13 @@ const KM_PADRAO = 10;
    curto: nome para espaços pequenos. cliente: como o serviço aparece no texto do WhatsApp.
    desc: frase curta que aparece abaixo dos chips quando o serviço está escolhido. */
 const SERVICOS = [
-  { id: 'gestante', nome: 'Gestante', tipo: 'ensaio', mercado: [350, 900],
+  { id: 'gestante', nome: 'Gestante', tipo: 'ensaio', mercado: [350, 1100],
     desc: 'Ensaio da gravidez, sozinha, em casal ou com os filhos. Direção leve e afetiva.' },
-  { id: 'newborn', nome: 'Newborn', tipo: 'ensaio', mercado: [450, 1200], captacao: [2, 2.5, 3], minPorFoto: 4,
+  { id: 'newborn', nome: 'Newborn', tipo: 'ensaio', mercado: [450, 1500], captacao: [2, 2.5, 3], minPorFoto: 4,
     desc: 'Bebê nos primeiros dias de vida. Sessão sem pressa e edição mais cuidadosa.' },
-  { id: 'prewedding', nome: 'Pre wedding', tipo: 'ensaio', mercado: [400, 1200],
+  { id: 'prewedding', nome: 'Pre wedding', tipo: 'ensaio', mercado: [400, 1700],
     desc: 'Ensaio do casal antes do casamento, em um lugar que combine com a história dos dois.' },
-  { id: 'book', nome: 'Moda / Book', tipo: 'ensaio', mercado: [300, 900],
+  { id: 'book', nome: 'Moda / Book', tipo: 'ensaio', mercado: [300, 1100],
     desc: 'Ensaio para portfólio de modelo ou artista. Exige mais domínio de iluminação e direção de poses.' },
   { id: 'formatura', nome: 'Formatura: ensaio de beca', curto: 'Ensaio de beca', cliente: 'ensaio de beca', tabela: 'formatura-ensaio', tipo: 'ensaio', mercado: [350, 1000],
     desc: 'Ensaio externo de formando, com beca e roupa casual. A cerimônia e a festa ficam em Colação e festa.' },
@@ -92,18 +92,18 @@ const SERVICOS = [
     desc: 'Aniversários, festas e comemorações. Cobertura dinâmica e espontânea.' },
   { id: 'corporativo', nome: 'Corporativo', tipo: 'evento', mercado: [600, 2000], cobertura: [2, 3, 4],
     desc: 'Palestras, inaugurações e festas de empresa. Entrega mais rápida.' },
-  { id: 'civil', nome: 'Casamento civil', tipo: 'evento', mercado: [500, 1800], cobertura: [1, 2, 3],
+  { id: 'civil', nome: 'Casamento civil', tipo: 'evento', mercado: [400, 1500], cobertura: [1, 2, 3],
     desc: 'Cerimônia no cartório ou celebração pequena. Cobertura curta: assinatura, alianças e família.' },
-  { id: 'casamento', nome: 'Casamento tradicional', tipo: 'evento', mercado: [1500, 6000], cobertura: [4, 6, 8], edicaoPorHora: 1.5,
+  { id: 'casamento', nome: 'Casamento tradicional', tipo: 'evento', mercado: [1500, 8500], cobertura: [4, 6, 8], edicaoPorHora: 1.5,
     desc: 'Cobertura longa: preparativos, cerimônia e festa. Exige mais horas de captação e de edição.' },
-  { id: 'produto', nome: 'Consultório, gastronomia e comércio', curto: 'Comércio', cliente: 'o seu negócio', tabela: 'comercial', tipo: 'ensaio', mercado: [400, 1500], captacao: [1.5, 2, 3], minPorFoto: 5,
+  { id: 'produto', nome: 'Consultório, gastronomia e comércio', curto: 'Comércio', cliente: 'o seu negócio', tabela: 'comercial', tipo: 'ensaio', mercado: [400, 2200], captacao: [1.5, 2, 3], minPorFoto: 5,
     desc: 'Consultórios, restaurantes e lojas: espaço, equipe, pratos e produtos para site, cardápio, redes sociais e anúncios. Luz controlada e edição detalhada.' },
 ];
 
 // Serviços que saíram da lista (2.2.0) e o que entra no lugar em quem os tinha escolhido
 const SERVICOS_ANTIGOS = { familia: 'gestante', aniversario: 'eventos' };
 
-/* Pacotes padrão */
+/* Pacotes sob medida padrão. Os que você muda ou cria ficam no aparelho (Configurações > Pacotes). */
 const PACOTES_ENSAIO = [
   { nome: 'Essencial', fotos: 10, captacao: 1 },
   { nome: 'Clássico', fotos: 20, captacao: 1.5 },
@@ -121,6 +121,8 @@ const VIDEOS = [
   { id: 'longo', nome: 'Vídeo longo (YouTube)', plural: 'Vídeos longos (YouTube)', edicao: 14, mercado: [1500, 4000] },
 ];
 const MAX_VIDEOS = 20;            // de cada tipo, por trabalho
+// Adicional da tabela de pacotes que entrega cada vídeo
+const VIDEO_DO_EXTRA = { reels: 'reels', 'video-curto': 'curto', 'video-youtube': 'longo' };
 const FOTO_VIDEO_CAPTACAO = 1.5;  // captação × 1,5 quando faz foto e vídeo sozinho
 const FOTO_VIDEO_DESCONTO = 0.9;  // faixa de mercado foto + vídeo
 

@@ -89,11 +89,10 @@
      fórmula das horas, pelo desconto do Pix nem pela taxa do cartão. */
   const tabelaDe = () => Config.tabelaDe(servico());
   const naTabela = () => S.modo !== 'horas' && !!tabelaDe();
-  const nPacotes = () => (naTabela() ? tabelaDe().pacotes.length : 3);
+  const nPacotes = () => (naTabela() ? tabelaDe() : { pacotes: Config.pacotesHoras(servico()) }).pacotes.length;
   const maxParcelas = () => Math.max(1, Math.round(+C().pagamento.maxParcelas || 1));
   // até quantas vezes vale o preço de cartão da tabela; daí em diante entra a taxa
   const parcelasTabela = () => +(C().tabela.pagamento || {}).parcelasMax || 3;
-  const VIDEO_DO_EXTRA = { reels: 'reels', 'video-curto': 'curto', 'video-youtube': 'longo' };
   const FOTOS_DO_EXTRA = { 'foto-extra': 1, 'fotos-extra-10': 10 };
 
   // Adicionais que fazem sentido no pacote: foto extra só onde a quantidade é vendida, hora extra só em cobertura.
@@ -114,7 +113,7 @@
     const fixos = +(custos.fixoPorTrabalho ?? (somaFixos() + somaDep() + somaFundo()) / Math.max(1, +C().trabalhosMes || 1));
     const imposto = pix * (S.imposto / 100);
     // vídeos que o cliente recebe (inclusos + adicionais), para a régua
-    const vids = VIDEOS.map((v) => ({ ...v, ...(C().videos[v.id] || {}), qtd: (v.id === 'reels' ? +pac.reels || 0 : 0) + extras.reduce((t, x) => t + (VIDEO_DO_EXTRA[x.id] === v.id ? x.qtd : 0), 0) })).filter((v) => v.qtd > 0);
+    const vids = VIDEOS.map((v) => ({ ...v, ...(C().videos[v.id] || {}), qtd: (+pac[v.id] || 0) + extras.reduce((t, x) => t + (VIDEO_DO_EXTRA[x.id] === v.id ? x.qtd : 0), 0) })).filter((v) => v.qtd > 0);
     return {
       tabela: true, pac, extras, vids, preco, pix, visitas, desl, uber, fixos, imposto,
       deslReal: desl.total * (desl.viagem ? 1 : visitas), horas: soma('horasTotais', 'horasMais'), hAlvo: horaAlvo(),
@@ -128,23 +127,13 @@
     const temFoto = S.midia !== 'video';
     const temVideo = S.midia !== 'foto';
     const vids = temVideo ? videosSel() : [];
-    let nome, captacao, fotos, edFoto;
-    if (s.tipo === 'ensaio') {
-      const p = PACOTES_ENSAIO[i];
-      nome = p.nome;
-      captacao = (s.captacao || [])[i] ?? p.captacao;
-      fotos = p.fotos;
-      edFoto = (fotos * (s.minPorFoto || MIN_POR_FOTO)) / 60;
-    } else {
-      nome = PACOTES_EVENTO[i];
-      captacao = s.cobertura[i];
-      fotos = captacao * FOTOS_POR_HORA_EVENTO;
-      edFoto = captacao * (s.edicaoPorHora || 1);
-    }
+    const { nome, captacao, fotos: nFotos } = Config.pacotesHoras(s)[i];
+    let fotos = nFotos;
+    let edFoto = s.tipo === 'ensaio' ? (fotos * (s.minPorFoto || MIN_POR_FOTO)) / 60 : (fotos / FOTOS_POR_HORA_EVENTO) * (s.edicaoPorHora || 1);
     if (!temFoto) { fotos = 0; edFoto = 0; }
     const edVideo = somaVideos(vids, (v) => v.edicao);
     return {
-      nome, fotos, cobertura: s.tipo === 'evento' ? s.cobertura[i] : null, vids,
+      nome, fotos, cobertura: s.tipo === 'evento' ? captacao : null, vids,
       tempos: { fixo: +C().atendimentoEntrega || 0, captacao, edFoto, edVideo },
     };
   }
@@ -165,17 +154,15 @@
       return { total, minutos: 0, trecho: 0, viagem: true };
     }
     if (!S.km) return { total: 0, minutos: 0, trecho: 0 };
-    const minutos = (S.km / u.velocidade) * 60;
-    const econ = Math.max(u.minimo, u.base + S.km * u.porKm + minutos * u.porMin);
-    const trecho = econ * (1 + u.comfort) / 2;
+    const { minutos, trecho } = Config.corrida(S.km);
     const volta = trecho * (S.noite ? 1 + u.noite : 1);
     return { total: trecho + volta, minutos, trecho };
   }
 
   /* ---------- Cálculo ---------- */
-  const somaFixos = () => C().fixos.reduce((t, f) => t + (+f.mensal || 0), 0);
-  const somaDep = () => C().equipamentos.reduce((t, e) => t + (e.valor ? e.valor / (e.vidaMeses || 1) : 0), 0);
-  const somaFundo = () => C().compras.reduce((t, c) => t + (c.valor ? c.valor / (c.meses || 1) : 0), 0);
+  const somaFixos = () => Config.somas().fixos;
+  const somaDep = () => Config.somas().dep;
+  const somaFundo = () => Config.somas().fundo;
 
   function arredonda(v) {
     if (S.arredondar === 'final7') return Math.ceil((v - 7) / 10) * 10 + 7;
@@ -341,7 +328,7 @@
     ['blocoMidia', 'blocoTempo', 'blocoMargem', 'premissas', 'campoPix'].forEach((id) => { $(id).hidden = fixo; });
     ['blocoExtras', 'deslPrevisto'].forEach((id) => { $(id).hidden = !fixo; });
 
-    $('dicaTaxas').textContent = (fixo ? `Até ${parcelasTabela()}x vale o preço de cartão da tabela. Acima disso, a taxa da InfinitePay entra sobre o preço no Pix.` : 'Taxas da InfinitePay, repassadas ao cliente.') + ' Para mudar: Configurações > Foto extra e pagamento.';
+    $('dicaTaxas').textContent = (fixo ? `Até ${parcelasTabela()}x vale o preço de cartão da tabela. Acima disso, a taxa da InfinitePay entra sobre o preço no Pix.` : 'Taxas da InfinitePay, repassadas ao cliente.') + ' Para mudar: Configurações > Pagamento.';
 
     // Faixa do preço (aba Trabalho)
     $('fpTitulo').textContent = `${nomeCurto(s)} · ${nomePacote}${mais}`;
@@ -440,7 +427,7 @@
       msg.className = 'dica' + (est === 'ok' ? '' : ' regua-msg-' + est);
       msg.textContent = est === 'abaixo' ? `${brl(faixa[0] - r.preco)} abaixo do mínimo de ${estadoNome()}, ${porteNome().toLowerCase()}.`
         : est === 'acima' ? `${brl(r.preco - faixa[1])} acima do máximo. Vale explicar no texto o que está incluso.`
-        : 'Faixa com Belém como base, estimativa de 04/12/2026.';
+        : `Faixa com Belém como base, estimativa de ${midia === 'foto' ? '23/12/2026' : midia === 'video' ? '04/12/2026' : 'dezembro de 2026'}.`;
       $('regua').hidden = false;
     } else {
       selo.className = 'selo vazio'; selo.textContent = 'Sem faixa';
@@ -508,7 +495,7 @@
       if (!q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de ensaio`);
       const ajustado = i === S.pacote && Object.keys(S.ajustes).length;
       b.setAttribute('aria-checked', i === S.pacote);
-      b.querySelector('.p-txt').innerHTML = `<span class="p-nome">${q.nome}</span><span class="p-desc">${partes.join(' · ')}</span>${ajustado ? '<span class="p-ajuste">tempos ajustados</span>' : ''}`;
+      b.querySelector('.p-txt').innerHTML = `<span class="p-nome">${esc(q.nome)}</span><span class="p-desc">${partes.join(' · ')}</span>${ajustado ? '<span class="p-ajuste">tempos ajustados</span>' : ''}`;
       b.querySelector('.p-preco').textContent = brl(c.preco);
     });
 
@@ -546,6 +533,7 @@
     $('tabelaNota').hidden = !t.nota;
     $('tabelaNota').textContent = t.nota || '';
     const lista = extrasDe(r.pac);
+    $('blocoExtras').hidden = !lista.length;
     montaExtras(lista);
     const n = r.extras.reduce((a, x) => a + x.qtd, 0);
     $('extrasResumo').textContent = n ? `${n} ${n > 1 ? 'escolhidos' : 'escolhido'} · Pix +${brl(r.pix - r.pac.precoPix)}` : 'vídeo, álbum, foto extra e mais';
@@ -553,9 +541,10 @@
       const el = $('extras').children[i];
       const q = (r.extras.find((e) => e.id === x.id) || { qtd: 0 }).qtd;
       const incluso = albumIncluso(x, r.pac);
+      const jaVem = +r.pac[VIDEO_DO_EXTRA[x.id]] || 0;
       const [menos, mais] = el.querySelectorAll('.passo-btn');
       el.querySelector('small').textContent = incluso ? 'já vem no pacote'
-        : junto(`Pix ${brl(x.precoPix)} · cartão ${brl(x.precoCartao)}`) + `${x.id === 'reels' && r.pac.reels ? ` · além ${r.pac.reels > 1 ? `dos ${r.pac.reels} inclusos` : 'do incluso'}` : ''}`;
+        : junto(`Pix ${brl(x.precoPix)} · cartão ${brl(x.precoCartao)}`) + `${jaVem ? ` · além ${jaVem > 1 ? `dos ${jaVem} inclusos` : 'do incluso'}` : ''}`;
       Anima.valor(el.querySelector('output'), q);
       el.querySelector('output').classList.toggle('apagado', !q);
       menos.disabled = !q;
@@ -658,7 +647,7 @@
   function textoPacoteFixo(L, { pac, extras }) {
     L.push(pac.apresentacao ? pac.nome : `Pacote ${pac.nome}`);
     if (pac.apresentacao) L.push(pac.apresentacao);
-    L.push(`- ${pac.textoCliente || pac.conteudo}`);
+    if (pac.textoCliente || pac.conteudo) L.push(`- ${pac.textoCliente || pac.conteudo}`);
     if (tabelaDe().venda === 'horas') L.push(`- ${TEXTO_COBERTURA}`);
     const fotos = extras.reduce((t, x) => t + x.qtd * (FOTOS_DO_EXTRA[x.id] || 0), 0);
     const nomes = extras.filter((x) => !FOTOS_DO_EXTRA[x.id]).map(nomeExtra);
@@ -820,6 +809,17 @@
       if (Number.isFinite(v) && v > 0) Config.grava(`hora.${periodo()}`, v);
     });
 
+    // Configurações > Pacotes > Ver na tela inicial
+    document.addEventListener('ver-pacote', (e) => {
+      const { servico: id, modo, pacote } = e.detail;
+      muda(() => {
+        if (id !== S.servico) { S.servico = id; S.margem = S.base.margem = Config.margemDe(C(), id); S.extras = {}; }
+        S.modo = modo; S.pacote = pacote;
+      }, true);
+      window.addEventListener('hashchange', () => $('pacotes').children[S.pacote].scrollIntoView({ block: 'center' }), { once: true });
+      location.hash = '';
+    });
+
     $('compToggle').addEventListener('click', () => { compAberta = !compAberta; render(); });
 
     $('pix').addEventListener('input', (e) => muda(() => { S.pix = Math.min(20, Math.max(0, +e.target.value || 0)); }));
@@ -855,6 +855,7 @@
       const antiga = maisNova(site, VERSAO_APP);
       msg.textContent = antiga ? `Há uma versão mais nova no site: ${site}.` : 'Você está na versão mais nova.';
       $('versaoAtualizar').hidden = !antiga;
+      TelaConfig.versao(antiga ? `${VERSAO_APP} · há uma mais nova: ${site}` : `${VERSAO_APP} · a mais nova`, antiga);
     } catch (e) {
       msg.textContent = 'Não deu para conferir agora. Verifique a internet.';
     }
@@ -865,18 +866,23 @@
   let telaAtual = null;
   function rota() {
     const h = location.hash.replace('#', '');
-    const [nome, sub] = h.split('/');
+    const [nome, ...sub] = h.split('/').map((x) => { try { return decodeURIComponent(x); } catch (e) { return x; } });
     const tela = TELAS[nome] ? nome : 'trabalho';
     Object.entries(TELAS).forEach(([k, id]) => { $(id).hidden = k !== tela; });
+    document.body.classList.toggle('na-config', tela === 'config');
     const cheia = tela === 'texto' || tela === 'config';
     document.body.classList.toggle('sem-abas', cheia);
     document.querySelectorAll('#abas a').forEach((a) => {
       if (a.dataset.aba === tela) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     $('abas').dataset.i = Math.max(0, ['trabalho', 'preco', 'orcamento'].indexOf(tela));
-    if (tela === 'config') { TelaConfig.mostra(sub || null); confereVersao(); }
+    let rolagem = 0;
+    if (tela === 'config') {
+      rolagem = TelaConfig.mostra(sub);
+      if (telaAtual !== 'config') { rolagem = 0; confereVersao(); }
+    }
     if (tela !== 'orcamento' && tela !== 'texto') { copiado = false; mostraCopiado(); }
-    if (tela !== telaAtual || tela === 'config') window.scrollTo(0, 0);
+    if (tela !== telaAtual || tela === 'config') window.scrollTo(0, rolagem);
     telaAtual = tela;
   }
 
@@ -891,6 +897,8 @@
   TelaConfig.iniciar();
   $('versaoRodape').textContent = `Versão ${VERSAO_APP}`;
   $('versaoNum').textContent = VERSAO_APP;
+  TelaConfig.versao(VERSAO_APP, false);
+  $('cfgLista').addEventListener('click', TelaConfig.guardaRolagem);
   $('versaoAtualizar').addEventListener('click', () => location.reload());
   Config.on(() => { sincronizaPadroes(); montaSelects(); montaServicos(); render(); });
   window.addEventListener('hashchange', rota);
