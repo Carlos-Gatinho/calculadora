@@ -8,6 +8,12 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 2.6.0 (23/12/2026)
+- Gestante e Moda / Book passam a aceitar pacotes com preço fixo, cada um com a sua tabela. É preciso importar o arquivo pessoal atualizado em cada aparelho; sem ele, os dois continuam pelas horas.
+- "Eventos" passa a "Eventos e aniversários", e "Comércio/Gastronomia" a "Consultório, gastronomia e comércio".
+- Descrição de Moda / Book: portfólio de modelo ou artista.
+- O texto do WhatsApp não promete mais prazo de entrega. O prazo do álbum digital continua.
+
 ## 2.5.0 (23/12/2026)
 - Pacotes com preço fixo por serviço, com dois preços: cartão em até 3x e Pix ou dinheiro. A tabela não fica no site: vem de um arquivo pessoal, importado em Configurações > Backup, e vale só no aparelho. Sem ela, o app calcula pelas horas.
 - Em cada serviço com tabela, escolha entre "Preço fixo" e "Sob medida" (pelas horas).

@@ -113,7 +113,7 @@
     const uber = +(custos.uberPorVisita ?? desl.total) * visitas;
     const fixos = +(custos.fixoPorTrabalho ?? (somaFixos() + somaDep() + somaFundo()) / Math.max(1, +C().trabalhosMes || 1));
     const imposto = pix * (S.imposto / 100);
-    // vídeos que o cliente recebe (inclusos + adicionais), para a régua e o prazo
+    // vídeos que o cliente recebe (inclusos + adicionais), para a régua
     const vids = VIDEOS.map((v) => ({ ...v, ...(C().videos[v.id] || {}), qtd: (v.id === 'reels' ? +pac.reels || 0 : 0) + extras.reduce((t, x) => t + (VIDEO_DO_EXTRA[x.id] === v.id ? x.qtd : 0), 0) })).filter((v) => v.qtd > 0);
     return {
       tabela: true, pac, extras, vids, preco, pix, visitas, desl, uber, fixos, imposto,
@@ -612,8 +612,6 @@
     const s = servico();
     const temVideo = r.tabela ? r.vids.length > 0 : S.midia !== 'foto';
     const midia = !r.tabela && S.midia === 'video' ? 'vídeo' : temVideo ? 'fotografia e vídeo' : 'fotografia';
-    const vids = r.tabela ? r.vids : r.p.vids;
-    const prazo = Math.max(s.prazo, vids.some((v) => v.id === 'longo') ? 30 : vids.length ? 20 : 0);
     const L = [];
     L.push(S.cliente ? `Olá, ${S.cliente}! Tudo bem?` : 'Olá! Tudo bem?');
     L.push(`Segue o orçamento de ${midia} para ${s.cliente || s.nome.toLowerCase()}:`);
@@ -635,7 +633,7 @@
       if (cartao) L.push(`Ou em até ${S.parcelas}x de ${brlc(pg.parcela)} no cartão`);
     }
     L.push('');
-    L.push(`Entrega em até ${prazo} dias.`);
+    const antes = L.length;
     if (r.tabela) {
       if (r.pac.albumDigital || r.extras.some((x) => x.id === 'album-digital')) L.push('Álbum digital em até 7 dias depois que você escolher as fotos.');
       const [uma, dez] = Object.keys(FOTOS_DO_EXTRA).map((id) => C().tabela.extras.find((x) => x.id === id));
@@ -644,7 +642,7 @@
       const fe = C().fotoExtra;
       L.push(`Foto extra: R$ ${fe.valor} cada (a partir de ${fe.lote} fotos: R$ ${fe.valorLote} cada).`);
     }
-    L.push('');
+    if (L.length > antes) L.push('');
     if (S.sinal > 0) L.push(`Para reservar a data, o sinal é de ${S.sinal}%: ${brl(pg.sinal)} no Pix${cartao ? ` ou ${brl(pg.sinalCartao)} no cartão${pg.total > r.preco && r.tabela ? ` em ${S.parcelas}x` : ''}` : ''}.`);
     L.push(`Orçamento válido por ${S.validade} dias.`);
     return L.join('\n');
