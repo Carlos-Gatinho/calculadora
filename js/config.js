@@ -10,7 +10,7 @@ const Config = (() => {
       ...PADRAO,
       atalhos: ATALHOS,
       mercado: Object.fromEntries(SERVICOS.map((s) => [s.id, s.mercado])),
-      videos: Object.fromEntries(VIDEOS.map((v) => [v.id, { edicao: v.edicao, mercado: v.mercado }])),
+      videos: Object.fromEntries(VIDEOS.map((v) => [v.id, { valor: null, edicao: v.edicao, mercado: v.mercado }])),
     });
   }
 
@@ -35,12 +35,16 @@ const Config = (() => {
     'pagamento.taxaBase': [0, 30], 'pagamento.taxaPorParcela': [0, 2.5],
   };
   const LIMITES_LISTA = { vidaMeses: [1], meses: [1], mensal: [0], km: [0] };
+  // podem ficar em branco: aí vale a margem padrão, ou o cálculo pelas horas
+  const OPCIONAL = /^(margens\.\w+|videos\.\w+\.valor)$/;
   function limite(path) {
     const ks = path.split('.');
+    if (OPCIONAL.test(path)) return ks[0] === 'margens' ? [0, 80] : [1];
     return LIMITES[path] || (/^(fixos|equipamentos|compras|atalhos)$/.test(ks[0]) && LIMITES_LISTA[ks[2]])
       || (/^(mercado|videos)$/.test(ks[0]) ? [0] : null);
   }
   function aceita(path, v) {
+    if (v === null && OPCIONAL.test(path)) return true;
     const l = limite(path);
     if (!l) return true;   // texto e campos que podem ficar em branco (valor do item, hora de design)
     return typeof v === 'number' && Number.isFinite(v) && v >= l[0] && (l[1] === undefined || v <= l[1]);
@@ -49,6 +53,10 @@ const Config = (() => {
   function conserta(c) {
     const p = padrao();
     Object.keys(LIMITES).forEach((k) => { if (!aceita(k, lePath(c, k))) gravaPath(c, k, lePath(p, k)); });
+    [...SERVICOS.map((s) => `margens.${s.id}`), ...VIDEOS.map((v) => `videos.${v.id}.valor`)].forEach((k) => {
+      const v = lePath(c, k);
+      if (v !== undefined && !aceita(k, v)) gravaPath(c, k, lePath(p, k) ?? null);
+    });
     return c;
   }
 
@@ -69,8 +77,16 @@ const Config = (() => {
     alvo[last] = val;
   }
 
+  // Semestre da hora que vale hoje (antes de 2027, a do 1º)
+  function semestre() {
+    const d = new Date();
+    return d.getFullYear() < 2027 || d.getMonth() < 6 ? 's1' : 's2';
+  }
+  const margemDe = (c, servico) => (c.margens || {})[servico] ?? c.margem;
+
   return {
     get: () => cfg,
+    semestre, margemDe,
     aceita,
     le: (path) => lePath(cfg, path),
     grava(path, val) { gravaPath(cfg, path, val); salva(); },
@@ -90,7 +106,7 @@ const Config = (() => {
 })();
 
 /* ---------- Tela de Configurações ----------
-   No celular: lista de seções; cada seção abre numa tela própria (#config/<seção>). */
+   Cada tópico abre e fecha no lugar, um por vez. #config/<tópico> já abre naquele tópico. */
 const TelaConfig = (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -98,8 +114,12 @@ const TelaConfig = (() => {
   const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const arred = (v) => Math.round(v * 100) / 100;
   const meses = (n) => `${n} ${+n === 1 ? 'mês' : 'meses'}`;
-  const SETA = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const SETA = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+
+  // quanto uma unidade de vídeo soma no preço quando é cobrada pelas horas, com a margem padrão
+  const valorPorHoras = (c, x) => Math.round((x.edicao * c.hora[Config.semestre()] * (1 + c.margem / 100)) / (1 - c.imposto / 100));
+  const inp = (p, rot, step = 10, dica = '') => `<input type="number" inputmode="decimal" step="${step}" data-p="${p}" data-esc="1" value="${esc(Config.le(p) ?? '')}" placeholder="${esc(dica)}" aria-label="${esc(rot)}">`;
 
   const SECOES = [
     {
@@ -166,6 +186,26 @@ const TelaConfig = (() => {
       linha: (x) => ({ sub: '', val: `${+x.km || 0} km` }),
       resumo: (c) => `${c.atalhos.length} ${c.atalhos.length === 1 ? 'lugar' : 'lugares'}`,
     },
+    {
+      id: 'margens', titulo: 'Margem por serviço',
+      resumo: (c) => [`padrão ${c.margem}%`, ...SERVICOS.filter((s) => Config.margemDe(c, s.id) !== c.margem).map((s) => `${s.nome} ${Config.margemDe(c, s.id)}%`)].join(' · '),
+      dica: 'Em branco, o serviço usa a margem padrão (em cinza), que fica em Sua hora e regras.',
+      tabela: { cls: 'fx-2', cab: ['Serviço', 'Margem (%)'], linhas: (c) => SERVICOS.map((s) => [esc(s.nome), inp(`margens.${s.id}`, `Margem de ${s.nome}`, 5, c.margem)]) },
+    },
+    {
+      id: 'videos', titulo: 'Vídeos',
+      resumo: (c) => (VIDEOS.every((v) => !c.videos[v.id].valor) ? 'cobrados pelas horas de edição' : VIDEOS.map((v) => { const x = c.videos[v.id]; return `${v.nome.split(' (')[0]} ${x.valor ? brl(x.valor) : 'por hora'}`; }).join(' · ')),
+      dica: 'Valor de cada é quanto uma unidade soma no preço do cliente, já com imposto e margem. Em branco, o app calcula pelas horas de edição (valor em cinza). A captação é cobrada à parte, pelo tempo.',
+      tabela: {
+        cls: 'fx-3', cab: ['Entrega', 'Valor de cada (R$)', 'Edição de cada (h)'],
+        linhas: (c) => VIDEOS.map((v) => {
+          const x = c.videos[v.id];
+          return [`${esc(v.nome)}<small>mercado ${brl(x.mercado[0])} a ${brl(x.mercado[1])}</small>`,
+            inp(`videos.${v.id}.valor`, `Valor de cada ${v.nome}`, 10, valorPorHoras(c, x)),
+            inp(`videos.${v.id}.edicao`, `Horas de edição de cada ${v.nome}`, 0.5)];
+        }),
+      },
+    },
     { id: 'mercado', titulo: 'Faixas de mercado', mercado: true, resumo: () => 'mín. e máx. por serviço, Belém' },
     {
       id: 'pag', titulo: 'Foto extra e pagamento',
@@ -183,7 +223,7 @@ const TelaConfig = (() => {
     },
   ];
 
-  let atual = null;       // seção aberta (null = lista)
+  let atual = null;       // tópico aberto (null = todos fechados)
   let aberto = -1;        // item aberto numa lista
   let abaMercado = 'foto';
 
@@ -197,15 +237,18 @@ const TelaConfig = (() => {
     const cab = `<button type="button" class="item-cab" data-abre="${i}" aria-expanded="${i === aberto}">
       <span class="in-txt"><span data-nome="${i}">${esc(item.nome)}</span><small data-sub="${i}"${l.sub ? '' : ' hidden'}>${esc(l.sub)}</small></span>
       <b data-val="${i}">${esc(l.val)}</b></button>`;
-    if (i !== aberto) return `<div class="item">${cab}</div>`;
+    return `<div class="item${i === aberto ? ' aberto' : ''}">${cab}${i === aberto ? itemCorpo(sec, item, i) : ''}</div>`;
+  }
+
+  function itemCorpo(sec, item, i) {
     const campos = sec.colunas.map((col) => {
       const p = `${sec.lista}.${i}.${col.k}`;
       if (col.texto) return `<label class="campo largo"><span>${col.rot}</span><input type="text" data-p="${p}" data-texto="1" value="${esc(item[col.k])}"></label>`;
       return campoNum(p, col.rot, item[col.k], 'any');
     });
     const nome = campos.shift();
-    return `<div class="item aberto">${cab}<div class="item-corpo">${nome}<div class="grupo">${campos.join('')}</div>
-      <div class="rodape-item"><button type="button" class="link perigo" data-del="${i}">Remover</button></div></div></div>`;
+    return `<div class="item-corpo">${nome}<div class="grupo">${campos.join('')}</div>
+      <div class="rodape-item"><button type="button" class="link perigo" data-del="${i}">Remover</button></div></div>`;
   }
 
   function corpo(sec, c) {
@@ -216,18 +259,21 @@ const TelaConfig = (() => {
       if (sec.totalRot) h += `<div class="total-cfg"><span>${sec.totalRot}</span><b data-total="1">${sec.resumo(c)}</b></div>`;
       h += `<div class="cartao lista-itens">${c[sec.lista].map((it, i) => itemHtml(sec, it, i)).join('') || '<p class="dica vazio">Nenhum item ainda.</p>'}</div>`;
       h += `<button type="button" class="btn-add" data-add="1">+ Adicionar</button>`;
+    } else if (sec.tabela) {
+      const { cls, cab, linhas } = sec.tabela;
+      h += `<div class="cartao tabela-faixas"><div class="fx ${cls} fx-cab">${cab.map((t) => `<span>${t}</span>`).join('')}</div>
+        ${linhas(c).map(([nome, ...campos]) => `<div class="fx ${cls}"><span>${nome}</span>${campos.join('')}</div>`).join('')}</div>`;
     } else if (sec.mercado) {
       h += `<div class="seg seg-2" role="radiogroup" aria-label="Tipo de faixa">
         <button type="button" role="radio" data-aba="foto" aria-checked="${abaMercado === 'foto'}">Foto</button>
         <button type="button" role="radio" data-aba="video" aria-checked="${abaMercado === 'video'}">Vídeo</button></div>
         <p class="dica">Belém, capital do Pará, em R$. Outros estados e portes usam um fator sobre estes valores. Estimativa de 04/12/2026: corrija quando pesquisar concorrentes.</p>`;
-      const inp = (p, rot) => `<input type="number" inputmode="decimal" step="10" data-p="${p}" data-esc="1" value="${Config.le(p) ?? ''}" aria-label="${esc(rot)}">`;
       if (abaMercado === 'foto') {
         h += `<div class="cartao tabela-faixas"><div class="fx fx-cab"><span>Serviço</span><span>Mín.</span><span>Máx.</span></div>
           ${SERVICOS.map((s) => `<div class="fx"><span>${esc(s.nome)}</span>${inp(`mercado.${s.id}.0`, s.nome + ' mínimo')}${inp(`mercado.${s.id}.1`, s.nome + ' máximo')}</div>`).join('')}</div>`;
       } else {
-        h += `<div class="cartao tabela-faixas"><div class="fx fx-4 fx-cab"><span>Entrega</span><span>Mín.</span><span>Máx.</span><span>Edição (h)</span></div>
-          ${VIDEOS.map((v) => `<div class="fx fx-4"><span>${esc(v.nome)}</span>${inp(`videos.${v.id}.mercado.0`, v.nome + ' mínimo')}${inp(`videos.${v.id}.mercado.1`, v.nome + ' máximo')}<input type="number" inputmode="decimal" step="1" data-p="videos.${v.id}.edicao" data-esc="1" value="${Config.le(`videos.${v.id}.edicao`)}" aria-label="${esc(v.nome)} horas de edição"></div>`).join('')}</div>`;
+        h += `<div class="cartao tabela-faixas"><div class="fx fx-cab"><span>Entrega (cada)</span><span>Mín.</span><span>Máx.</span></div>
+          ${VIDEOS.map((v) => `<div class="fx"><span>${esc(v.nome)}</span>${inp(`videos.${v.id}.mercado.0`, v.nome + ' mínimo')}${inp(`videos.${v.id}.mercado.1`, v.nome + ' máximo')}</div>`).join('')}</div>`;
       }
     }
     return h + `<p class="salvo" id="cfgSalvo" hidden>${CHECK} Salvo neste aparelho</p>`;
@@ -235,28 +281,84 @@ const TelaConfig = (() => {
 
   function renderLista() {
     const c = Config.get();
-    $('cfgLista').innerHTML = SECOES.map((sec) => `<a class="item-nav" href="#config/${sec.id}">
-      <span class="in-txt">${sec.titulo}<small>${esc(sec.resumo(c))}</small></span>${SETA}</a>`).join('');
+    $('cfgLista').innerHTML = SECOES.map((sec) => {
+      const abre = sec.id === atual;
+      return `<div class="topico${abre ? ' aberto' : ''}">
+        <h2><button type="button" class="item-nav" data-sec="${sec.id}" aria-expanded="${abre}">
+          <span class="in-txt">${sec.titulo}<small data-resumo="${sec.id}">${esc(sec.resumo(c))}</small></span>${SETA}</button></h2>
+        ${abre ? `<div class="topico-corpo" id="cfgSecao">${corpo(sec, c)}</div>` : ''}</div>`;
+    }).join('');
+  }
+
+  function atualizaResumos() {
+    const c = Config.get();
+    SECOES.forEach((sec) => { document.querySelector(`#cfgLista [data-resumo="${sec.id}"]`).textContent = sec.resumo(c); });
   }
 
   function renderSecao() {
     const sec = SECOES.find((s) => s.id === atual);
     if (!sec) return;
     $('cfgSecao').innerHTML = corpo(sec, Config.get());
+    atualizaResumos();
   }
 
-  // Mostra a lista (id vazio) ou uma seção
+  const botao = (id) => document.querySelector(`#cfgLista [data-sec="${id}"]`);
+
+  // Fecha um corpo com animação e tira do HTML no fim. Sem id e inerte, para não receber toque nem edição.
+  function recolhe(corpoEl) {
+    if (!corpoEl) return Promise.resolve();
+    corpoEl.inert = true;
+    [corpoEl, ...corpoEl.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
+    return Anima.altura(corpoEl, false).then(() => corpoEl.remove());
+  }
+
+  // Abre ou fecha um tópico sem tirar do lugar a linha tocada.
+  function alterna(id) {
+    const btn = botao(id);
+    const topo = btn.getBoundingClientRect().top;
+    const marca = (b, abre) => { b.setAttribute('aria-expanded', abre); b.closest('.topico').classList.toggle('aberto', abre); };
+    const passos = [];
+    const antigo = atual;
+    if (antigo) { marca(botao(antigo), false); passos.push(recolhe($('cfgSecao'))); }
+    atual = antigo === id ? null : id;
+    aberto = -1;
+    if (atual) {
+      const topico = btn.closest('.topico');
+      const resto = topico.querySelector('.topico-corpo'); if (resto) resto.remove();   // ainda estava fechando
+      marca(btn, true);
+      const novo = document.createElement('div');
+      novo.className = 'topico-corpo';
+      novo.id = 'cfgSecao';
+      topico.append(novo);
+      renderSecao();
+      passos.push(Anima.altura(novo, true));
+    }
+    Anima.segura(btn, topo, Promise.all(passos));
+  }
+
+  // Abre ou fecha um item da lista (um por vez)
+  function alternaItem(sec, i) {
+    const itens = document.querySelectorAll('#cfgSecao .item');
+    const marca = (el, abre) => { el.classList.toggle('aberto', abre); el.querySelector('.item-cab').setAttribute('aria-expanded', abre); };
+    const topo = itens[i].getBoundingClientRect().top;
+    const passos = [];
+    if (aberto >= 0 && itens[aberto]) { marca(itens[aberto], false); passos.push(recolhe(itens[aberto].querySelector('.item-corpo:not([inert])'))); }
+    aberto = aberto === i ? -1 : i;
+    if (aberto >= 0) {
+      itens[i].querySelectorAll('.item-corpo').forEach((el) => el.remove());
+      marca(itens[i], true);
+      itens[i].insertAdjacentHTML('beforeend', itemCorpo(sec, Config.get()[sec.lista][i], i));
+      passos.push(Anima.altura(itens[i].querySelector('.item-corpo'), true));
+    }
+    Anima.segura(itens[i], topo, Promise.all(passos));
+  }
+
+  // Entrada na tela: tudo fechado, ou já no tópico do endereço
   function mostra(id) {
-    const sec = SECOES.find((s) => s.id === id);
-    if (sec !== SECOES.find((s) => s.id === atual)) aberto = -1;
-    atual = sec ? sec.id : null;
-    $('cfgInicio').hidden = !!sec;
-    $('cfgSecao').hidden = !sec;
-    $('cfgSobre').hidden = !sec;
-    $('cfgTitulo').textContent = sec ? sec.titulo : 'Configurações';
-    $('cfgVolta').setAttribute('href', sec ? '#config' : '#');
-    $('cfgVolta').setAttribute('aria-label', sec ? 'Voltar às configurações' : 'Voltar à calculadora');
-    if (sec) renderSecao(); else renderLista();
+    atual = SECOES.some((s) => s.id === id) ? id : null;
+    aberto = -1;
+    renderLista();
+    if (atual) requestAnimationFrame(() => botao(id).scrollIntoView({ block: 'start' }));
   }
 
   let salvoTimer;
@@ -279,7 +381,7 @@ const TelaConfig = (() => {
   }
 
   function liga() {
-    const box = $('cfgSecao');
+    const box = $('cfgLista');
     box.addEventListener('input', (e) => {
       const el = e.target; const p = el.dataset.p; if (!p) return;
       if (el.dataset.texto) Config.grava(p, el.value);
@@ -290,6 +392,7 @@ const TelaConfig = (() => {
       }
       const sec = SECOES.find((s) => s.id === atual);
       if (sec && sec.lista) atualizaItem(sec, +p.split('.')[1]);
+      atualizaResumos();
       avisaSalvo();
     });
     // Ao sair de um campo recusado, mostra de novo o valor que está valendo.
@@ -302,20 +405,34 @@ const TelaConfig = (() => {
       el.value = atualV == null ? '' : arred(atualV * k);
     });
     box.addEventListener('click', (e) => {
+      const topico = e.target.closest('[data-sec]');
+      if (topico) { alterna(topico.dataset.sec); return; }
       const sec = SECOES.find((s) => s.id === atual); if (!sec) return;
       const ab = e.target.closest('[data-abre]');
-      if (ab) { const i = +ab.dataset.abre; aberto = aberto === i ? -1 : i; renderSecao(); return; }
+      if (ab) { alternaItem(sec, +ab.dataset.abre); return; }
       if (e.target.closest('[data-add]')) {
         Config.adiciona(sec.lista, { ...sec.novo });
         aberto = Config.get()[sec.lista].length - 1; renderSecao();
         const nome = box.querySelector('.item.aberto input[data-texto]');
         if (nome) { nome.focus(); nome.select(); }
+        const novo = box.querySelector('.item.aberto');
+        Anima.altura(novo, true).then(() => novo.scrollIntoView({ block: 'nearest' }));
         return;
       }
       const del = e.target.closest('[data-del]');
-      if (del) { Config.remove(sec.lista, +del.dataset.del); aberto = -1; renderSecao(); return; }
+      if (del) {
+        const corpoEl = $('cfgSecao');
+        const item = del.closest('.item');
+        Config.remove(sec.lista, +del.dataset.del); aberto = -1;
+        corpoEl.inert = true;   // os números das linhas mudaram: nada de toque até redesenhar
+        Anima.altura(item, false).then(() => {
+          item.remove();
+          if ($('cfgSecao') === corpoEl) { corpoEl.inert = false; renderSecao(); }
+        });
+        return;
+      }
       const aba = e.target.closest('[data-aba]');
-      if (aba) { abaMercado = aba.dataset.aba; renderSecao(); }
+      if (aba) { abaMercado = aba.dataset.aba; renderSecao(); Anima.surge(box.querySelector('.tabela-faixas')); }
     });
 
     $('cfgExportar').addEventListener('click', () => {

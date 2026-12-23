@@ -9,6 +9,7 @@ const PADRAO = {
   trabalhosMes: 4,        // para ratear custos fixos, depreciação e fundo
   imposto: 15,            // % sobre o preço
   margem: 25,             // % sobre o custo (como na referência)
+  margens: { casamento: 40 },   // margem própria de um serviço; quem não está aqui usa a padrão
   arredondar: '10',       // '10', '50' ou 'final7'
   atendimentoEntrega: 1,  // h fixas por trabalho (atendimento + entrega)
 
@@ -62,21 +63,33 @@ const ATALHOS = [];
 /* Serviços.
    tipo 'ensaio': pacotes por quantidade de fotos.
    tipo 'evento': pacotes por horas de cobertura.
-   mercado: faixa de foto em Belém (capital do Pará), R$. */
+   mercado: faixa de foto em Belém (capital do Pará), R$.
+   desc: frase curta que aparece abaixo dos chips quando o serviço está escolhido. */
 const SERVICOS = [
-  { id: 'familia', nome: 'Família', tipo: 'ensaio', mercado: [350, 900], prazo: 15 },
-  { id: 'gestante', nome: 'Gestante', tipo: 'ensaio', mercado: [350, 900], prazo: 15 },
-  { id: 'newborn', nome: 'Newborn', tipo: 'ensaio', mercado: [450, 1200], prazo: 20, captacao: [2, 2.5, 3], minPorFoto: 4 },
-  { id: 'prewedding', nome: 'Pré-wedding / Casal', tipo: 'ensaio', mercado: [400, 1200], prazo: 15 },
-  { id: 'book', nome: 'Moda / Book', tipo: 'ensaio', mercado: [300, 900], prazo: 15 },
-  { id: 'formatura', nome: 'Formatura', tipo: 'ensaio', mercado: [350, 1000], prazo: 15 },
-  { id: 'aniversario', nome: 'Aniversário', tipo: 'evento', mercado: [500, 1500], prazo: 20, cobertura: [2, 3, 4] },
-  { id: 'eventos', nome: 'Eventos', tipo: 'evento', mercado: [500, 1800], prazo: 20, cobertura: [2, 3, 4] },
-  { id: 'corporativo', nome: 'Corporativo', tipo: 'evento', mercado: [600, 2000], prazo: 10, cobertura: [2, 3, 4] },
-  { id: 'civil', nome: 'Casamento civil', tipo: 'evento', mercado: [500, 1800], prazo: 20, cobertura: [1, 2, 3] },
-  { id: 'casamento', nome: 'Casamento tradicional', tipo: 'evento', mercado: [1500, 6000], prazo: 45, cobertura: [4, 6, 8], edicaoPorHora: 1.5 },
-  { id: 'produto', nome: 'Gastronomia / Produto', tipo: 'ensaio', mercado: [400, 1500], prazo: 10, captacao: [1.5, 2, 3], minPorFoto: 5 },
+  { id: 'gestante', nome: 'Gestante', tipo: 'ensaio', mercado: [350, 900], prazo: 15,
+    desc: 'Ensaio da gravidez, sozinha, em casal ou com os filhos. Direção leve e afetiva.' },
+  { id: 'newborn', nome: 'Newborn', tipo: 'ensaio', mercado: [450, 1200], prazo: 20, captacao: [2, 2.5, 3], minPorFoto: 4,
+    desc: 'Bebê nos primeiros dias de vida. Sessão sem pressa e edição mais cuidadosa.' },
+  { id: 'prewedding', nome: 'Pre wedding', tipo: 'ensaio', mercado: [400, 1200], prazo: 15,
+    desc: 'Ensaio do casal antes do casamento, em um lugar que combine com a história dos dois.' },
+  { id: 'book', nome: 'Moda / Book', tipo: 'ensaio', mercado: [300, 900], prazo: 15,
+    desc: 'Ensaio individual para portfólio, marca pessoal ou moda, com direção de poses e trocas de roupa.' },
+  { id: 'formatura', nome: 'Formatura', tipo: 'ensaio', mercado: [350, 1000], prazo: 15,
+    desc: 'Ensaio de formando com beca ou traje. Para cobrir a festa ou a cerimônia, use Eventos.' },
+  { id: 'eventos', nome: 'Eventos', tipo: 'evento', mercado: [500, 1800], prazo: 20, cobertura: [2, 3, 4],
+    desc: 'Aniversários, festas e comemorações. Cobertura dinâmica e espontânea.' },
+  { id: 'corporativo', nome: 'Corporativo', tipo: 'evento', mercado: [600, 2000], prazo: 10, cobertura: [2, 3, 4],
+    desc: 'Palestras, inaugurações e festas de empresa. Entrega mais rápida.' },
+  { id: 'civil', nome: 'Casamento civil', tipo: 'evento', mercado: [500, 1800], prazo: 20, cobertura: [1, 2, 3],
+    desc: 'Cerimônia no cartório ou celebração pequena. Cobertura curta: assinatura, alianças e família.' },
+  { id: 'casamento', nome: 'Casamento tradicional', tipo: 'evento', mercado: [1500, 6000], prazo: 45, cobertura: [4, 6, 8], edicaoPorHora: 1.5,
+    desc: 'Cobertura longa: preparativos, cerimônia e festa. Exige mais horas de captação e de edição.' },
+  { id: 'produto', nome: 'Gastronomia / Produto', tipo: 'ensaio', mercado: [400, 1500], prazo: 10, captacao: [1.5, 2, 3], minPorFoto: 5,
+    desc: 'Pratos, bebidas e produtos para cardápio, loja e redes sociais. Luz controlada e edição detalhada.' },
 ];
+
+// Serviços que saíram da lista (2.2.0) e o que entra no lugar em quem os tinha escolhido
+const SERVICOS_ANTIGOS = { familia: 'gestante', aniversario: 'eventos' };
 
 /* Pacotes padrão */
 const PACOTES_ENSAIO = [
@@ -88,13 +101,14 @@ const PACOTES_EVENTO = ['Essencial', 'Clássico', 'Completo'];
 const MIN_POR_FOTO = 3;          // seleção + preset + correções leves (40 fotos = 2 h)
 const FOTOS_POR_HORA_EVENTO = 50;
 
-/* Vídeo: horas de edição e faixa de mercado em Belém */
+/* Vídeo: horas de edição e faixa de mercado em Belém, por unidade.
+   O valor cobrado por unidade é opcional e fica nas Configurações; sem ele, conta pelas horas. */
 const VIDEOS = [
-  { id: 'reels', nome: 'Reels', edicao: 2, mercado: [300, 1000] },
-  { id: 'teaser', nome: 'Teaser', edicao: 4, mercado: [600, 1500] },
-  { id: 'curto', nome: 'Vídeo curto (3–5 min)', edicao: 8, mercado: [1000, 2500] },
-  { id: 'longo', nome: 'Vídeo longo (YouTube)', edicao: 14, mercado: [1500, 4000] },
+  { id: 'reels', nome: 'Reels', plural: 'Reels', edicao: 2, mercado: [300, 1000] },
+  { id: 'curto', nome: 'Vídeo curto (3–5 min)', plural: 'Vídeos curtos (3–5 min)', edicao: 8, mercado: [1000, 2500] },
+  { id: 'longo', nome: 'Vídeo longo (YouTube)', plural: 'Vídeos longos (YouTube)', edicao: 14, mercado: [1500, 4000] },
 ];
+const MAX_VIDEOS = 20;            // de cada tipo, por trabalho
 const FOTO_VIDEO_CAPTACAO = 1.5;  // captação × 1,5 quando faz foto e vídeo sozinho
 const FOTO_VIDEO_DESCONTO = 0.9;  // faixa de mercado foto + vídeo
 

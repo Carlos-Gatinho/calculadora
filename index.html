@@ -15,8 +15,8 @@
   <meta name="apple-mobile-web-app-title" content="Calculadora CG">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2.1.1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=2.4.0">
 </head>
 <body>
   <div class="wrap">
@@ -56,6 +56,7 @@
         <div class="bloco">
           <div class="rotulo-linha"><h2 class="titulo-sec">Tipo de serviço</h2><span class="dica-sm so-cel">deslize para ver todos</span></div>
           <div class="chips chips-rolam" id="servicos" role="radiogroup" aria-label="Tipo de serviço"></div>
+          <p class="dica servico-desc" id="servicoDesc" aria-live="polite"></p>
         </div>
 
         <div class="bloco">
@@ -66,8 +67,8 @@
             <button type="button" role="radio" data-v="ambos">Foto + Vídeo</button>
           </div>
           <div id="videoBox" class="bloco" hidden>
-            <p class="dica">Entregas de vídeo (pode marcar mais de uma)</p>
-            <div class="chips" id="videos"></div>
+            <p class="dica">Quantos vídeos você entrega de cada tipo</p>
+            <div class="cartao lista-passos" id="videos"></div>
           </div>
         </div>
 
@@ -119,6 +120,7 @@
               <output id="margemOut" class="valor-slider"></output>
             </div>
             <input type="range" id="margem" min="0" max="80" step="5">
+            <p class="dica" id="margemPadrao"></p>
           </div>
         </div>
 
@@ -276,17 +278,17 @@
     <!-- ===== Configurações ===== -->
     <section class="tela tela-cheia" id="vConfig" aria-label="Configurações" hidden>
       <header class="barra-volta">
-        <a class="btn-volta" href="#" id="cfgVolta" aria-label="Voltar">
+        <a class="btn-volta" href="#" aria-label="Voltar à calculadora">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
         </a>
-        <div class="titulo-pilha"><small id="cfgSobre" hidden>Configurações</small><h1 class="titulo-barra" id="cfgTitulo">Configurações</h1></div>
+        <h1 class="titulo-barra">Configurações</h1>
       </header>
 
       <div id="cfgInicio">
         <p class="dica">Tudo fica salvo neste aparelho e muda o cálculo na hora.</p>
-        <nav class="cartao lista-nav" id="cfgLista" aria-label="Seções"></nav>
-        <div class="cartao">
-          <h2 class="titulo-sec">Backup</h2>
+        <div class="cartao lista-nav" id="cfgLista"></div>
+        <details class="cartao recolhe">
+          <summary><span class="titulo-sec">Backup</span><span class="resumo">exportar, importar ou restaurar</span></summary>
           <p class="dica">Arquivo .json para passar as configurações do PC para o celular, e vice-versa.</p>
           <div class="dois">
             <button type="button" class="btn" id="cfgExportar">Exportar</button>
@@ -294,7 +296,7 @@
           </div>
           <button type="button" class="link perigo" id="cfgRestaurar">Restaurar padrões</button>
           <span class="status" id="cfgStatus" role="status"></span>
-        </div>
+        </details>
         <div class="cartao versao">
           <div class="rotulo-linha"><h2 class="titulo-sec">Versão do app</h2><b id="versaoNum"></b></div>
           <p class="dica" id="versaoMsg" role="status"></p>
@@ -302,7 +304,6 @@
         </div>
       </div>
 
-      <div id="cfgSecao" hidden></div>
     </section>
   </div>
 
@@ -339,8 +340,9 @@
     </a>
   </nav>
 
-  <script src="js/dados.js?v=2.1.1"></script>
-  <script src="js/config.js?v=2.1.1"></script>
-  <script src="js/app.js?v=2.1.1"></script>
+  <script src="js/dados.js?v=2.4.0"></script>
+  <script src="js/anima.js?v=2.4.0"></script>
+  <script src="js/config.js?v=2.4.0"></script>
+  <script src="js/app.js?v=2.4.0"></script>
 </body>
 </html>

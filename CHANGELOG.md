@@ -8,6 +8,24 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 2.4.0 (23/12/2026)
+- Animações: tópicos, listas e blocos abrem e fecham com movimento; telas e abas trocam suavemente; o preço corre até o novo valor; a folha de localização sobe e desce.
+- Efeitos ao passar o mouse e ao tocar em botões, pacotes e controles.
+- Quem pede menos movimento no aparelho não vê animações.
+
+## 2.3.0 (23/12/2026)
+- Quantidade de cada vídeo: quantos Reels, vídeos curtos e longos.
+- Valor de cada vídeo nas Configurações (opcional; em branco, conta pelas horas de edição).
+- Margem por serviço nas Configurações. Casamento tradicional começa em 40%; os demais seguem a padrão.
+- Configurações em tópicos que abrem e fecham no lugar.
+- Descrição do serviço com o itálico próprio da Poppins, menos inclinado.
+
+## 2.2.0 (23/12/2026)
+- Descrição curta do serviço escolhido, abaixo da lista.
+- "Aniversário" e "Eventos" viram um serviço só: Eventos.
+- "Pré-wedding / Casal" passa a se chamar "Pre wedding".
+- Saem o serviço Família e a entrega de vídeo Teaser. Backups antigos continuam funcionando.
+
 ## 2.1.1 (22/12/2026)
 - Numeração no padrão SemVer.
 
