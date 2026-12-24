@@ -1,0 +1,12 @@
+{
+  "name": "calculadora",
+  "private": true,
+  "description": "Só para os testes: o app não tem build nem dependências.",
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "test:gravar": "node testes/gravar.js",
+    "versao": "node ferramentas/versao.js"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
