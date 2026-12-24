@@ -8,6 +8,11 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 3.2.0 (24/12/2026)
+- Lembrete na tela inicial quando a conta não está conectada: um toque abre a página de entrada. Também avisa quando a sincronização parou, quando há algo para escolher ou quando o app precisa ser atualizado.
+- O lembrete pode ser adiado: 7 dias para quem ainda não entrou, 1 dia quando a sincronização parou.
+- Sem internet, "Entrar com o Google" avisa em vez de sair do app.
+
 ## 3.1.0 (24/12/2026)
 - Sincronização entre aparelhos, em Configurações > Sincronização: entre com a conta Google no celular e no PC, e o que muda nas Configurações em um aparece no outro. Opcional: sem entrar, tudo continua como antes. O orçamento aberto e o nome do cliente não saem do aparelho.
 - Mudanças feitas em aparelhos diferentes se somam; no mesmo item, vale a mais recente. Sem internet, a mudança espera e vai depois.

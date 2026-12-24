@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=3.1.0">
+  <link rel="stylesheet" href="css/style.css?v=3.2.0">
 </head>
 <body>
   <div class="wrap">
@@ -39,6 +39,17 @@
     <div class="palco" id="palco">
       <!-- ===== Orçar ===== -->
       <section class="tela" id="vTrabalho" aria-label="Orçar">
+        <!-- Lembrete da conta: só aparece quando falta algo para sincronizar (nuvem.js) -->
+        <aside class="lembrete" id="lembrete" aria-label="Sincronização" hidden>
+          <a class="lembrete-link" id="lembreteLink" href="entrar.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 11.5a3.3 3.3 0 0 1-.5 6.5H7z"/></svg>
+            <span class="ln-txt"><span id="lembreteTitulo"></span><small id="lembreteTxt"></small></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <button type="button" class="btn-volta" id="lembreteFechar" aria-label="Lembrar depois" title="Lembrar depois">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </aside>
         <div class="servico" id="servicoBox">
           <h2 class="titulo-sec so-largo">Serviço</h2>
           <button type="button" class="campo-servico" id="btnServico" aria-expanded="false" aria-controls="servicosPainel">
@@ -365,7 +376,7 @@
           <div id="nuvemFora" class="cfg-secao">
             <p class="dica">Entre com a sua conta Google em cada aparelho: o que você mudar nas Configurações em um aparece nos outros. O orçamento aberto e o nome do cliente ficam só no aparelho.</p>
             <p class="aviso-caixa" id="nuvemMsg" hidden></p>
-            <a class="btn" href="entrar.html">Entrar com o Google</a>
+            <a class="btn" id="nuvemEntrar" href="entrar.html">Entrar com o Google</a>
           </div>
           <div id="nuvemEscolha" class="cfg-secao" hidden>
             <p class="dica">Este aparelho e a nuvem estão diferentes. Escolha o que vale em cada parte. Como este aparelho está agora fica guardado no histórico.</p>
@@ -421,12 +432,12 @@
     <div class="ufs" id="ufs"></div>
   </dialog>
 
-  <script src="js/dados.js?v=3.1.0"></script>
-  <script src="js/anima.js?v=3.1.0"></script>
-  <script src="js/config.js?v=3.1.0"></script>
-  <script src="js/pacotes.js?v=3.1.0"></script>
-  <script src="js/conta.js?v=3.1.0"></script>
-  <script src="js/nuvem.js?v=3.1.0"></script>
-  <script src="js/app.js?v=3.1.0"></script>
+  <script src="js/dados.js?v=3.2.0"></script>
+  <script src="js/anima.js?v=3.2.0"></script>
+  <script src="js/config.js?v=3.2.0"></script>
+  <script src="js/pacotes.js?v=3.2.0"></script>
+  <script src="js/conta.js?v=3.2.0"></script>
+  <script src="js/nuvem.js?v=3.2.0"></script>
+  <script src="js/app.js?v=3.2.0"></script>
 </body>
 </html>

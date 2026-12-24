@@ -20,7 +20,8 @@ module.exports = () => {
       const json = (r, status, corpo) => r.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(corpo) });
       const erro = (r, status, nome) => json(r, status, { error: { code: status, status: nome, message: nome } });
       await ctx.route(/\/js\/conta\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: ler('js/conta.js').replace(/^const NUVEM = .*$/m, PROJETO) }));
-      await ctx.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.google = { accounts: { id: { initialize(o) { this.o = o; }, renderButton(el) { const b = document.createElement('button'); b.id = 'googleFalso'; b.textContent = 'Fazer login com o Google'; b.onclick = () => this.o.callback({ credential: ${JSON.stringify(conta)} }); el.replaceChildren(b); } } } };` }));
+      await ctx.addInitScript((c) => { window.contaDeTeste = c; }, conta);
+      await ctx.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.google = { accounts: { id: { initialize(o) { this.o = o; }, renderButton(el) { const b = document.createElement('button'); b.id = 'googleFalso'; b.textContent = 'Fazer login com o Google'; b.onclick = () => this.o.callback({ credential: window.contaDeTeste }); el.replaceChildren(b); } } } };` }));
       await ctx.route(/^https:\/\/(identitytoolkit|securetoken|firestore)\.googleapis\.com\//, async (r) => {
         const req = r.request();
         const url = new URL(req.url());

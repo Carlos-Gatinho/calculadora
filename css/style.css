@@ -120,6 +120,14 @@ a { color: inherit; text-decoration: none; }
 .btn-icone { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-2); flex: 0 0 auto; }
 .btn-icone:hover { color: var(--ink); border-color: var(--ink-3); }
 
+/* ===== Lembrete da conta ===== */
+.lembrete { display: flex; align-items: center; min-height: var(--h-3); border: 1px solid var(--line-forte); border-radius: var(--r-1); background: var(--surface-2); }
+.lembrete-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e-3); padding: var(--e-2) 0 var(--e-2) var(--e-3); }
+.lembrete-link > svg { flex: 0 0 auto; color: var(--ink-suave); }
+.lembrete[data-tipo="atencao"] .lembrete-link > svg:first-child { color: var(--warn); }
+.lembrete .btn-volta { border: 0; background: none; color: var(--ink-2); cursor: pointer; }
+.lembrete:has(~ .servico.aberto) { display: none; }   /* a lista de serviços precisa do espaço */
+
 /* ===== Serviço ===== */
 .servico { position: relative; display: flex; flex-direction: column; gap: var(--v-titulo); }
 .campo-servico { position: relative; display: flex; align-items: center; gap: var(--e-3); width: 100%; min-height: var(--h-3); padding: var(--e-2) var(--e-4); border: 1px solid var(--line-forte); border-radius: var(--r-1); background: var(--surface); cursor: pointer; text-align: left; }

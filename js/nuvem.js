@@ -353,6 +353,41 @@ const Nuvem = (() => {
     try { await grava([escrita(`historico/${antes.id}`, antes.config)]); guarda({ antes: undefined }); } catch (e) { /* vai no próximo envio */ }
   }
 
+  /* ---------- Lembrete na tela inicial ----------
+     Aparece quando falta algo para sincronizar e leva direto para onde se resolve.
+     Fechar adia: 7 dias para quem não entrou (sincronizar é opcional), 1 dia para o que interrompeu a sincronização. */
+  const LEMBRETE = 'calc-cg-lembrete';
+  const DIA = 86400000;
+  const adia = (tipo, dias) => { try { localStorage.setItem(LEMBRETE, `${tipo}:${Date.now() + dias * DIA}`); } catch (e) { /* sem armazenamento */ } };
+  const adiou = (tipo) => { try { const [t, ate] = (localStorage.getItem(LEMBRETE) || '').split(':'); return t === tipo && +ate > Date.now(); } catch (e) { return false; } };
+  function lembreteAgora() {
+    const st = le();
+    if (!st.refresh) {
+      if (!navigator.onLine) return null;   // entrar precisa de internet
+      return st.uid
+        ? { tipo: 'entrar', href: 'entrar.html', titulo: 'Entre de novo na sua conta', txt: st.mudouEm ? 'Há mudanças só neste aparelho' : 'A sincronização parou neste aparelho' }
+        : { tipo: 'nova', href: 'entrar.html', titulo: 'Entre para sincronizar', txt: 'Suas configurações iguais no celular e no PC' };
+    }
+    return {
+      escolher: { tipo: 'escolher', href: '#config/nuvem', titulo: 'Escolha o que vale', txt: 'Este aparelho e a nuvem estão diferentes' },
+      atualizar: { tipo: 'atualizar', href: '#config/versao', titulo: 'Atualize o app', txt: 'Esta versão não consegue mais sincronizar' },
+      permissao: { tipo: 'permissao', href: '#config/nuvem', titulo: 'Conta sem acesso', txt: 'Esta conta não está liberada para sincronizar' },
+    }[situacao] || null;
+  }
+  function pintaLembrete() {
+    // durante a sincronização fica como está, para não piscar
+    if (situacao === 'enviando' && le().refresh) return;
+    const l = lembreteAgora();
+    const box = $('lembrete');
+    box.hidden = !l || adiou(l.tipo);
+    if (!l) return;
+    box.dataset.tipo = l.tipo === 'nova' ? 'convite' : 'atencao';
+    box.dataset.id = l.tipo;
+    $('lembreteLink').setAttribute('href', l.href);
+    $('lembreteTitulo').textContent = l.titulo;
+    $('lembreteTxt').textContent = l.txt;
+  }
+
   /* ---------- Página ---------- */
   const data = (ms) => new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const resumo = () => { const st = le(); return situacao === 'ok' && st.ultima ? `em dia · ${data(st.ultima)}` : TEXTOS[situacao]; };
@@ -375,6 +410,7 @@ const Nuvem = (() => {
     $('cfgRodape').textContent = dentro ? 'Tudo fica salvo neste aparelho e na sua conta, e muda o cálculo na hora.' : 'Tudo fica salvo neste aparelho e muda o cálculo na hora.';
     if (escolha) pintaEscolha();
     TelaConfig.resumos();
+    pintaLembrete();
   }
 
   function pintaEscolha() {
@@ -411,8 +447,12 @@ const Nuvem = (() => {
   }
 
   function liga() {
+    $('lembreteFechar').addEventListener('click', () => { const t = $('lembrete').dataset.id; adia(t, t === 'nova' ? 7 : 1); pintaLembrete(); });
+    // sem internet a página de entrada não abre: avisa em vez de sair do app
+    $('nuvemEntrar').addEventListener('click', (e) => { if (!navigator.onLine) { e.preventDefault(); marca(situacao, 'Sem internet. Tente de novo quando voltar.'); } });
+    window.addEventListener('offline', pintaLembrete);
     $('nuvemAgora').addEventListener('click', sincroniza);
-    $('nuvemSair').addEventListener('click', () => { if (confirm('Sair da conta neste aparelho? As configurações continuam aqui, mas param de sincronizar.')) sai(); });
+    $('nuvemSair').addEventListener('click', () => { if (confirm('Sair da conta neste aparelho? As configurações continuam aqui, mas param de sincronizar.')) { sai(); adia('nova', 7); pintaLembrete(); } });
     $('nuvemApagar').addEventListener('click', () => { if (confirm('Apagar a cópia da nuvem e todo o histórico? Não dá para desfazer. As configurações continuam em cada aparelho, e a sincronização para em todos.')) apagaTudo(); });
     $('nuvemPessoais').addEventListener('change', (e) => { Config.grava('semPessoais', !e.target.checked); });
     $('nuvemConfirma').addEventListener('click', confirmaEscolha);
@@ -436,7 +476,7 @@ const Nuvem = (() => {
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { if (le().mudouEm) sincroniza(); } else if (Date.now() - ultimoCiclo > 10000) sincroniza();
     });
-    window.addEventListener('online', () => agenda(500));
+    window.addEventListener('online', () => { pintaLembrete(); agenda(500); });
     setInterval(() => { if (!document.hidden && !escolha) sincroniza(); }, 60000);   // com o app aberto, busca novidades a cada minuto
     marca(le().refresh ? 'ok' : le().uid ? 'entrar' : 'desligada');
     sincroniza();

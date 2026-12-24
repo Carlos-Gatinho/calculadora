@@ -59,6 +59,10 @@ Pesos: 400 para texto, 500 para o que está escolhido, 600 para títulos e valor
 | Link | `--h-1` (32) | | | |
 | Folha que sobe | | `--r-3` (24) | | 16 |
 
+## Lembrete
+
+Faixa no topo da tela inicial (`.lembrete`), com `--h-3` de altura mínima e canto `--r-1`: ícone, título, uma linha de apoio e "Lembrar depois". Inteira tocável, leva direto para onde se resolve. Um por vez, sem vermelho; âmbar no ícone só quando algo parou de funcionar.
+
 ## Cartão de ajuste
 
 Três partes, sempre nesta ordem: **cabeçalho** (título e, à direita, "Voltar ao padrão"), **controle** e **pé** (`.ajuste-pe`: resultado, opção ou dica), que fica preso embaixo.

@@ -12,7 +12,7 @@ const HORA = 3600000;
 const abre = async (nuvem, op = {}) => { const p = await app.pagina({ nuvem, ...op }); p.setDefaultTimeout(8000); p.on('dialog', (d) => d.accept()); return p; };
 const estado = (p) => p.evaluate(() => Nuvem.resumo());
 const espera = (p, re, msg) => p.waitForFunction((r) => new RegExp(r).test(Nuvem.resumo()), re.source, { timeout: 8000 }).catch(async () => { throw new Error(`${msg || ''} esperava ${re}, está em "${await estado(p)}"`); });
-const entra = async (p) => { await p.evaluate(() => { location.hash = '#config/nuvem'; }); await p.click('a[href="entrar.html"]'); await p.click('#googleFalso'); await p.waitForURL(/#config\/nuvem$/); await espera(p, /em dia|escolha|liberada/); };
+const entra = async (p) => { await p.evaluate(() => { location.hash = '#config/nuvem'; }); await p.click('#nuvemEntrar'); await p.click('#googleFalso'); await p.waitForURL(/#config\/nuvem$/); await espera(p, /em dia|escolha|liberada/); };
 const sincroniza = async (p) => { await p.evaluate(() => { document.getElementById('nuvemAgora').click(); }); await p.waitForTimeout(150); await espera(p, /em dia/, 'sincronizar:'); };
 const pega = (p, k) => p.evaluate((x) => Config.le(x), k);
 const grava = (p, k, v) => p.evaluate(([a, b]) => Config.grava(a, b), [k, v]);
@@ -288,4 +288,83 @@ test('a página cabe em todas as larguras', async () => {
     await p.waitForSelector('[data-versao]');
     assert.ok(await cabe(), `ligada em ${largura}`);
   }
+});
+
+const lembrete = async (p) => ((await p.isVisible('#lembrete')) ? p.texto('lembreteTitulo') : null);
+
+test('lembrete: sem conta, leva à entrada e some depois de entrar', async () => {
+  for (const [largura, altura] of [[390, 844], [1366, 850]]) {
+    const p = await abre(falso(), { largura, altura });
+    assert.equal(await lembrete(p), 'Entre para sincronizar');
+    await p.click('#lembreteLink');
+    await p.waitForURL(/entrar\.html$/);
+    await p.click('#googleFalso');
+    await p.waitForURL(/#config\/nuvem$/);
+    await espera(p, /em dia/);
+    await p.evaluate(() => { location.hash = ''; });
+    assert.equal(await lembrete(p), null);
+    assert.deepEqual(p.problemas, []);
+  }
+});
+
+test('lembrete: fechar adia por 7 dias, e sair de propósito também', async () => {
+  const p = await abre(falso());
+  await p.click('#lembreteFechar');
+  assert.equal(await lembrete(p), null);
+  await p.reload();
+  assert.equal(await lembrete(p), null);
+  const dias = await p.evaluate(() => (+localStorage.getItem('calc-cg-lembrete').split(':')[1] - Date.now()) / 86400000);
+  assert.equal(Math.round(dias), 7);
+  await p.evaluate(() => localStorage.setItem('calc-cg-lembrete', `nova:${Date.now() - 1}`));
+  await p.reload();
+  assert.equal(await lembrete(p), 'Entre para sincronizar');
+  await entra(p);
+  await p.click('#nuvemSair');
+  await p.evaluate(() => { location.hash = ''; });
+  assert.equal(await lembrete(p), null);
+});
+
+test('lembrete: entrada vencida avisa das mudanças guardadas, que vão ao entrar de novo', async () => {
+  const { nuvem, cel } = await dois();
+  await cel.evaluate(() => localStorage.setItem('calc-cg-lembrete', `nova:${Date.now() + 9e8}`));   // ter adiado o convite não esconde o problema
+  nuvem.revogada = true;
+  await cel.evaluate(() => { location.hash = ''; });
+  await cel.reload();
+  await espera(cel, /entre de novo/);
+  assert.equal(await lembrete(cel), 'Entre de novo na sua conta');
+  await grava(cel, 'piso', 515);
+  await cel.reload();
+  assert.equal(await cel.texto('lembreteTxt'), 'Há mudanças só neste aparelho');
+  nuvem.revogada = false;
+  await cel.click('#lembreteLink');
+  await cel.click('#googleFalso');
+  await cel.waitForURL(/#config\/nuvem$/);
+  await espera(cel, /em dia/);
+  assert.equal(nuvem.config().piso, 515);
+});
+
+test('lembrete: escolha pendente abre a página certa', async () => {
+  const nuvem = falso();
+  const cel = await abre(nuvem, { config: TABELA });
+  await entra(cel);
+  const pc = await abre(nuvem, { largura: 1366, altura: 850, config: { ...TABELA, piso: 600 } });
+  await entra(pc);
+  await espera(pc, /escolha/);
+  await pc.evaluate(() => { location.hash = ''; });
+  assert.equal(await lembrete(pc), 'Escolha o que vale');
+  await pc.click('#lembreteLink');
+  await pc.waitForSelector('#nuvemConfirma');
+});
+
+test('lembrete: sem internet não oferece entrar', async () => {
+  const p = await abre(falso());
+  await p.context().setOffline(true);
+  await p.waitForSelector('#lembrete', { state: 'hidden' });
+  await p.evaluate(() => { location.hash = '#config/nuvem'; });
+  await p.click('#nuvemEntrar');
+  assert.match(p.url(), /#config\/nuvem$/, 'não sai do app');
+  assert.match(await p.texto('nuvemMsg'), /Sem internet/);
+  await p.context().setOffline(false);
+  await p.evaluate(() => { location.hash = ''; });
+  await p.waitForSelector('#lembrete', { state: 'visible' });
 });
