@@ -104,6 +104,7 @@ test('computador: blocos alinhados e do mesmo tamanho', async () => {
 test('nenhuma tela passa da largura do aparelho', async () => {
   for (const [largura, altura] of [[320, 568], [390, 844], [820, 1180], [980, 700], [1366, 850]]) {
     const p = await app.pagina({ largura, altura, config: TABELA });
+    await p.evaluate(() => document.documentElement.style.setProperty('--font', 'Verdana, "DejaVu Sans"'));   // letra larga: o pior caso
     for (const h of ['trabalho', 'preco', 'orcamento', 'texto', 'config', 'config/pacotes']) {
       await p.evaluate((x) => { location.hash = '#' + x; }, h);
       await p.waitForTimeout(30);

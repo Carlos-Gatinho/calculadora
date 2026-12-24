@@ -365,7 +365,8 @@ details.recolhe > summary .resumo { font-size: var(--f-1); color: var(--ink-2); 
 .barra-volta { display: flex; align-items: center; gap: var(--e-2); margin-left: calc(var(--e-3) * -1); min-height: var(--h-3); }
 .btn-volta { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex: 0 0 auto; }
 .btn-volta:hover { background: var(--surface); }
-.titulo-barra { margin: 0; flex: 1; font-size: var(--f-5); font-weight: 600; }
+.titulo-barra { margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--f-5); font-weight: 600; }
+@media (max-width: 360px) { .barra-volta .btn-pilula svg { display: none; } }
 #vTexto textarea { min-height: 52vh; padding: var(--e-4); border-radius: var(--r-1); background: var(--surface); line-height: 1.55; font-size: var(--f-4); resize: vertical; }
 #vTexto textarea:focus { border-color: var(--accent); }
 
