@@ -139,4 +139,11 @@ test('funciona sem internet depois da primeira visita', async () => {
   await p.context().setOffline(true);
   await p.reload();
   assert.equal(await p.texto('rPreco'), 'R$ 770');
+  // a página de entrada avisa e deixa voltar, sem tomar o lugar do app
+  await p.goto(`${app.url}entrar.html`);
+  await p.waitForFunction(() => /Verifique a internet/.test(document.getElementById('aviso').textContent));
+  await p.click('.btn-volta');
+  await p.waitForSelector('#rPreco', { state: 'attached' });
+  await p.goto(app.url);
+  assert.equal(await p.texto('rPreco'), 'R$ 770');
 });

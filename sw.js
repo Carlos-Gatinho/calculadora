@@ -1,18 +1,20 @@
 /* Funciona offline: guarda os arquivos do app e as fontes.
    Ao publicar uma versão nova, aumente VERSAO e o ?v= aqui e no index.html.
    Versão no padrão SemVer (MAIOR.MENOR.CORREÇÃO); ver CHANGELOG.md. */
-const VERSAO = 'calc-cg-3.2.0';
+const VERSAO = 'calc-cg-3.2.1';
 const ARQUIVOS = [
   './',
   './index.html',
-  './css/style.css?v=3.2.0',
-  './js/dados.js?v=3.2.0',
-  './js/anima.js?v=3.2.0',
-  './js/config.js?v=3.2.0',
-  './js/pacotes.js?v=3.2.0',
-  './js/conta.js?v=3.2.0',
-  './js/nuvem.js?v=3.2.0',
-  './js/app.js?v=3.2.0',
+  './entrar.html',
+  './css/style.css?v=3.2.1',
+  './js/dados.js?v=3.2.1',
+  './js/anima.js?v=3.2.1',
+  './js/config.js?v=3.2.1',
+  './js/pacotes.js?v=3.2.1',
+  './js/conta.js?v=3.2.1',
+  './js/nuvem.js?v=3.2.1',
+  './js/app.js?v=3.2.1',
+  './js/entrar.js?v=3.2.1',
   './manifest.webmanifest',
   './assets/logo-icone.png',
   './assets/logo-texto.png',
@@ -44,11 +46,12 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin && !fonte) return;
 
   if (req.mode === 'navigate') {
-    if (url.pathname.endsWith('/entrar.html')) return;   // entrar precisa de internet, e não pode tomar o lugar do app no cache
+    // cada página no seu lugar. Entrar precisa de internet, mas sem ela a própria página avisa e tem como voltar
+    const pagina = url.pathname.endsWith('/entrar.html') ? './entrar.html' : './index.html';
     e.respondWith(
       fetch(req, { cache: 'no-cache' })
-        .then((res) => { const copia = res.clone(); caches.open(VERSAO).then((c) => c.put('./index.html', copia)); return res; })
-        .catch(() => caches.match('./index.html'))
+        .then((res) => { const copia = res.clone(); caches.open(VERSAO).then((c) => c.put(pagina, copia)); return res; })
+        .catch(() => caches.match(pagina))
     );
     return;
   }

@@ -8,6 +8,9 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 3.2.1 (24/12/2026)
+- Sem internet, a página de entrada abre com um aviso e o botão de voltar, em vez da tela de erro do navegador.
+
 ## 3.2.0 (24/12/2026)
 - Lembrete na tela inicial quando a conta não está conectada: um toque abre a página de entrada. Também avisa quando a sincronização parou, quando há algo para escolher ou quando o app precisa ser atualizado.
 - O lembrete pode ser adiado: 7 dias para quem ainda não entrou, 1 dia quando a sincronização parou.

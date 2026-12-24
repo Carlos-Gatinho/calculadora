@@ -23,8 +23,7 @@ test('a versão é a mesma no sw.js, no index.html e no CHANGELOG', () => {
 
 test('todo arquivo do app está na página e no modo offline', () => {
   doApp.forEach((a) => {
-    if (a === 'js/entrar.js') { assert.ok(entrar.includes(`"${a}?v=`)); return; }   // só com internet
-    assert.ok(html.includes(`"${a}?v=`), `${a} não está no index.html`);
+    assert.ok((a === 'js/entrar.js' ? entrar : html).includes(`"${a}?v=`), `${a} não está na página`);
     assert.ok(sw.includes(`'./${a}?v=`), `${a} não está na lista do sw.js`);
   });
   [...sw.matchAll(/'\.\/([^'?]+)(?:\?[^']*)?'/g)].forEach(([, a]) => assert.ok(fs.existsSync(path.join(RAIZ, a)), `sw.js lista ${a}, que não existe: o app deixaria de instalar`));
