@@ -8,5 +8,5 @@
     "versao": "node ferramentas/versao.js"
   },
   "engines": { "node": ">=22" },
-  "devDependencies": { "playwright": "1.63.0" }
+  "devDependencies": { "playwright": "1.66.1" }
 }
