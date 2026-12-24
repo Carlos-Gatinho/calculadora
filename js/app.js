@@ -248,7 +248,8 @@
   }
 
   function montaServicos() {
-    $('servicos').innerHTML = SERVICOS.map((s) => `<button type="button" class="chip" role="radio" data-id="${s.id}">${esc(s.nome)}</button>`).join('');
+    $('servicos').innerHTML = GRUPOS.map(([g, nome]) => `<div class="sv-grupo" role="group" aria-labelledby="g-${g}"><h3 id="g-${g}">${nome}</h3><div class="sv-itens">${
+      SERVICOS.filter((s) => s.grupo === g).map((s) => `<button type="button" class="chip" role="radio" data-id="${s.id}" title="${esc(s.nome)}">${esc(s.curto || s.nome)}</button>`).join('')}</div></div>`).join('');
     $('videos').innerHTML = VIDEOS.map((v) => `
       <div class="passo">
         <span class="ps-nome" id="nv-${v.id}">${esc(v.nome)}<small id="sv-${v.id}"></small></span>
@@ -304,8 +305,35 @@
   }
 
   /* ---------- Render ---------- */
-  let compAberta = false;   // composição do preço: fechada por padrão
-  let copiado = false;
+  let compAberta = false;   // composição do preço: resumida por padrão
+
+  // Linha de ajuste (celular): o que está valendo agora
+  function linha(folha, sub, val) {
+    const el = document.querySelector(`#linhas [data-folha="${folha}"]`);
+    el.querySelector('small').textContent = sub;
+    el.querySelector('b').textContent = val;
+  }
+
+  // As réguas (rodapé, tela Preço e folha de ajuste) mostram sempre a mesma coisa
+  function pintaReguas(faixa, preco) {
+    const topo = faixa ? Math.max(faixa[1] * 1.25, preco * 1.1) : 1;
+    const pos = (v) => (v / topo) * 100;
+    const preso = (v) => Math.min(92, Math.max(8, v));
+    document.querySelectorAll('.regua').forEach((el) => {
+      el.hidden = !faixa;
+      if (!faixa) return;
+      el.querySelector('.regua-faixa').style.left = pos(faixa[0]) + '%';
+      el.querySelector('.regua-faixa').style.width = (pos(faixa[1]) - pos(faixa[0])) + '%';
+      el.querySelector('.regua-marca').style.left = Math.min(98, pos(preco)) + '%';
+      el.querySelectorAll('.regua-lim').forEach((l) => {
+        l.style.left = preso(pos(faixa[l.dataset.lim])) + '%';
+        l.textContent = faixa[l.dataset.lim].toLocaleString('pt-BR');
+      });
+    });
+  }
+
+  const ARREDONDA = { 10: 'múltiplo de 10', 50: 'múltiplo de 50', final7: 'final 7' };
+  const marcaSeg = (id, v) => document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute('aria-checked', b.dataset.v === v));
 
   function render() {
     const s = servico();
@@ -321,27 +349,24 @@
     const adicionais = fixo ? r.extras.reduce((t, x) => t + x.qtd, 0) : 0;
     const mais = fixo ? (adicionais ? ` + ${adicionais} ${adicionais > 1 ? 'adicionais' : 'adicional'}` : '') : vids.map((v) => ' + ' + nomeVideoCurto(v)).join('');
     const nomePacote = fixo ? r.pac.nome : r.p.nome;
+    const horaReal = r.horas ? r.recebe / r.horas : 0;
 
     // Preço fixo ou pelas horas: cada modo mostra só os controles que mudam o preço
-    $('modoBox').hidden = !tabelaDe();
-    document.querySelectorAll('#modo button').forEach((b) => b.setAttribute('aria-checked', b.dataset.v === (fixo ? 'tabela' : 'horas')));
-    ['blocoMidia', 'blocoTempo', 'blocoMargem', 'premissas', 'campoPix'].forEach((id) => { $(id).hidden = fixo; });
-    ['blocoExtras', 'deslPrevisto'].forEach((id) => { $(id).hidden = !fixo; });
+    $('modo').hidden = !tabelaDe();
+    $('modo').value = fixo ? 'tabela' : 'horas';
+    $('blocoMidia').hidden = $('campoPix').hidden = fixo;
+    $('deslPrevisto').hidden = !fixo;
+    const usa = { ajVideos: !fixo && S.midia !== 'foto', ajExtras: fixo && extrasDe(r.pac).length > 0, ajTempo: !fixo, ajDesl: true, ajMargem: !fixo, ajPremissas: !fixo };
+    Object.entries(usa).forEach(([id, v]) => { $(id).hidden = !v; document.querySelector(`#linhas [data-folha="${id}"]`).hidden = !v; });
 
     $('dicaTaxas').textContent = (fixo ? `Até ${parcelasTabela()}x vale o preço de cartão da tabela. Acima disso, a taxa da InfinitePay entra sobre o preço no Pix.` : 'Taxas da InfinitePay, repassadas ao cliente.') + ' Para mudar: Configurações > Pagamento.';
-
-    // Faixa do preço (aba Trabalho)
-    $('fpTitulo').textContent = `${nomeCurto(s)} · ${nomePacote}${mais}`;
-    $('fpSub').textContent = fixo ? `Pix ${brl(r.pix)} · cartão até ${parcelasTabela()}x` : `${S.viagem ? 'viagem · ' : ''}${sem} semestre · sua hora ${brl(r.hAlvo)}`;
-    Anima.numero($('fpPreco'), r.preco, brl);
     $('localTxt').textContent = `${estadoNome()} · ${porteNome()}`;
-    $('premResumo').textContent = `${brl(r.hAlvo)}/h · imposto ${S.imposto}% · ${{ 10: 'múltiplo de 10', 50: 'múltiplo de 50', final7: 'final 7' }[S.arredondar] || ''}`;
 
     // Seleções
+    $('servicoNome').textContent = nomeCurto(s);
     document.querySelectorAll('#servicos .chip').forEach((b) => b.setAttribute('aria-checked', b.dataset.id === S.servico));
     if ($('servicoDesc').textContent !== s.desc) { $('servicoDesc').textContent = s.desc; Anima.surge($('servicoDesc')); }
-    document.querySelectorAll('#midia button').forEach((b) => b.setAttribute('aria-checked', b.dataset.v === S.midia));
-    Anima.mostra($('videoBox'), S.midia !== 'foto');
+    marcaSeg('midia', S.midia);
     VIDEOS.forEach((v) => {
       const q = S.qtd[v.id] || 0;
       const x = C().videos[v.id];
@@ -351,7 +376,11 @@
       document.querySelector(`#videos [data-id="${v.id}"][data-d="-1"]`).disabled = !q;
       document.querySelector(`#videos [data-id="${v.id}"][data-d="1"]`).disabled = q >= MAX_VIDEOS;
     });
+    const nv = vids.reduce((t, v) => t + v.qtd, 0);
+    linha('ajVideos', nv ? vids.map(nomeVideoCurto).join(', ') : 'escolha o que você entrega', nv || 'nenhum');
 
+    // três pacotes cabem lado a lado; com mais texto (preço fixo), um embaixo do outro
+    $('pacotes').classList.toggle('grade', !fixo);
     if (fixo) renderPacotesFixos(r); else renderPacotesHoras(r);
 
     // Deslocamento
@@ -369,95 +398,95 @@
     $('avisoViagem').textContent = S.viagem
       ? `Modo viagem: o Uber sai da conta e entram os valores abaixo.`
       : `Acima de ${lim} km, fora da Grande Belém: considere o modo viagem.`;
-    $('noiteRot').textContent = `Volta após 22 h`;
     $('noite').setAttribute('aria-label', `Volta após 22 h (+${Math.round(C().uber.noite * 100)}%)`);
     $('noite').disabled = S.viagem;
     if (d.viagem) { $('deslTxt').textContent = 'Viagem no custo'; }
     else if (!S.km) { $('deslTxt').textContent = 'Sem deslocamento'; }
     else { $('deslTxt').textContent = `Ida e volta, pico · ~${Math.round(d.minutos)} min cada${S.noite ? ' · volta +' + Math.round(C().uber.noite * 100) + '%' : ''}`; }
     $('deslVal').textContent = brl(d.total);
+    $('voltaDesl').hidden = S.km === KM_PADRAO && !S.noite && !S.viagem;
+    $('voltaDesl').textContent = `Voltar aos ${KM_PADRAO} km`;
+    linha('ajDesl', (S.viagem ? 'modo viagem' : !S.km ? 'sem deslocamento' : `${S.km} km, ida e volta no pico${S.noite ? ', noite' : ''}`) + (fixo ? ' · previsto no pacote' : ''), brl(d.total));
     $('atalhos').hidden = !C().atalhos.length || S.viagem;
     document.querySelectorAll('#atalhos .chip').forEach((b) => b.setAttribute('aria-pressed', !S.viagem && b.dataset.nome === S.atalho && +b.dataset.km === S.km));
     if (fixo) {
       const a_mais = r.deslReal - r.uber;
       $('deslPrevisto').textContent = `O pacote já conta com ${brl(r.uber)} de deslocamento${r.visitas > 1 ? ` (${r.visitas} visitas)` : ''}.`
         + (a_mais >= 1 ? ` Este trabalho pode custar ${brl(a_mais)} a mais: a diferença não entra no preço nem na sobra.` : '');
+      if (a_mais >= 1) linha('ajDesl', `pode custar ${brl(a_mais)} a mais que o previsto`, brl(d.total));
     }
 
-    // ===== Aba Preço =====
-    $('precoCtx').textContent = `${s.nome} · ${nomePacote}${fixo ? mais : ''} · ${MIDIA[midia]} · ${estadoNome()}, ${porteNome()}`;
-    $('rPreco').textContent = brl(r.preco);
-    $('rPagLinha').textContent = fixo ? junto(`${S.parcelas > 1 ? `${S.parcelas}x de ${brlc(pg.parcela)} no cartão${pg.total > r.preco ? ` (total ${brl(pg.total)})` : ''}` : 'no cartão à vista'} · Pix ou dinheiro ${brl(r.pix)}`) : `Pix à vista ${brl(pg.pix)}` + (S.parcelas > 1 ? ` · ou ${S.parcelas}x de ${brl(pg.parcela)} no cartão` : '');
+    // ===== Preço: rodapé, tela Preço e folha de ajuste =====
+    $('dkRot').textContent = `Preço final · Pix ${brl(pg.pix)}`;
+    Anima.numero($('dkPreco'), r.preco, brl);
+    $('dkRecebe').textContent = `${brl(r.recebe)} · ${brl(horaReal)}/h`;
+    $('precoCtx').textContent = `${nomeCurto(s)} · ${nomePacote}${fixo ? mais : ''} · ${MIDIA[midia]}`;
+    Anima.numero($('rPreco'), r.preco, brl);
+    $('rPixRot').textContent = fixo ? 'Pix ou dinheiro' : 'O cliente paga no Pix';
+    $('rPix').textContent = brl(pg.pix);
+    $('rCartaoRot').textContent = S.parcelas > 1 ? `No cartão, total ${brl(pg.total)}` : 'No cartão à vista';
+    $('rCartao').textContent = S.parcelas > 1 ? `${S.parcelas}x ${brlc(pg.parcela)}` : brl(pg.total);
     $('avisoPiso').hidden = !r.pisoAplicado;
     $('avisoPiso').textContent = r.pisoAplicado ? `Subiu para respeitar o piso de ${brl(C().piso)}${S.pix > 0 ? ' no Pix' : ''}. O cálculo deu ${brl(r.bruto)}.` : '';
+
+    const base = fixo ? r.pix : r.preco;
+    const pRec = base ? Math.round((r.recebe / base) * 100) : 0;
+    $('recebeRot').textContent = `Você recebe · ${pRec}%`;
+    $('custoRot').textContent = `Custos · ${100 - pRec}%`;
     $('rRecebe').textContent = brl(r.recebe);
     $('rCusto').textContent = brl(r.custosTotal);
-    $('recebeSub').textContent = fixo ? 'o que sobra do preço no Pix' : 'mão de obra + margem';
-    $('custoSub').textContent = fixo ? 'imposto, Uber e custo fixo' : 'operação + imposto';
-
-    const horaReal = r.horas ? r.recebe / r.horas : 0;
+    $('custoSub').textContent = fixo ? 'imposto, Uber e custo fixo' : 'operação e imposto';
     $('iHora').textContent = brl(horaReal) + '/h';
     const hd = +C().horaDesign;
-    $('iHoraSub').textContent = (fixo ? `cerca de ${num(r.horas)} h no total${r.pac.fotosInternas ? ` · ${r.pac.fotos ? `${r.pac.fotos} + ` : ''}${r.pac.fotosInternas} fotos previstas` : ''} · ` : '') + `base do ${sem} semestre: ${brl(r.hAlvo)}` + (hd ? ` · ${num(horaReal / hd)}× a hora de design` : '');
+    $('iHoraSub').textContent = (fixo ? `Cerca de ${num(r.horas)} h no total${r.pac.fotosInternas ? ` · ${r.pac.fotos ? `${r.pac.fotos} + ` : ''}${r.pac.fotosInternas} fotos previstas` : ''} · base` : 'Base') + ` do ${sem} semestre: ${brl(r.hAlvo)}/h` + (hd ? ` · ${num(horaReal / hd)}× a hora de design` : '') + '.';
     const pct = r.hAlvo ? Math.round((horaReal / r.hAlvo - 1) * 100) : 0;
-    $('iHoraPct').textContent = r.hAlvo ? `${pct >= 0 ? '+' : '−'}${Math.abs(pct)}%` : '';
+    $('iHoraPct').textContent = r.hAlvo ? `(${pct >= 0 ? '+' : '−'}${Math.abs(pct)}%)` : '';
     $('iHoraPct').className = pct >= 0 ? 'mais' : 'menos';
 
-    // Régua
+    // Mercado
     const faixa = faixaMercado(midia, vids);
-    $('reguaLocal').textContent = `${nomeCurto(s)} (${MIDIA[midia]}) · ${estadoNome()} · ${porteNome()}`;
-    const selo = $('selo');
-    const msg = $('reguaMsg');
-    if (faixa) {
-      const topo = Math.max(faixa[1] * 1.25, r.preco * 1.1);
-      const pos = (v) => (v / topo) * 100;
-      const preso = (v) => Math.min(92, Math.max(8, v));
-      $('reguaFaixa').style.left = pos(faixa[0]) + '%';
-      $('reguaFaixa').style.width = (pos(faixa[1]) - pos(faixa[0])) + '%';
-      $('reguaMarca').style.left = Math.min(98, pos(r.preco)) + '%';
-      $('reguaBolha').style.left = preso(pos(r.preco)) + '%';
-      $('reguaBolha').textContent = brl(r.preco);
-      $('reguaMin').style.left = preso(pos(faixa[0])) + '%';
-      $('reguaMax').style.left = preso(pos(faixa[1])) + '%';
-      $('reguaMin').textContent = faixa[0].toLocaleString('pt-BR');
-      $('reguaMax').textContent = faixa[1].toLocaleString('pt-BR');
-      const est = r.preco < faixa[0] ? 'abaixo' : r.preco > faixa[1] ? 'acima' : 'ok';
-      selo.className = 'selo ' + est;
-      selo.textContent = { abaixo: 'Abaixo da faixa', acima: 'Acima da faixa', ok: 'Dentro da faixa' }[est];
-      msg.className = 'dica' + (est === 'ok' ? '' : ' regua-msg-' + est);
-      msg.textContent = est === 'abaixo' ? `${brl(faixa[0] - r.preco)} abaixo do mínimo de ${estadoNome()}, ${porteNome().toLowerCase()}.`
-        : est === 'acima' ? `${brl(r.preco - faixa[1])} acima do máximo. Vale explicar no texto o que está incluso.`
-        : `Faixa com Belém como base, estimativa de ${midia === 'foto' ? '23/12/2026' : midia === 'video' ? '04/12/2026' : 'dezembro de 2026'}.`;
-      $('regua').hidden = false;
-    } else {
-      selo.className = 'selo vazio'; selo.textContent = 'Sem faixa';
-      msg.className = 'dica'; msg.textContent = 'Escolha uma entrega de vídeo para ver a faixa de mercado.';
-      $('regua').hidden = true;
-    }
+    pintaReguas(faixa, r.preco);
+    const est = !faixa ? 'vazio' : r.preco < faixa[0] ? 'abaixo' : r.preco > faixa[1] ? 'acima' : 'ok';
+    const estTxt = { vazio: 'Sem faixa', abaixo: 'Abaixo da faixa', acima: 'Acima da faixa', ok: 'Dentro da faixa' }[est];
+    document.querySelectorAll('.estado').forEach((el) => {
+      el.dataset.est = est;
+      el.textContent = r.pisoAplicado && el.closest('.dock') ? `No piso de ${brl(C().piso)}` : estTxt;
+      if (r.pisoAplicado && el.closest('.dock')) el.dataset.est = 'abaixo';
+    });
+    $('dkMercado').textContent = faixa ? `Mercado: ${faixa.map((v) => v.toLocaleString('pt-BR')).join(' a ')}` : 'escolha um vídeo';
+    $('reguaMsg').textContent = est === 'vazio' ? 'Escolha uma entrega de vídeo para ver a faixa de mercado.'
+      : est === 'abaixo' ? `${brl(faixa[0] - r.preco)} abaixo do mínimo de ${estadoNome()}, ${porteNome().toLowerCase()}.`
+      : est === 'acima' ? `${brl(r.preco - faixa[1])} acima do máximo. Vale explicar no texto o que está incluso.` : '';
+    $('reguaMsg').hidden = est === 'ok';
 
-    // Composição: barra colorida + lista (recolhida por padrão)
+    // Folha de ajuste aberta: quanto o preço mudou desde que ela abriu
+    Anima.numero($('imPreco'), r.preco, brl);
+    $('imRecebe').textContent = `${brl(r.recebe)} · ${brl(horaReal)}/h`;
+    const dif = precoAntes === null ? 0 : r.preco - precoAntes;
+    $('imDif').textContent = dif ? `${dif > 0 ? '+' : '−'} ${brl(Math.abs(dif))}` : '';
+    precoAgora = r.preco;
+
+    // Composição: resumida em até 5 partes, ou cada custo com a sua explicação
     const linhas = fixo ? linhasTabela(r) : linhasHoras(r);
-    const base = fixo ? r.pix : r.preco;
-    $('composicao').innerHTML = linhas.map(([k, a, v]) => `<dt><span class="amostra cor-${k}"></span><span>${a}</span></dt><dd>${brl(v)}</dd>`).join('')
-      + `<dt class="total">${fixo ? 'Preço no Pix' : 'Preço final'}</dt><dd class="total">${brl(base)}</dd>`;
+    const partes = compAberta ? linhas : resume(linhas);
+    $('composicao').innerHTML = partes.map(([k, a, v]) => `<dt><span class="amostra cor-${k}"></span><span>${a}</span></dt><dd>${brl(v)}</dd>`).join('')
+      + (compAberta ? `<dt class="total">${fixo ? 'Preço no Pix' : 'Preço final'}</dt><dd class="total">${brl(base)}</dd>` : '');
+    const vis = partes.filter(([, , v]) => v > 0.5);
     const barra = $('compBarra');
-    barra.innerHTML = linhas.filter(([, , v]) => v > 0.5).map(([k]) => `<span class="cor-${k}"></span>`).join('');
-    const vis = linhas.filter(([, , v]) => v > 0.5);
+    barra.innerHTML = vis.map(([k]) => `<span class="cor-${k}"></span>`).join('');
     [...barra.children].forEach((el, i) => { el.style.flex = `${vis[i][2]} 1 0`; });
-    const pRec = base ? Math.round((r.recebe / base) * 100) : 0;
-    $('compRecebe').textContent = `Você recebe ${pRec}%`;
-    $('compCusto').textContent = `Custos e imposto ${100 - pRec}%`;
     barra.setAttribute('aria-label', `Você recebe ${brl(r.recebe)} de ${brl(base)}; custos e imposto ${brl(r.custosTotal)}`);
-    Anima.mostra($('composicao'), compAberta);
+    $('compMais').hidden = !compAberta;
     $('compToggle').setAttribute('aria-expanded', compAberta);
-    $('compAcao').textContent = compAberta ? 'Fechar' : 'Ver detalhes';
+    $('compToggle').textContent = compAberta ? 'Ver resumo' : 'Ver cada custo';
 
-    // ===== Aba Orçamento =====
+    // ===== Enviar =====
     $('orcCtx').textContent = `${nomeCurto(s)} · ${nomePacote}${mais}`;
     $('orcPreco').textContent = brl(r.preco);
     if (document.activeElement !== $('pix')) $('pix').value = S.pix;
     if (document.activeElement !== $('sinal')) $('sinal').value = S.sinal;
     $('parcelas').value = S.parcelas;
+    $('condResumo').textContent = `${!fixo && S.pix > 0 ? `Pix −${num(S.pix)}% · ` : ''}sinal ${num(S.sinal)}% · ${S.parcelas}x · ${S.validade} ${S.validade > 1 ? 'dias' : 'dia'}`;
     const sinalDe = (v, total) => `${brl(v)} + ${brl(total - v)}`;
     const cartao = S.parcelas > 1 ? `${S.parcelas}x ${brlc(pg.parcela)}` : brl(pg.total);
     $('pagamento').innerHTML = [
@@ -471,11 +500,29 @@
     if (document.activeElement !== $('local')) $('local').value = S.local;
     if (document.activeElement !== $('validade')) $('validade').value = S.validade;
     if (!zapEditado) $('zap').value = textoZap(r, pg);
-    $('zapPrevia').textContent = $('zap').value;
-    $('zapEditadoAviso').hidden = !zapEditado;
-    mostraCopiado();
-
+    mostraTexto();
     salvar();
+  }
+
+  // Junta os custos do negócio em uma linha só e tira as explicações
+  function resume(linhas) {
+    const JUNTA = { dep: 'fixos', fundo: 'fixos' };
+    const NOMES = { fixos: 'Custos fixos e equipamento' };
+    const out = [];
+    linhas.forEach(([k, a, v]) => {
+      const para = JUNTA[k] || k;
+      const ja = out.find((x) => x[0] === para);
+      if (ja) { ja[1] = NOMES[para] || ja[1]; ja[2] += v; } else out.push([para, a.replace(/ <small>.*<\/small>$/, ''), v]);
+    });
+    return out;
+  }
+
+  // O texto que o cliente lê e o link do WhatsApp andam juntos
+  function mostraTexto() {
+    const txt = $('zap').value;
+    $('zapPrevia').textContent = txt;
+    $('zapEditadoAviso').hidden = !zapEditado;
+    $('abrirZap').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
   }
 
   // Modo pelas horas: preço de cada pacote, tempos, margem e premissas
@@ -489,13 +536,13 @@
       const c = calcula(i);
       const q = c.p;
       const partes = [];
-      if (q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de cobertura`);
+      if (q.cobertura) partes.push(fmtH(q.tempos.captacao));
       if (q.fotos) partes.push(q.cobertura ? `~${q.fotos} fotos` : `${q.fotos} fotos`);
       if (q.vids.length) partes.push(q.vids.map(nomeVideoCurto).join(' + '));
-      if (!q.cobertura) partes.push(`${fmtH(q.tempos.captacao)} de ensaio`);
+      if (!q.cobertura) partes.push(fmtH(q.tempos.captacao));
       const ajustado = i === S.pacote && Object.keys(S.ajustes).length;
       b.setAttribute('aria-checked', i === S.pacote);
-      b.querySelector('.p-txt').innerHTML = `<span class="p-nome">${esc(q.nome)}</span><span class="p-desc">${partes.join(' · ')}</span>${ajustado ? '<span class="p-ajuste">tempos ajustados</span>' : ''}`;
+      b.querySelector('.p-txt').innerHTML = `<span class="p-nome">${esc(q.nome)}</span><span class="p-desc">${partes.join(' · ')}</span>${ajustado ? '<span class="p-ajuste">ajustado</span>' : ''}`;
       b.querySelector('.p-preco').textContent = brl(c.preco);
     });
 
@@ -507,18 +554,26 @@
       document.querySelector(`#tempos [data-k="${c.k}"][data-d="1"]`).disabled = t[c.k] >= c.max;
     });
     $('restaurar').hidden = !Object.keys(S.ajustes).length;
+    const total = t.fixo + t.captacao + t.edFoto + t.edVideo;
+    linha('ajTempo', [`${fmtH(t.captacao)} de captação`, t.edFoto + t.edVideo ? `${fmtH(t.edFoto + t.edVideo)} de edição` : ''].filter(Boolean).join(' + '), fmtH(total));
     $('tempoFixo').textContent = `+ ${fmtH(t.fixo)} fixa de atendimento e entrega, já somada no preço.${S.midia === 'ambos' ? ` Em foto + vídeo, a captação conta ${num(FOTO_VIDEO_CAPTACAO)}× no preço.` : ''}${r.vidValor ? ' Vídeo com valor definido não muda de preço com as horas.' : ''}`;
 
     // Margem e premissas
     $('margem').value = S.margem; preencheSlider($('margem'));
     $('margemOut').textContent = S.margem + '%';
     const mPadrao = Config.margemDe(C(), S.servico);
-    $('margemPadrao').textContent = `Padrão de ${s.nome}: ${mPadrao}%${S.margem !== mPadrao ? ' · ajustada neste trabalho' : ''}`;
-    $('semestre').value = S.semestre;
-    $('imposto').value = S.imposto;
-    $('arredondar').value = S.arredondar;
-    $('horaRot').textContent = `Sua hora (${sem} sem., R$)`;
+    $('margemPadrao').textContent = `Padrão de ${nomeCurto(s)}: ${mPadrao}%`;
+    $('margemVal').textContent = brl(linhasHoras(r).find((x) => x[0] === 'margem')[2]);
+    $('voltaMargem').hidden = S.margem === mPadrao;
+    $('voltaMargem').textContent = `Voltar a ${mPadrao}%`;
+    linha('ajMargem', S.margem === mPadrao ? `padrão de ${nomeCurto(s)}` : 'ajustada neste trabalho', S.margem + '%');
+    marcaSeg('semestre', S.semestre);
+    marcaSeg('arredondar', S.arredondar);
+    if (document.activeElement !== $('imposto')) $('imposto').value = S.imposto;
+    $('horaRot').textContent = `Sua hora, ${sem} sem. (R$)`;
     if (document.activeElement !== $('horaValor')) $('horaValor').value = r.hAlvo;
+    $('voltaPremissas').hidden = S.semestre === 'auto' && S.imposto === C().imposto && S.arredondar === String(C().arredondar);
+    linha('ajPremissas', `imposto ${num(S.imposto)}% · ${ARREDONDA[S.arredondar] || ''}`, `${brl(r.hAlvo)}/h`);
   }
 
   // Modo preço fixo: os pacotes da tabela e os adicionais
@@ -533,10 +588,10 @@
     $('tabelaNota').hidden = !t.nota;
     $('tabelaNota').textContent = t.nota || '';
     const lista = extrasDe(r.pac);
-    $('blocoExtras').hidden = !lista.length;
     montaExtras(lista);
     const n = r.extras.reduce((a, x) => a + x.qtd, 0);
-    $('extrasResumo').textContent = n ? `${n} ${n > 1 ? 'escolhidos' : 'escolhido'} · Pix +${brl(r.pix - r.pac.precoPix)}` : 'vídeo, álbum, foto extra e mais';
+    linha('ajExtras', n ? r.extras.map(nomeExtra).join(', ') : 'vídeo, álbum, foto extra e mais', n ? `+ ${brl(r.pix - r.pac.precoPix)}` : 'nenhum');
+    $('limpaExtras').hidden = !n;
     lista.forEach((x, i) => {
       const el = $('extras').children[i];
       const q = (r.extras.find((e) => e.id === x.id) || { qtd: 0 }).qtd;
@@ -657,11 +712,7 @@
   }
 
   /* ---------- Copiar e WhatsApp ---------- */
-  function mostraCopiado() {
-    $('copiar').hidden = copiado;
-    $('depoisCopiar').hidden = !copiado;
-    if (!copiado) $('zapStatus').hidden = true;
-  }
+  function limpaAviso() { $('zapStatus').hidden = true; }
 
   async function copiar() {
     const txt = $('zap').value;
@@ -680,9 +731,6 @@
     st.textContent = ok
       ? `Texto copiado. Cole na conversa ${S.cliente ? 'com ' + S.cliente : 'do cliente'}.`
       : 'Não deu para copiar. Abra Editar, selecione o texto e copie.';
-    copiado = ok;
-    $('abrirZap').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
-    mostraCopiado();
     if (location.hash === '#texto') location.hash = '#orcamento';
   }
 
@@ -705,40 +753,86 @@
     }).join('') || '<p class="dica">Nenhum estado com esse nome.</p>';
   }
 
-  function abreFolha() {
-    $('buscaUf').value = '';
-    renderFolha();
-    const dlg = $('folhaLocal');
+  /* ---------- Folhas ----------
+     No celular os ajustes abrem como folhas; em tela larga são cartões sempre à vista. */
+  const largo = window.matchMedia('(min-width: 980px)');
+  let precoAgora = 0;
+  let precoAntes = null;   // preço quando a folha de ajuste abriu
+
+  function abre(dlg) {
     dlg.classList.remove('saindo');
+    if (dlg.classList.contains('ajuste')) {
+      precoAntes = precoAgora;
+      dlg.insertBefore($('impacto'), dlg.querySelector('.folha-pronto'));
+      $('impacto').hidden = false;
+      render();
+    }
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
-  async function fechaFolha() {
-    const dlg = $('folhaLocal');
+  function fechaJa(dlg) {
+    dlg.classList.remove('saindo');
+    if (!dlg.open) return;
+    if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
+    if (dlg.classList.contains('ajuste')) { precoAntes = null; $('impacto').hidden = true; }
+  }
+  async function fecha(dlg) {
     if (dlg.classList.contains('saindo')) return;
     dlg.classList.add('saindo');   // desce antes de fechar
     await Anima.fim(dlg);
-    dlg.classList.remove('saindo');
-    if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
+    fechaJa(dlg);
+  }
+  function abreLocal() {
+    $('buscaUf').value = '';
+    renderFolha();
+    abre($('folhaLocal'));
+  }
+
+  // Lista de serviços: painel sobre a tela no celular, sempre à vista em tela larga
+  function listaServicos(abrir, foco) {
+    $('servicoBox').classList.toggle('aberto', abrir);
+    $('btnServico').setAttribute('aria-expanded', abrir);
+    $('servicoAcao').textContent = abrir ? 'fechar' : `ver os ${SERVICOS.length}`;
+    if (abrir) window.scrollTo({ top: 0 });
+    if (foco) (abrir ? document.querySelector('#servicos [aria-checked="true"]') : $('btnServico')).focus({ preventScroll: true });
   }
 
   /* ---------- Eventos ---------- */
   function muda(fn, resetaAjustes = false) {
     fn();
     if (resetaAjustes) S.ajustes = {};
-    copiado = false;
+    limpaAviso();
     render();
   }
 
   function liga() {
-    $('btnLocal').addEventListener('click', abreFolha);
-    $('folhaPronto').addEventListener('click', fechaFolha);
-    $('folhaLocal').addEventListener('cancel', (e) => { e.preventDefault(); fechaFolha(); });   // tecla Esc e botão voltar
-    $('folhaLocal').addEventListener('click', (e) => {
-      const dlg = $('folhaLocal');
-      if (e.target === dlg) {
+    $('btnLocal').addEventListener('click', abreLocal);
+    $('folhaPronto').addEventListener('click', () => fecha($('folhaLocal')));
+    document.querySelectorAll('dialog.folha').forEach((dlg) => {
+      dlg.addEventListener('cancel', (e) => { e.preventDefault(); fecha(dlg); });   // tecla Esc e botão voltar
+      dlg.addEventListener('click', (e) => {
+        if (e.target !== dlg || !dlg.open) return;
         const b = dlg.getBoundingClientRect();
-        if (e.clientY < b.top || e.clientY > b.bottom || e.clientX < b.left || e.clientX > b.right) fechaFolha();
-      }
+        if (e.clientY < b.top || e.clientY > b.bottom || e.clientX < b.left || e.clientX > b.right) fecha(dlg);
+      });
+      const pronto = dlg.querySelector('.folha-pronto');
+      if (pronto) pronto.addEventListener('click', () => fecha(dlg));
+    });
+    $('linhas').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-folha]');
+      if (b) abre($(b.dataset.folha));
+    });
+    const papel = () => {
+      document.querySelectorAll('.ajuste').forEach((dlg) => { if (largo.matches) { fechaJa(dlg); dlg.setAttribute('role', 'group'); } else dlg.removeAttribute('role'); });
+      listaServicos(false);
+    };
+    largo.addEventListener('change', papel);
+    papel();
+
+    $('btnServico').addEventListener('click', () => listaServicos($('btnServico').getAttribute('aria-expanded') !== 'true', true));
+    $('servicosFundo').addEventListener('click', () => listaServicos(false, true));
+    $('servicoBox').addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('servicoBox').classList.contains('aberto')) listaServicos(false, true); });
+
+    $('folhaLocal').addEventListener('click', (e) => {
       const po = e.target.closest('[data-porte]');
       if (po) { muda(() => { S.porte = po.dataset.porte; }); renderFolha(); return; }
       const uf = e.target.closest('[data-uf]');
@@ -749,11 +843,10 @@
     $('servicos').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return;
       muda(() => { S.servico = b.dataset.id; S.margem = S.base.margem = Config.margemDe(C(), S.servico); S.extras = {}; }, true);
+      if (!largo.matches) listaServicos(false, true);
     });
-    $('modo').addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return;
-      muda(() => { S.modo = b.dataset.v; }, true);
-    });
+    $('modo').addEventListener('change', (e) => muda(() => { S.modo = e.target.value; }, true));
+    $('limpaExtras').addEventListener('click', () => muda(() => { S.extras = {}; }));
     $('extras').addEventListener('click', (e) => {
       const b = e.target.closest('.passo-btn'); if (!b) return;
       const id = b.closest('[data-x]').dataset.x;
@@ -801,9 +894,14 @@
     ['vTransp', 'vAlim', 'vHosp'].forEach((id) => $(id).addEventListener('input', (e) => muda(() => { S[id] = Math.max(0, +e.target.value || 0); })));
 
     $('margem').addEventListener('input', (e) => muda(() => { S.margem = +e.target.value; }));
-    $('semestre').addEventListener('change', (e) => muda(() => { S.semestre = e.target.value; }));
+    $('voltaDesl').addEventListener('click', () => muda(() => { S.km = KM_PADRAO; S.atalho = ''; S.noite = S.viagem = false; }));
+    $('voltaMargem').addEventListener('click', () => muda(() => { S.margem = Config.margemDe(C(), S.servico); }));
+    $('voltaPremissas').addEventListener('click', () => muda(() => { S.semestre = 'auto'; S.imposto = C().imposto; S.arredondar = String(C().arredondar); }));
+    ['semestre', 'arredondar'].forEach((id) => $(id).addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b) muda(() => { S[id] = b.dataset.v; });
+    }));
     $('imposto').addEventListener('input', (e) => muda(() => { S.imposto = Math.min(40, Math.max(0, +e.target.value || 0)); }));
-    $('arredondar').addEventListener('change', (e) => muda(() => { S.arredondar = e.target.value; }));
     $('horaValor').addEventListener('input', (e) => {
       const v = parseFloat(e.target.value);
       if (Number.isFinite(v) && v > 0) Config.grava(`hora.${periodo()}`, v);
@@ -828,10 +926,14 @@
 
     ['cliente', 'local'].forEach((id) => $(id).addEventListener('input', (e) => { muda(() => { S[id] = e.target.value.trim(); }); }));
     $('validade').addEventListener('input', (e) => { muda(() => { S.validade = Math.max(1, +e.target.value || 7); }); });
-    $('zap').addEventListener('input', () => { zapEditado = true; copiado = false; $('zapPrevia').textContent = $('zap').value; $('zapEditadoAviso').hidden = false; mostraCopiado(); });
-    $('regerar').addEventListener('click', () => { zapEditado = false; copiado = false; render(); });
+    $('zap').addEventListener('input', () => { zapEditado = true; limpaAviso(); mostraTexto(); });
+    $('regerar').addEventListener('click', () => { zapEditado = false; limpaAviso(); render(); });
+    $('msgVer').addEventListener('click', () => {
+      const v = $('mensagem').classList.toggle('aberta');
+      $('msgVer').textContent = v ? 'Fechar' : 'Ver';
+      $('msgVer').setAttribute('aria-expanded', v);
+    });
     $('copiar').addEventListener('click', copiar);
-    $('copiarDeNovo').addEventListener('click', copiar);
     $('copiarTexto').addEventListener('click', copiar);
   }
 
@@ -861,27 +963,30 @@
     }
   }
 
-  /* ---------- Telas (abas e telas cheias) ---------- */
+  /* ---------- Telas ----------
+     Orçar, Preço e Enviar: uma por vez no celular (classe .fora esconde as outras), juntas em tela larga. */
+  const JUNTAS = ['trabalho', 'preco', 'orcamento'];
   const TELAS = { trabalho: 'vTrabalho', preco: 'vPreco', orcamento: 'vOrcamento', texto: 'vTexto', config: 'vConfig' };
   let telaAtual = null;
   function rota() {
     const h = location.hash.replace('#', '');
     const [nome, ...sub] = h.split('/').map((x) => { try { return decodeURIComponent(x); } catch (e) { return x; } });
     const tela = TELAS[nome] ? nome : 'trabalho';
-    Object.entries(TELAS).forEach(([k, id]) => { $(id).hidden = k !== tela; });
+    const junta = JUNTAS.includes(tela);
+    $('palco').hidden = !junta;
+    $('topo').hidden = !junta;
+    $('topo').classList.toggle('fora', tela !== 'trabalho');
+    JUNTAS.forEach((k) => $(TELAS[k]).classList.toggle('fora', k !== tela));
+    ['texto', 'config'].forEach((k) => { $(TELAS[k]).hidden = k !== tela; });
     document.body.classList.toggle('na-config', tela === 'config');
-    const cheia = tela === 'texto' || tela === 'config';
-    document.body.classList.toggle('sem-abas', cheia);
-    document.querySelectorAll('#abas a').forEach((a) => {
-      if (a.dataset.aba === tela) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-    $('abas').dataset.i = Math.max(0, ['trabalho', 'preco', 'orcamento'].indexOf(tela));
+    document.body.classList.toggle('tela-inteira', !junta);
+    if (tela !== telaAtual) { document.querySelectorAll('.ajuste[open]').forEach(fechaJa); listaServicos(false); }
     let rolagem = 0;
     if (tela === 'config') {
       rolagem = TelaConfig.mostra(sub);
       if (telaAtual !== 'config') { rolagem = 0; confereVersao(); }
     }
-    if (tela !== 'orcamento' && tela !== 'texto') { copiado = false; mostraCopiado(); }
+    if (tela !== 'orcamento' && tela !== 'texto') limpaAviso();
     if (tela !== telaAtual || tela === 'config') window.scrollTo(0, rolagem);
     telaAtual = tela;
   }

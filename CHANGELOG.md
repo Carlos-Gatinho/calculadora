@@ -8,6 +8,16 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 3.0.0 (23/12/2026)
+- Nova tela Orçar: serviço, mídia, pacote e ajustes juntos, com o preço, o mercado e o que você recebe sempre no rodapé. As abas saíram.
+- Serviços em uma lista só, separada em Ensaios, Eventos e Negócios.
+- Tempo, Deslocamento, Margem, Premissas, Vídeos e Adicionais viram linhas com o valor atual. Cada uma abre uma folha que mostra na hora quanto o preço mudou, com atalho para voltar ao padrão.
+- Preço: Pix e cartão lado a lado, custos resumidos em até 5 partes e "Ver cada custo" com a explicação de cada um. A localização passou para cá, junto da régua que ela muda.
+- Enviar: mensagem inteira à vista e "Abrir no WhatsApp" direto, sem precisar copiar antes.
+- Em tela larga, ajustes à esquerda e preço, cliente e envio à direita, sempre à vista.
+- Ícone de Configurações próprio.
+- O cálculo, os dados salvos e os backups continuam iguais.
+
 ## 2.7.0 (23/12/2026)
 - Configurações reorganizadas em menu por categoria (Pacotes e serviços, Preço e pagamento, Custos do negócio, Deslocamento, Aplicativo), com uma página para cada assunto e busca. Em tela larga, menu e página ficam lado a lado.
 - Pacotes: nova página por serviço para mudar nome, fotos, duração, vídeos, looks, locais, álbum, itens inclusos e preços. O texto do pacote e as horas de trabalho acompanham os números, e a página mostra quanto sobra.
