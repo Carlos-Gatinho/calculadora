@@ -8,6 +8,14 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 3.0.2 (24/12/2026)
+- Tela larga realinhada: serviços, mídia, pacotes e ajustes começam e terminam nas mesmas linhas, e os quatro cartões de ajuste têm o mesmo tamanho.
+- Premissas em duas linhas de campos. Em tela larga, "Pela data" aparece como "Auto" e os múltiplos como "10" e "50".
+- Tempo mostra o total de horas, e Margem de lucro mostra o lucro em R$ separado do padrão do serviço.
+- Vídeos e Adicionais em duas colunas na tela larga.
+- Um só conjunto de medidas para espaço, letra, altura e canto no app todo, descrito em DESIGN.md e conferido nos testes.
+- A tela de editar o texto passa a se chamar "Mensagem". O cálculo e os dados salvos continuam iguais.
+
 ## 3.0.1 (24/12/2026)
 - Backup: um arquivo com dados estragados não derruba mais o app. O que não serve é trocado pelo padrão e, se o arquivo não puder ser usado, nada muda no aparelho. Antes, ele era gravado mesmo com a mensagem de erro.
 - Verificação automática a cada mudança: cálculo, uso, segurança, versão e dados pessoais.

@@ -81,6 +81,26 @@ test('computador: preço fixo, adicionais e condições', async () => {
   limpo(p);
 });
 
+test('computador: blocos alinhados e do mesmo tamanho', async () => {
+  const p = await app.pagina({ largura: 1366, altura: 900 });
+  const caixas = (s) => p.$$eval(s, (els) => els.filter((e) => e.offsetParent).map((e) => { const b = e.getBoundingClientRect(); return { e: Math.round(b.left), d: Math.round(b.right), h: Math.round(b.height) }; }));
+  const cartoes = await caixas('.ajuste');
+  assert.equal(cartoes.length, 4);
+  assert.equal(new Set(cartoes.map((c) => c.h)).size, 1, 'os quatro cartões têm a mesma altura');
+  assert.equal(new Set(cartoes.map((c) => c.d - c.e)).size, 1, 'e a mesma largura');
+  const vaos = await p.$$eval('.ajuste', (els) => els.filter((e) => e.offsetParent).map((e) => { const f = [...e.children].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect()); return Math.round(Math.max(...f.slice(1).map((b, i) => b.top - f[i].bottom))); }));
+  assert.ok(Math.max(...vaos) <= 44, `cartão com espaço vazio: ${vaos}`);
+  const pacotes = await caixas('.pacote');
+  const servicos = await caixas('#servicos .chip');
+  assert.deepEqual([pacotes[0].e, pacotes[2].d, servicos[4].d], [cartoes[0].e, cartoes[1].d, cartoes[1].d], 'as bordas caem nas mesmas linhas');
+  assert.equal(servicos[1].e, pacotes[1].e);
+  await p.click('#midia [data-v="ambos"]');
+  const [, tempo, desl] = await caixas('.ajuste');
+  assert.equal(tempo.h, desl.h, 'lado a lado, a mesma altura mesmo com mais conteúdo');
+  assert.ok(await p.$eval('.painel', (e) => e.scrollHeight <= e.clientHeight), 'o painel do preço cabe na tela');
+  limpo(p);
+});
+
 test('nenhuma tela passa da largura do aparelho', async () => {
   for (const [largura, altura] of [[320, 568], [390, 844], [820, 1180], [980, 700], [1366, 850]]) {
     const p = await app.pagina({ largura, altura, config: TABELA });

@@ -47,6 +47,15 @@ test('a política de segurança da página continua fechada', () => {
   doApp.filter((a) => a.endsWith('.js')).forEach((a) => assert.ok(!/\beval\(|new Function|document\.write|\sstyle="/.test(ler(a)), `${a}: eval, document.write ou style="" no código`));
 });
 
+test('o CSS usa só as medidas do design system', () => {
+  const css = ler('css/style.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const regras = css.slice(css.indexOf('* { box-sizing'));   // antes disso ficam as próprias medidas
+  const soltas = [...regras.matchAll(/(?<![\w-])(font-size|gap|row-gap|column-gap): ([^;}]*\d+px[^;}]*)/g)].map((m) => m[0]).filter((x) => !/\+ 2px\)/.test(x));
+  assert.deepEqual(soltas, [], 'use --f-* para letra e --e-*, --calha ou --v-* para espaço (DESIGN.md)');
+  const usadas = new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]));
+  assert.deepEqual([...usadas].filter((v) => v !== '--p' && !css.includes(`${v}:`)), [], 'medida ou cor que não existe');
+});
+
 test('nada pessoal entra no repositório público', () => {
   const nomes = arquivos.filter((a) => /pessoal|backup.*\.json$|tabela-.*\.json$|(^|\/)pacotes[^/]*\.md$|\.(env|pem|key|p12)$/i.test(a));
   assert.deepEqual(nomes, [], 'arquivo pessoal ou de credencial');

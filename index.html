@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=3.0.1">
+  <link rel="stylesheet" href="css/style.css?v=3.0.2">
 </head>
 <body>
   <div class="wrap">
@@ -124,7 +124,8 @@
               <div class="folha-alca" aria-hidden="true"></div>
               <div class="folha-topo"><h3 class="titulo" id="ajTempoT">Tempo</h3><button type="button" class="link" id="restaurar">Voltar ao do pacote</button></div>
               <div class="lista-passos" id="tempos"></div>
-              <p class="dica" id="tempoFixo"></p>
+              <div class="linha-valor ajuste-pe"><span id="tempoRot"></span><b id="tempoTotal"></b></div>
+              <p class="dica" id="tempoNota" hidden></p>
               <button type="button" class="btn btn-largo folha-pronto">Pronto</button>
             </dialog>
             <dialog class="folha ajuste" id="ajDesl" aria-labelledby="ajDeslT">
@@ -139,7 +140,7 @@
               <p class="aviso-caixa" id="avisoViagem" hidden></p>
               <div class="linha-valor" id="deslLinha"><span id="deslTxt"></span><b id="deslVal"></b></div>
               <p class="dica" id="deslPrevisto" hidden></p>
-              <div class="toggles">
+              <div class="toggles ajuste-pe">
                 <label class="toggle"><input type="checkbox" id="noite"><span id="noiteRot">Volta após 22 h</span></label>
                 <label class="toggle"><input type="checkbox" id="viagem"><span>Modo viagem</span></label>
               </div>
@@ -161,19 +162,20 @@
                 <output id="margemOut" class="valor-slider"></output>
               </div>
               <input type="range" id="margem" min="0" max="80" step="5">
-              <div class="linha-valor"><span id="margemPadrao"></span><b id="margemVal"></b></div>
+              <div class="linha-valor"><span>Lucro neste trabalho</span><b id="margemVal"></b></div>
+              <div class="linha-valor leve ajuste-pe"><span id="margemPadrao"></span><b id="margemPadraoVal"></b></div>
               <button type="button" class="btn btn-largo folha-pronto">Pronto</button>
             </dialog>
             <dialog class="folha ajuste" id="ajPremissas" aria-labelledby="ajPremissasT">
               <div class="folha-alca" aria-hidden="true"></div>
               <div class="folha-topo"><h3 class="titulo" id="ajPremissasT">Premissas</h3><button type="button" class="link" id="voltaPremissas">Voltar ao padrão</button></div>
-              <div class="campo"><span>Semestre</span><div class="seg" id="semestre" role="radiogroup" aria-label="Semestre"><button type="button" role="radio" data-v="auto">Pela data</button><button type="button" role="radio" data-v="s1">1º</button><button type="button" role="radio" data-v="s2">2º</button></div></div>
               <div class="linha3 l3-2">
+                <div class="campo largo-cel"><span>Semestre</span><div class="seg" id="semestre" role="radiogroup" aria-label="Semestre"><button type="button" role="radio" data-v="auto" aria-label="Pela data" title="Pela data"><span class="so-cel">Pela data</span><span class="so-largo">Auto</span></button><button type="button" role="radio" data-v="s1">1º</button><button type="button" role="radio" data-v="s2">2º</button></div></div>
                 <label class="campo"><span id="horaRot">Sua hora (R$)</span><input type="number" id="horaValor" min="1" step="5" inputmode="decimal"></label>
                 <label class="campo"><span>Imposto (%)</span><input type="number" id="imposto" min="0" max="40" step="1" inputmode="decimal"></label>
+                <div class="campo largo-cel"><span>Arredondar o preço</span><div class="seg" id="arredondar" role="radiogroup" aria-label="Arredondar o preço"><button type="button" role="radio" data-v="10" aria-label="Múltiplo de 10" title="Múltiplo de 10"><span><span class="so-cel">Múltiplo de </span>10</span></button><button type="button" role="radio" data-v="50" aria-label="Múltiplo de 50" title="Múltiplo de 50"><span><span class="so-cel">Múltiplo de </span>50</span></button><button type="button" role="radio" data-v="final7">Final 7</button></div></div>
               </div>
-              <div class="campo"><span>Arredondar o preço</span><div class="seg" id="arredondar" role="radiogroup" aria-label="Arredondar o preço"><button type="button" role="radio" data-v="10">Múltiplo de 10</button><button type="button" role="radio" data-v="50">Múltiplo de 50</button><button type="button" role="radio" data-v="final7">Final 7</button></div></div>
-              <p class="dica">A hora também muda em Configurações e vale para os próximos trabalhos.</p>
+              <p class="dica ajuste-pe">A hora vale também para os próximos trabalhos.</p>
               <button type="button" class="btn btn-largo folha-pronto">Pronto</button>
             </dialog>
           </div>
@@ -312,7 +314,7 @@
         <a class="btn-volta" href="#orcamento" aria-label="Voltar">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
         </a>
-        <h1 class="titulo-barra">Texto do WhatsApp</h1>
+        <h1 class="titulo-barra">Mensagem</h1>
         <button type="button" class="btn-pilula" id="regerar">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
           Gerar de novo
@@ -387,10 +389,10 @@
     <div class="ufs" id="ufs"></div>
   </dialog>
 
-  <script src="js/dados.js?v=3.0.1"></script>
-  <script src="js/anima.js?v=3.0.1"></script>
-  <script src="js/config.js?v=3.0.1"></script>
-  <script src="js/pacotes.js?v=3.0.1"></script>
-  <script src="js/app.js?v=3.0.1"></script>
+  <script src="js/dados.js?v=3.0.2"></script>
+  <script src="js/anima.js?v=3.0.2"></script>
+  <script src="js/config.js?v=3.0.2"></script>
+  <script src="js/pacotes.js?v=3.0.2"></script>
+  <script src="js/app.js?v=3.0.2"></script>
 </body>
 </html>

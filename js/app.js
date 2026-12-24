@@ -556,13 +556,17 @@
     $('restaurar').hidden = !Object.keys(S.ajustes).length;
     const total = t.fixo + t.captacao + t.edFoto + t.edVideo;
     linha('ajTempo', [`${fmtH(t.captacao)} de captação`, t.edFoto + t.edVideo ? `${fmtH(t.edFoto + t.edVideo)} de edição` : ''].filter(Boolean).join(' + '), fmtH(total));
-    $('tempoFixo').textContent = `+ ${fmtH(t.fixo)} fixa de atendimento e entrega, já somada no preço.${S.midia === 'ambos' ? ` Em foto + vídeo, a captação conta ${num(FOTO_VIDEO_CAPTACAO)}× no preço.` : ''}${r.vidValor ? ' Vídeo com valor definido não muda de preço com as horas.' : ''}`;
+    $('tempoRot').textContent = t.fixo ? `Total, com ${fmtH(t.fixo)} de atendimento e entrega` : 'Total';
+    $('tempoTotal').textContent = fmtH(total);
+    $('tempoNota').textContent = [S.midia === 'ambos' ? `Em foto + vídeo, a captação conta ${num(FOTO_VIDEO_CAPTACAO)}× no preço.` : '', r.vidValor ? 'Vídeo com valor definido não muda de preço com as horas.' : ''].filter(Boolean).join(' ');
+    $('tempoNota').hidden = !$('tempoNota').textContent;
 
     // Margem e premissas
     $('margem').value = S.margem; preencheSlider($('margem'));
     $('margemOut').textContent = S.margem + '%';
     const mPadrao = Config.margemDe(C(), S.servico);
-    $('margemPadrao').textContent = `Padrão de ${nomeCurto(s)}: ${mPadrao}%`;
+    $('margemPadrao').textContent = `Padrão de ${nomeCurto(s)}`;
+    $('margemPadraoVal').textContent = mPadrao + '%';
     $('margemVal').textContent = brl(linhasHoras(r).find((x) => x[0] === 'margem')[2]);
     $('voltaMargem').hidden = S.margem === mPadrao;
     $('voltaMargem').textContent = `Voltar a ${mPadrao}%`;
