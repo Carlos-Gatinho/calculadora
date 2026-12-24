@@ -16,6 +16,7 @@ const Config = (() => {
       ...PADRAO,
       atalhos: ATALHOS,
       pacotesHoras: {},   // pacotes sob medida que você mudou, por serviço; os outros seguem dados.js
+      semPessoais: false,   // true: hora de design e atalhos não vão para a nuvem (nuvem.js)
       mercado: Object.fromEntries(SERVICOS.map((s) => [s.id, s.mercado])),
       videos: Object.fromEntries(VIDEOS.map((v) => [v.id, { valor: null, edicao: v.edicao, mercado: v.mercado }])),
     });
@@ -108,6 +109,7 @@ const Config = (() => {
     });
     if (!['10', '50', 'final7'].includes(String(c.arredondar))) c.arredondar = p.arredondar;
     if (c.horaDesign !== null && !Number.isFinite(c.horaDesign)) c.horaDesign = null;
+    c.semPessoais = c.semPessoais === true;
     return c;
   }
 
@@ -125,6 +127,9 @@ const Config = (() => {
   let cfg = carrega();
   const ouvintes = [];
   const avisa = () => ouvintes.forEach((fn) => fn(cfg));
+  const normaliza = (c) => conserta(mescla(padrao(), atualiza(clone(c))));
+  // o app aberto em duas janelas divide o mesmo armazenamento: fica com o que foi salvo por último
+  window.addEventListener('storage', (e) => { if (e.key === CHAVE) { cfg = carrega(); avisa(); document.dispatchEvent(new Event('config-trocada')); } });
   const salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify(cfg)); } catch (e) { /* sem armazenamento */ } avisa(); };
 
   function lePath(o, path) { return path.split('.').reduce((a, k) => (a == null ? a : a[k]), o); }
@@ -238,6 +243,22 @@ const Config = (() => {
       }
       salva();
       return parcial;
+    },
+    // Nuvem: a cópia chega inteira e já juntada; passa pelos mesmos filtros do backup
+    normaliza(c) {
+      if (!ehGrupo(c) || (c.tabela && !tabelaValida(c.tabela))) throw new Error('Configuração inválida.');
+      return normaliza(c);
+    },
+    recebe(c) {
+      const antes = cfg;
+      try { cfg = this.normaliza(c); avisa(); } catch (e) { cfg = antes; avisa(); throw e; }
+      salva();
+    },
+    recarrega() {
+      let salvo = null;
+      try { salvo = localStorage.getItem(CHAVE); } catch (e) { /* sem armazenamento */ }
+      if (salvo === null || salvo === JSON.stringify(cfg)) return;
+      cfg = carrega(); avisa();
     },
     on: (fn) => ouvintes.push(fn),
   };
@@ -438,6 +459,7 @@ const TelaConfig = (() => {
     {
       titulo: 'Aplicativo',
       secoes: [
+        { id: 'nuvem', titulo: 'Sincronização', estatica: 'cfgNuvem', visivel: () => Nuvem.pronta, busca: 'nuvem conta google celular pc aparelhos histórico', icone: '<path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 11.5a3.3 3.3 0 0 1-.5 6.5H7z"/>', resumo: () => Nuvem.resumo() },
         { id: 'backup', titulo: 'Backup', estatica: 'cfgBackup', busca: 'exportar importar restaurar tabela arquivo', icone: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/>', resumo: () => 'exportar, importar ou restaurar' },
         { id: 'versao', titulo: 'Versão do app', estatica: 'cfgVersao', busca: 'atualizar', icone: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>', resumo: () => versao.txt },
       ],
@@ -527,13 +549,21 @@ const TelaConfig = (() => {
       if (achados.length) h += `<section class="cfg-grupo"><h2>Pacotes encontrados</h2><div class="cartao lista-nav">${achados.map((a) => linhaNav(a.href, a.titulo, a.sub)).join('')}</div></section>`;
     }
     $('cfgLista').innerHTML = h || '<p class="dica">Nada encontrado com esse nome.</p>';
-    const v = document.querySelector('#cfgLista [data-sec="versao"]');
-    if (v) v.classList.toggle('novidade', versao.nova);
+    avisos();
+  }
+
+  // Linhas do menu que pedem atenção
+  function avisos() {
+    [['versao', versao.nova], ['nuvem', Nuvem.atencao()]].forEach(([id, v]) => {
+      const el = document.querySelector(`#cfgLista [data-sec="${id}"]`);
+      if (el) el.classList.toggle('novidade', v);
+    });
   }
 
   function atualizaResumos() {
     const c = Config.get();
     document.querySelectorAll('#cfgLista [data-sec]').forEach((el) => { el.querySelector('small').textContent = SECOES.find((s) => s.id === el.dataset.sec).resumo(c); });
+    avisos();
   }
 
   /* ---------- Página ---------- */
@@ -583,6 +613,7 @@ const TelaConfig = (() => {
     SECOES.filter((s) => s.estatica).forEach((s) => { $(s.estatica).hidden = s !== atual; });
     $('cfgSalvo').hidden = true;
     renderMenu();
+    if (atual.id === 'nuvem') Nuvem.abriu();
     Anima.surge($('cfgSecao'));
     return voltando ? rolagemMenu : 0;
   }
@@ -677,6 +708,7 @@ const TelaConfig = (() => {
         try { dados = JSON.parse(texto) || {}; } catch (err) { throw new Error('Não foi possível ler o arquivo.'); }
         const trocaTabela = dados.tipo === 'parcial' && dados.config && dados.config.tabela;
         if (!trocaTabela || !Config.temEdicao() || confirm('Este arquivo troca os pacotes da tabela, e você mudou alguns neste aparelho. Essas mudanças serão perdidas; os pacotes que você criou ficam. Continuar?')) {
+          Nuvem.guardaAntes();
           const parcial = Config.importa(texto);
           renderMenu();
           status(parcial ? 'Tabela carregada. O resto das configurações e os pacotes que você criou ficaram como estavam.' : 'Backup carregado.');
@@ -685,7 +717,10 @@ const TelaConfig = (() => {
       e.target.value = '';
     });
     $('cfgRestaurar').addEventListener('click', () => {
-      if (!confirm('Voltar todas as configurações para os valores padrão? O que você mudou será perdido, inclusive os pacotes (exporte um backup antes, se quiser).')) return;
+      if (!confirm(Nuvem.ligada()
+        ? 'Voltar todas as configurações para os valores padrão, em todos os aparelhos ligados à sua conta? A versão atual fica guardada no histórico da Sincronização. Para mudar só este aparelho, saia da conta antes.'
+        : 'Voltar todas as configurações para os valores padrão? O que você mudou será perdido, inclusive os pacotes (exporte um backup antes, se quiser).')) return;
+      Nuvem.guardaAntes();
       Config.restaura(); renderMenu(); status('Padrões restaurados.');
     });
   }
@@ -700,7 +735,7 @@ const TelaConfig = (() => {
 
   return {
     iniciar() { renderMenu(); liga(); },
-    mostra, guardaRolagem, salvou, linhaNav, renderMenu,
+    mostra, guardaRolagem, salvou, linhaNav, renderMenu, resumos: atualizaResumos,
     // a versão aparece no menu, para a atualização não ficar escondida na página
     versao(txt, nova) { versao.txt = txt; versao.nova = nova; renderMenu(); },
   };

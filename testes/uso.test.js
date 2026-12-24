@@ -81,6 +81,24 @@ test('computador: preço fixo, adicionais e condições', async () => {
   limpo(p);
 });
 
+test('o aviso de duração acompanha os pacotes', async () => {
+  const frase = 'A duração do ensaio ainda não foi definida.';
+  const aviso = async (duracoes, nota = frase) => {
+    const config = structuredClone(TABELA);
+    const s = config.tabela.servicos[0];
+    s.nota = nota;
+    s.pacotes.forEach((x, i) => { x.duracaoH = duracoes[i]; });
+    const p = await app.pagina({ config });
+    const r = (await p.isVisible('#tabelaNota')) ? await p.texto('tabelaNota') : null;
+    limpo(p);
+    return r;
+  };
+  assert.equal(await aviso([null, null, null]), frase);
+  assert.equal(await aviso([0.75, 1.5, null]), 'Falta definir a duração do ensaio: Completo.');
+  assert.equal(await aviso([0.75, 1.5, 2]), null);
+  assert.equal(await aviso([0.75, 1.5, 2], `${frase} Leve água.`), 'Leve água.');
+});
+
 test('computador: blocos alinhados e do mesmo tamanho', async () => {
   const p = await app.pagina({ largura: 1366, altura: 900 });
   const caixas = (s) => p.$$eval(s, (els) => els.filter((e) => e.offsetParent).map((e) => { const b = e.getBoundingClientRect(); return { e: Math.round(b.left), d: Math.round(b.right), h: Math.round(b.height) }; }));

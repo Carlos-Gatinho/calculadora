@@ -26,11 +26,12 @@ async function inicia() {
   const nav = await chromium.launch();
   return {
     url: srv.url,
-    async pagina({ largura = 390, altura = 844, config, estado, offline = false, data = '2027-03-10T12:00:00' } = {}) {
+    async pagina({ largura = 390, altura = 844, config, estado, offline = false, data = '2027-03-10T12:00:00', nuvem, conta } = {}) {
       const ctx = await nav.newContext({ viewport: { width: largura, height: altura }, serviceWorkers: offline ? 'allow' : 'block', permissions: ['clipboard-read', 'clipboard-write'], locale: 'pt-BR' });
       const problemas = [];
       const fora = [];
       await ctx.route((u) => !u.href.startsWith(srv.url), (r) => { fora.push(new URL(r.request().url()).hostname); return r.abort(); });
+      if (nuvem) await nuvem.liga(ctx, conta);   // Firebase de mentira (firebase-falso.js)
       const p = await ctx.newPage();
       p.on('pageerror', (e) => problemas.push(e.message));
       p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) problemas.push(m.text()); });

@@ -10,18 +10,20 @@ const RAIZ = path.join(__dirname, '..');
 const git = (...a) => execFileSync('git', a, { cwd: RAIZ, encoding: 'utf8' });
 const arquivos = git('ls-files', '-co', '--exclude-standard').split('\n').filter((a) => a && fs.existsSync(path.join(RAIZ, a)));
 const html = ler('index.html');
+const entrar = ler('entrar.html');
 const sw = ler('sw.js');
 const doApp = ['css', 'js'].flatMap((d) => fs.readdirSync(path.join(RAIZ, d)).map((f) => `${d}/${f}`));
 
 test('a versão é a mesma no sw.js, no index.html e no CHANGELOG', () => {
   const versao = sw.match(/calc-cg-(\d+\.\d+\.\d+)'/)[1];
-  const usadas = [...(html + sw).matchAll(/\?v=(\d[\w.-]*)/g)].map((m) => m[1]);
+  const usadas = [...(html + entrar + sw).matchAll(/\?v=(\d[\w.-]*)/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(usadas)], [versao], 'rode npm run versao X.Y.Z');
   assert.equal(ler('CHANGELOG.md').match(/^## (\d+\.\d+\.\d+)/m)[1], versao, 'falta a entrada desta versão no CHANGELOG.md');
 });
 
 test('todo arquivo do app está na página e no modo offline', () => {
   doApp.forEach((a) => {
+    if (a === 'js/entrar.js') { assert.ok(entrar.includes(`"${a}?v=`)); return; }   // só com internet
     assert.ok(html.includes(`"${a}?v=`), `${a} não está no index.html`);
     assert.ok(sw.includes(`'./${a}?v=`), `${a} não está na lista do sw.js`);
   });
@@ -47,6 +49,13 @@ test('a política de segurança da página continua fechada', () => {
   doApp.filter((a) => a.endsWith('.js')).forEach((a) => assert.ok(!/\beval\(|new Function|document\.write|\sstyle="/.test(ler(a)), `${a}: eval, document.write ou style="" no código`));
 });
 
+test('a página de entrada só aceita código do próprio site e do botão do Google', () => {
+  const csp = entrar.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.match(csp, /default-src 'none'; script-src 'self' https:\/\/accounts\.google\.com\/gsi\/client;/);
+  assert.ok(!/firestore|unsafe-eval|\*/.test(csp), 'ela não fala com o banco');
+  assert.ok(!/<script(?![^>]*\ssrc=)|\son[a-z]+="|\sstyle="|javascript:/i.test(entrar));
+});
+
 test('o CSS usa só as medidas do design system', () => {
   const css = ler('css/style.css').replace(/\/\*[\s\S]*?\*\//g, '');
   const regras = css.slice(css.indexOf('* { box-sizing'));   // antes disso ficam as próprias medidas
@@ -64,7 +73,7 @@ test('nada pessoal entra no repositório público', () => {
     const t = ler(a);
     // um preço de exemplo é normal; vários no mesmo arquivo são uma tabela
     if ((t.match(/["']?\bpreco(Cartao|Pix)["']?\s*:\s*\d{2,}/g) || []).length > 3) achados.push(`${a}: tabela de preços`);
-    if (/-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}|\bsk-[A-Za-z0-9_-]{20,}|\bAIza[\w-]{30,}/.test(t)) achados.push(`${a}: chave ou senha`);
+    if (/-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}|\bsk-[A-Za-z0-9_-]{20,}|\bAIza[\w-]{30,}/.test(a === 'js/conta.js' ? t.replace(/^const NUVEM = \{ chave: 'AIza[\w-]+'/m, '') : t)) achados.push(`${a}: chave ou senha`);
     if (/[\w.+-]+@(gmail|hotmail|outlook|yahoo|icloud)\.\w+/i.test(t)) achados.push(`${a}: e-mail pessoal`);
     if (/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/.test(t)) achados.push(`${a}: CPF ou CNPJ`);
   });

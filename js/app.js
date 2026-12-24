@@ -580,6 +580,16 @@
     linha('ajPremissas', `imposto ${num(S.imposto)}% · ${ARREDONDA[S.arredondar] || ''}`, `${brl(r.hAlvo)}/h`);
   }
 
+  // A tabela pode trazer esta frase nas observações. Ela acompanha os pacotes: diz quais faltam e some quando todos têm duração.
+  const SEM_DURACAO = 'A duração do ensaio ainda não foi definida.';
+  function notaDe(t) {
+    const nota = t.nota || '';
+    if (!nota.includes(SEM_DURACAO)) return nota;
+    const faltam = t.pacotes.filter((p) => !p.duracaoH).map((p) => p.nome);
+    const aviso = !faltam.length ? '' : faltam.length === t.pacotes.length ? SEM_DURACAO : `Falta definir a duração do ensaio: ${faltam.join(', ')}.`;
+    return nota.replace(SEM_DURACAO, () => aviso).trim();
+  }
+
   // Modo preço fixo: os pacotes da tabela e os adicionais
   function renderPacotesFixos(r) {
     const t = tabelaDe();
@@ -589,8 +599,8 @@
       b.querySelector('.p-txt').innerHTML = `<span class="p-nome">${esc(q.nome)}</span><span class="p-desc">${esc(q.conteudo)}</span>`;
       b.querySelector('.p-preco').innerHTML = `${brl(q.precoCartao)}<small>Pix ${brl(q.precoPix)}</small>`;
     });
-    $('tabelaNota').hidden = !t.nota;
-    $('tabelaNota').textContent = t.nota || '';
+    $('tabelaNota').textContent = notaDe(t);
+    $('tabelaNota').hidden = !$('tabelaNota').textContent;
     const lista = extrasDe(r.pac);
     montaExtras(lista);
     const n = r.extras.reduce((a, x) => a + x.qtd, 0);
@@ -1004,12 +1014,15 @@
   liga();
   render();
   TelaConfig.iniciar();
+  Nuvem.iniciar();
   $('versaoRodape').textContent = `Versão ${VERSAO_APP}`;
   $('versaoNum').textContent = VERSAO_APP;
   TelaConfig.versao(VERSAO_APP, false);
   $('cfgLista').addEventListener('click', TelaConfig.guardaRolagem);
   $('versaoAtualizar').addEventListener('click', () => location.reload());
   Config.on(() => { sincronizaPadroes(); montaSelects(); montaServicos(); render(); });
+  // configuração vinda da nuvem ou de outra janela: redesenha a página de Configurações que estiver aberta
+  document.addEventListener('config-trocada', () => { if (telaAtual === 'config') { const y = window.scrollY; rota(); window.scrollTo(0, y); } });
   window.addEventListener('hashchange', rota);
   rota();
 

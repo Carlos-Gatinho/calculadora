@@ -2,7 +2,7 @@
 
 Calculadora pessoal de preços para trabalhos de fotografia e vídeo: valor da hora, Uber, custos fixos, depreciação, fundo de equipamentos, imposto, margem e faixa de mercado.
 
-Site estático (HTML, CSS e JavaScript, sem build), instalável como app (PWA) e funciona offline. As configurações ficam só no aparelho de quem usa (localStorage), com backup em arquivo.
+Site estático (HTML, CSS e JavaScript, sem build), instalável como app (PWA) e funciona offline. As configurações ficam no aparelho de quem usa (localStorage), com backup em arquivo e sincronização opcional entre os aparelhos do dono (Firebase; ver `js/nuvem.js`, `js/conta.js` e `firestore.rules`).
 
 Para testar localmente: `python -m http.server 8080` nesta pasta e abrir http://localhost:8080.
 
@@ -13,6 +13,7 @@ A cada pull request e a cada envio para a `main`, o GitHub confere:
 - **Cálculo:** 107 orçamentos com preço, custos, pagamento e mensagem já conferidos (`testes/esperado.json`).
 - **Uso:** serviços, ajustes, envio, dados salvos, larguras de tela e uso sem internet.
 - **Segurança:** backups estragados ou mal-intencionados, política de segurança da página e análise do código (CodeQL, também toda semana).
+- **Sincronização:** dois aparelhos, falta de internet, conflitos, histórico e contas não autorizadas, com um Firebase de mentira (`testes/firebase-falso.js`).
 - **Projeto:** mesma versão em todos os arquivos e nada pessoal no repositório.
 
 Todo mês, o Dependabot propõe a atualização das ferramentas de teste. O app em si não tem dependências.

@@ -8,6 +8,14 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 3.1.0 (24/12/2026)
+- Sincronização entre aparelhos, em Configurações > Sincronização: entre com a conta Google no celular e no PC, e o que muda nas Configurações em um aparece no outro. Opcional: sem entrar, tudo continua como antes. O orçamento aberto e o nome do cliente não saem do aparelho.
+- Mudanças feitas em aparelhos diferentes se somam; no mesmo item, vale a mais recente. Sem internet, a mudança espera e vai depois.
+- Histórico com as 30 versões mais recentes, para voltar atrás. Importar, restaurar padrões e trocar de versão guardam antes como estava.
+- Hora de design e atalhos de distância podem ficar fora da nuvem.
+- Duas janelas do app abertas no mesmo aparelho não desfazem mais a mudança uma da outra.
+- O aviso de que falta a duração do ensaio acompanha os pacotes: diz quais ainda estão sem e some quando todos têm.
+
 ## 3.0.3 (24/12/2026)
 - Tela Mensagem não passa mais da largura em celulares muito estreitos (320 px).
 

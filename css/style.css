@@ -442,6 +442,12 @@ a.link { display: inline; }
 .arquivo { position: relative; overflow: hidden; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
+/* Sincronização: quebra textos longos (e-mail, código da conta) */
+#nuvemConta, #nuvemCodigo { min-width: 0; overflow-wrap: anywhere; text-align: right; }
+#nuvemCodigo { color: var(--ink); user-select: all; }
+#botao { min-height: var(--h-2); color-scheme: light; }   /* botão do Google (entrar.html): sem isto, ele ganha um fundo branco no tema escuro */
+#nuvemPartes .dica b { font-weight: 500; color: var(--ink); }
+
 /* ===== Botões ===== */
 .btn { min-height: var(--h-2); padding: 0 var(--e-5); border-radius: var(--r-pilula); border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 500; font-size: var(--f-3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); text-align: center; }
 .btn:hover { background: var(--red-hover); border-color: var(--red-hover); }

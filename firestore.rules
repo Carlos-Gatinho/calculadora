@@ -1,0 +1,30 @@
+rules_version = '2';
+// Regras do banco da sincronização. Cole no Firebase: Firestore Database > Regras > Publicar.
+// Troque CODIGO_DA_SUA_CONTA pelo código que o app mostra em Configurações > Sincronização na primeira entrada.
+// O que não está listado aqui fica proibido, para qualquer pessoa.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function dono(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && uid == 'CODIGO_DA_SUA_CONTA'
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function valido() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['config', 'formato', 'aparelho', 'quando'])
+        && d.config is string && d.config.size() < 200000
+        && d.formato is int
+        && d.aparelho is string && d.aparelho.size() < 40
+        && d.quando == request.time;
+    }
+    match /usuarios/{uid}/config/atual {
+      allow get, delete: if dono(uid);
+      allow create, update: if dono(uid) && valido();
+    }
+    match /usuarios/{uid}/historico/{versao} {
+      allow read, delete: if dono(uid);
+      allow create, update: if dono(uid) && valido();
+    }
+  }
+}

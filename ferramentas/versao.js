@@ -9,7 +9,7 @@ const atual = fs.readFileSync(arq('sw.js'), 'utf8').match(/calc-cg-(\d+\.\d+\.\d
 const maior = (a, b) => a.split('.').map((x, i) => x - b.split('.')[i]).find((x) => x) > 0;
 if (!maior(nova, atual)) { console.error(`A versão nova precisa ser maior que a atual (${atual}).`); process.exit(1); }
 
-['sw.js', 'index.html'].forEach((a) => {
+['sw.js', 'index.html', 'entrar.html'].forEach((a) => {
   const t = fs.readFileSync(arq(a), 'utf8');
   fs.writeFileSync(arq(a), t.replace(/calc-cg-\d+\.\d+\.\d+'/g, `calc-cg-${nova}'`).replace(/\?v=\d+\.\d+\.\d+/g, `?v=${nova}`));
 });
