@@ -1,0 +1,2142 @@
+[
+ {
+  "nome": "gestante, foto, pacote 1",
+  "preco": "R$ 660",
+  "recebe": "R$ 321",
+  "custos": "R$ 339",
+  "hora": "R$ 128/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 627",
+   "R$ 314 + R$ 313",
+   "3x R$ 236,67",
+   "R$ 355 + R$ 355"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Essencial\n- 1h de ensaio\n- 10 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 660\nPix à vista: R$ 627\nOu em até 3x de R$ 236,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 314 no Pix ou R$ 355 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "gestante, foto, pacote 3",
+  "preco": "R$ 880",
+  "recebe": "R$ 519",
+  "custos": "R$ 361",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 836",
+   "R$ 418 + R$ 418",
+   "3x R$ 315,67",
+   "R$ 474 + R$ 473"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Completo\n- 1h30 de ensaio\n- 40 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 880\nPix à vista: R$ 836\nOu em até 3x de R$ 315,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 418 no Pix ou R$ 474 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "gestante, video, pacote 1",
+  "preco": "R$ 1.940",
+  "recebe": "R$ 1.473",
+  "custos": "R$ 467",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.000",
+   "R$ 2.000"
+  ],
+  "pagamento": [
+   "R$ 1.843",
+   "R$ 922 + R$ 921",
+   "3x R$ 695,67",
+   "R$ 1.044 + R$ 1.043"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para gestante:\n\nPacote Essencial\n- 1h de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 1.940\nPix à vista: R$ 1.843\nOu em até 3x de R$ 695,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 922 no Pix ou R$ 1.044 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "gestante, video, pacote 3",
+  "preco": "R$ 2.000",
+  "recebe": "R$ 1.527",
+  "custos": "R$ 473",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.000",
+   "R$ 2.000"
+  ],
+  "pagamento": [
+   "R$ 1.900",
+   "R$ 950 + R$ 950",
+   "3x R$ 717",
+   "R$ 1.076 + R$ 1.075"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para gestante:\n\nPacote Completo\n- 1h30 de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.000\nPix à vista: R$ 1.900\nOu em até 3x de R$ 717 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 950 no Pix ou R$ 1.076 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "gestante, ambos, pacote 1",
+  "preco": "R$ 940",
+  "recebe": "R$ 573",
+  "custos": "R$ 367",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.080",
+   "R$ 1.190"
+  ],
+  "pagamento": [
+   "R$ 893",
+   "R$ 447 + R$ 446",
+   "3x R$ 337",
+   "R$ 506 + R$ 505"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para gestante:\n\nPacote Essencial\n- 1h de ensaio\n- 10 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 940\nPix à vista: R$ 893\nOu em até 3x de R$ 337 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 447 no Pix ou R$ 506 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "gestante, ambos, pacote 3",
+  "preco": "R$ 1.190",
+  "recebe": "R$ 798",
+  "custos": "R$ 392",
+  "hora": "R$ 110/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.080",
+   "R$ 1.190"
+  ],
+  "pagamento": [
+   "R$ 1.131",
+   "R$ 566 + R$ 565",
+   "3x R$ 426,67",
+   "R$ 640 + R$ 640"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para gestante:\n\nPacote Completo\n- 1h30 de ensaio\n- 40 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.190\nPix à vista: R$ 1.131\nOu em até 3x de R$ 426,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 566 no Pix ou R$ 640 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "newborn, foto, pacote 1",
+  "preco": "R$ 790",
+  "recebe": "R$ 438",
+  "custos": "R$ 352",
+  "hora": "R$ 119/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 790",
+   "R$ 920",
+   "R$ 1.120"
+  ],
+  "pagamento": [
+   "R$ 751",
+   "R$ 376 + R$ 375",
+   "3x R$ 283,33",
+   "R$ 425 + R$ 425"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para newborn:\n\nPacote Essencial\n- 2h de ensaio\n- 10 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 790\nPix à vista: R$ 751\nOu em até 3x de R$ 283,33 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 376 no Pix ou R$ 425 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "newborn, foto, pacote 3",
+  "preco": "R$ 1.120",
+  "recebe": "R$ 735",
+  "custos": "R$ 385",
+  "hora": "R$ 110/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 790",
+   "R$ 920",
+   "R$ 1.120"
+  ],
+  "pagamento": [
+   "R$ 1.064",
+   "R$ 532 + R$ 532",
+   "3x R$ 401,67",
+   "R$ 603 + R$ 602"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para newborn:\n\nPacote Completo\n- 3h de ensaio\n- 40 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 1.120\nPix à vista: R$ 1.064\nOu em até 3x de R$ 401,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 532 no Pix ou R$ 603 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "newborn, video, pacote 1",
+  "preco": "R$ 2.050",
+  "recebe": "R$ 1.572",
+  "custos": "R$ 478",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.050",
+   "R$ 2.110",
+   "R$ 2.160"
+  ],
+  "pagamento": [
+   "R$ 1.948",
+   "R$ 974 + R$ 974",
+   "3x R$ 735",
+   "R$ 1.103 + R$ 1.102"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para newborn:\n\nPacote Essencial\n- 2h de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.050\nPix à vista: R$ 1.948\nOu em até 3x de R$ 735 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 974 no Pix ou R$ 1.103 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "newborn, video, pacote 3",
+  "preco": "R$ 2.160",
+  "recebe": "R$ 1.671",
+  "custos": "R$ 489",
+  "hora": "R$ 104/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.050",
+   "R$ 2.110",
+   "R$ 2.160"
+  ],
+  "pagamento": [
+   "R$ 2.052",
+   "R$ 1.026 + R$ 1.026",
+   "3x R$ 774,33",
+   "R$ 1.162 + R$ 1.161"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para newborn:\n\nPacote Completo\n- 3h de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.160\nPix à vista: R$ 2.052\nOu em até 3x de R$ 774,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.026 no Pix ou R$ 1.162 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "newborn, ambos, pacote 1",
+  "preco": "R$ 1.120",
+  "recebe": "R$ 735",
+  "custos": "R$ 385",
+  "hora": "R$ 110/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.120",
+   "R$ 1.280",
+   "R$ 1.510"
+  ],
+  "pagamento": [
+   "R$ 1.064",
+   "R$ 532 + R$ 532",
+   "3x R$ 401,67",
+   "R$ 603 + R$ 602"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para newborn:\n\nPacote Essencial\n- 2h de ensaio\n- 10 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.120\nPix à vista: R$ 1.064\nOu em até 3x de R$ 401,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 532 no Pix ou R$ 603 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "newborn, ambos, pacote 3",
+  "preco": "R$ 1.510",
+  "recebe": "R$ 1.086",
+  "custos": "R$ 424",
+  "hora": "R$ 107/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.120",
+   "R$ 1.280",
+   "R$ 1.510"
+  ],
+  "pagamento": [
+   "R$ 1.435",
+   "R$ 718 + R$ 717",
+   "3x R$ 541,33",
+   "R$ 812 + R$ 812"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para newborn:\n\nPacote Completo\n- 3h de ensaio\n- 40 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.510\nPix à vista: R$ 1.435\nOu em até 3x de R$ 541,33 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 718 no Pix ou R$ 812 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "prewedding, foto, pacote 1",
+  "preco": "R$ 660",
+  "recebe": "R$ 321",
+  "custos": "R$ 339",
+  "hora": "R$ 128/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 627",
+   "R$ 314 + R$ 313",
+   "3x R$ 236,67",
+   "R$ 355 + R$ 355"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para pre wedding:\n\nPacote Essencial\n- 1h de ensaio\n- 10 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 660\nPix à vista: R$ 627\nOu em até 3x de R$ 236,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 314 no Pix ou R$ 355 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "prewedding, foto, pacote 3",
+  "preco": "R$ 880",
+  "recebe": "R$ 519",
+  "custos": "R$ 361",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 836",
+   "R$ 418 + R$ 418",
+   "3x R$ 315,67",
+   "R$ 474 + R$ 473"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para pre wedding:\n\nPacote Completo\n- 1h30 de ensaio\n- 40 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 880\nPix à vista: R$ 836\nOu em até 3x de R$ 315,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 418 no Pix ou R$ 474 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "prewedding, video, pacote 1",
+  "preco": "R$ 1.940",
+  "recebe": "R$ 1.473",
+  "custos": "R$ 467",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.000",
+   "R$ 2.000"
+  ],
+  "pagamento": [
+   "R$ 1.843",
+   "R$ 922 + R$ 921",
+   "3x R$ 695,67",
+   "R$ 1.044 + R$ 1.043"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para pre wedding:\n\nPacote Essencial\n- 1h de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 1.940\nPix à vista: R$ 1.843\nOu em até 3x de R$ 695,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 922 no Pix ou R$ 1.044 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "prewedding, video, pacote 3",
+  "preco": "R$ 2.000",
+  "recebe": "R$ 1.527",
+  "custos": "R$ 473",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.000",
+   "R$ 2.000"
+  ],
+  "pagamento": [
+   "R$ 1.900",
+   "R$ 950 + R$ 950",
+   "3x R$ 717",
+   "R$ 1.076 + R$ 1.075"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para pre wedding:\n\nPacote Completo\n- 1h30 de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.000\nPix à vista: R$ 1.900\nOu em até 3x de R$ 717 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 950 no Pix ou R$ 1.076 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "prewedding, ambos, pacote 1",
+  "preco": "R$ 940",
+  "recebe": "R$ 573",
+  "custos": "R$ 367",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.080",
+   "R$ 1.190"
+  ],
+  "pagamento": [
+   "R$ 893",
+   "R$ 447 + R$ 446",
+   "3x R$ 337",
+   "R$ 506 + R$ 505"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para pre wedding:\n\nPacote Essencial\n- 1h de ensaio\n- 10 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 940\nPix à vista: R$ 893\nOu em até 3x de R$ 337 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 447 no Pix ou R$ 506 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "prewedding, ambos, pacote 3",
+  "preco": "R$ 1.190",
+  "recebe": "R$ 798",
+  "custos": "R$ 392",
+  "hora": "R$ 110/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.080",
+   "R$ 1.190"
+  ],
+  "pagamento": [
+   "R$ 1.131",
+   "R$ 566 + R$ 565",
+   "3x R$ 426,67",
+   "R$ 640 + R$ 640"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para pre wedding:\n\nPacote Completo\n- 1h30 de ensaio\n- 40 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.190\nPix à vista: R$ 1.131\nOu em até 3x de R$ 426,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 566 no Pix ou R$ 640 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "book, foto, pacote 1",
+  "preco": "R$ 660",
+  "recebe": "R$ 321",
+  "custos": "R$ 339",
+  "hora": "R$ 128/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 627",
+   "R$ 314 + R$ 313",
+   "3x R$ 236,67",
+   "R$ 355 + R$ 355"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para moda / book:\n\nPacote Essencial\n- 1h de ensaio\n- 10 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 660\nPix à vista: R$ 627\nOu em até 3x de R$ 236,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 314 no Pix ou R$ 355 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "book, foto, pacote 3",
+  "preco": "R$ 880",
+  "recebe": "R$ 519",
+  "custos": "R$ 361",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 836",
+   "R$ 418 + R$ 418",
+   "3x R$ 315,67",
+   "R$ 474 + R$ 473"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para moda / book:\n\nPacote Completo\n- 1h30 de ensaio\n- 40 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 880\nPix à vista: R$ 836\nOu em até 3x de R$ 315,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 418 no Pix ou R$ 474 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "book, video, pacote 1",
+  "preco": "R$ 1.940",
+  "recebe": "R$ 1.473",
+  "custos": "R$ 467",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.000",
+   "R$ 2.000"
+  ],
+  "pagamento": [
+   "R$ 1.843",
+   "R$ 922 + R$ 921",
+   "3x R$ 695,67",
+   "R$ 1.044 + R$ 1.043"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para moda / book:\n\nPacote Essencial\n- 1h de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 1.940\nPix à vista: R$ 1.843\nOu em até 3x de R$ 695,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 922 no Pix ou R$ 1.044 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "book, video, pacote 3",
+  "preco": "R$ 2.000",
+  "recebe": "R$ 1.527",
+  "custos": "R$ 473",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.000",
+   "R$ 2.000"
+  ],
+  "pagamento": [
+   "R$ 1.900",
+   "R$ 950 + R$ 950",
+   "3x R$ 717",
+   "R$ 1.076 + R$ 1.075"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para moda / book:\n\nPacote Completo\n- 1h30 de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.000\nPix à vista: R$ 1.900\nOu em até 3x de R$ 717 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 950 no Pix ou R$ 1.076 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "book, ambos, pacote 1",
+  "preco": "R$ 940",
+  "recebe": "R$ 573",
+  "custos": "R$ 367",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.080",
+   "R$ 1.190"
+  ],
+  "pagamento": [
+   "R$ 893",
+   "R$ 447 + R$ 446",
+   "3x R$ 337",
+   "R$ 506 + R$ 505"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para moda / book:\n\nPacote Essencial\n- 1h de ensaio\n- 10 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 940\nPix à vista: R$ 893\nOu em até 3x de R$ 337 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 447 no Pix ou R$ 506 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "book, ambos, pacote 3",
+  "preco": "R$ 1.190",
+  "recebe": "R$ 798",
+  "custos": "R$ 392",
+  "hora": "R$ 110/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.080",
+   "R$ 1.190"
+  ],
+  "pagamento": [
+   "R$ 1.131",
+   "R$ 566 + R$ 565",
+   "3x R$ 426,67",
+   "R$ 640 + R$ 640"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para moda / book:\n\nPacote Completo\n- 1h30 de ensaio\n- 40 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.190\nPix à vista: R$ 1.131\nOu em até 3x de R$ 426,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 566 no Pix ou R$ 640 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "formatura, foto, pacote 1",
+  "preco": "R$ 660",
+  "recebe": "R$ 321",
+  "custos": "R$ 339",
+  "hora": "R$ 128/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 627",
+   "R$ 314 + R$ 313",
+   "3x R$ 236,67",
+   "R$ 355 + R$ 355"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para ensaio de beca:\n\nPacote Essencial\n- 1h de ensaio\n- 10 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 660\nPix à vista: R$ 627\nOu em até 3x de R$ 236,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 314 no Pix ou R$ 355 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "formatura, foto, pacote 3",
+  "preco": "R$ 880",
+  "recebe": "R$ 519",
+  "custos": "R$ 361",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 836",
+   "R$ 418 + R$ 418",
+   "3x R$ 315,67",
+   "R$ 474 + R$ 473"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para ensaio de beca:\n\nPacote Completo\n- 1h30 de ensaio\n- 40 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 880\nPix à vista: R$ 836\nOu em até 3x de R$ 315,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 418 no Pix ou R$ 474 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "formatura, video, pacote 1",
+  "preco": "R$ 1.940",
+  "recebe": "R$ 1.473",
+  "custos": "R$ 467",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.000",
+   "R$ 2.000"
+  ],
+  "pagamento": [
+   "R$ 1.843",
+   "R$ 922 + R$ 921",
+   "3x R$ 695,67",
+   "R$ 1.044 + R$ 1.043"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para ensaio de beca:\n\nPacote Essencial\n- 1h de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 1.940\nPix à vista: R$ 1.843\nOu em até 3x de R$ 695,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 922 no Pix ou R$ 1.044 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "formatura, video, pacote 3",
+  "preco": "R$ 2.000",
+  "recebe": "R$ 1.527",
+  "custos": "R$ 473",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.000",
+   "R$ 2.000"
+  ],
+  "pagamento": [
+   "R$ 1.900",
+   "R$ 950 + R$ 950",
+   "3x R$ 717",
+   "R$ 1.076 + R$ 1.075"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para ensaio de beca:\n\nPacote Completo\n- 1h30 de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.000\nPix à vista: R$ 1.900\nOu em até 3x de R$ 717 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 950 no Pix ou R$ 1.076 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "formatura, ambos, pacote 1",
+  "preco": "R$ 940",
+  "recebe": "R$ 573",
+  "custos": "R$ 367",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.080",
+   "R$ 1.190"
+  ],
+  "pagamento": [
+   "R$ 893",
+   "R$ 447 + R$ 446",
+   "3x R$ 337",
+   "R$ 506 + R$ 505"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para ensaio de beca:\n\nPacote Essencial\n- 1h de ensaio\n- 10 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 940\nPix à vista: R$ 893\nOu em até 3x de R$ 337 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 447 no Pix ou R$ 506 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "formatura, ambos, pacote 3",
+  "preco": "R$ 1.190",
+  "recebe": "R$ 798",
+  "custos": "R$ 392",
+  "hora": "R$ 110/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.080",
+   "R$ 1.190"
+  ],
+  "pagamento": [
+   "R$ 1.131",
+   "R$ 566 + R$ 565",
+   "3x R$ 426,67",
+   "R$ 640 + R$ 640"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para ensaio de beca:\n\nPacote Completo\n- 1h30 de ensaio\n- 40 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.190\nPix à vista: R$ 1.131\nOu em até 3x de R$ 426,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 566 no Pix ou R$ 640 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "colacao, foto, pacote 1",
+  "preco": "R$ 940",
+  "recebe": "R$ 573",
+  "custos": "R$ 367",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.160",
+   "R$ 1.380"
+  ],
+  "pagamento": [
+   "R$ 893",
+   "R$ 447 + R$ 446",
+   "3x R$ 337",
+   "R$ 506 + R$ 505"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para colação e festa de formatura:\n\nPacote Essencial\n- 2h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 940\nPix à vista: R$ 893\nOu em até 3x de R$ 337 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 447 no Pix ou R$ 506 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "colacao, foto, pacote 3",
+  "preco": "R$ 1.380",
+  "recebe": "R$ 969",
+  "custos": "R$ 411",
+  "hora": "R$ 108/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.160",
+   "R$ 1.380"
+  ],
+  "pagamento": [
+   "R$ 1.311",
+   "R$ 656 + R$ 655",
+   "3x R$ 495",
+   "R$ 743 + R$ 742"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para colação e festa de formatura:\n\nPacote Completo\n- 4h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 1.380\nPix à vista: R$ 1.311\nOu em até 3x de R$ 495 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 656 no Pix ou R$ 743 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "colacao, video, pacote 1",
+  "preco": "R$ 2.050",
+  "recebe": "R$ 1.572",
+  "custos": "R$ 478",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.050",
+   "R$ 2.160",
+   "R$ 2.270"
+  ],
+  "pagamento": [
+   "R$ 1.948",
+   "R$ 974 + R$ 974",
+   "3x R$ 735",
+   "R$ 1.103 + R$ 1.102"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para colação e festa de formatura:\n\nPacote Essencial\n- 2h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.050\nPix à vista: R$ 1.948\nOu em até 3x de R$ 735 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 974 no Pix ou R$ 1.103 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "colacao, video, pacote 3",
+  "preco": "R$ 2.270",
+  "recebe": "R$ 1.770",
+  "custos": "R$ 500",
+  "hora": "R$ 104/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.050",
+   "R$ 2.160",
+   "R$ 2.270"
+  ],
+  "pagamento": [
+   "R$ 2.157",
+   "R$ 1.079 + R$ 1.078",
+   "3x R$ 814",
+   "R$ 1.221 + R$ 1.221"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para colação e festa de formatura:\n\nPacote Completo\n- 4h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.270\nPix à vista: R$ 2.157\nOu em até 3x de R$ 814 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.079 no Pix ou R$ 1.221 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "colacao, ambos, pacote 1",
+  "preco": "R$ 1.270",
+  "recebe": "R$ 870",
+  "custos": "R$ 400",
+  "hora": "R$ 109/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.270",
+   "R$ 1.550",
+   "R$ 1.830"
+  ],
+  "pagamento": [
+   "R$ 1.207",
+   "R$ 604 + R$ 603",
+   "3x R$ 455,33",
+   "R$ 683 + R$ 683"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para colação e festa de formatura:\n\nPacote Essencial\n- 2h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.270\nPix à vista: R$ 1.207\nOu em até 3x de R$ 455,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 604 no Pix ou R$ 683 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "colacao, ambos, pacote 3",
+  "preco": "R$ 1.830",
+  "recebe": "R$ 1.374",
+  "custos": "R$ 456",
+  "hora": "R$ 106/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.270",
+   "R$ 1.550",
+   "R$ 1.830"
+  ],
+  "pagamento": [
+   "R$ 1.739",
+   "R$ 870 + R$ 869",
+   "3x R$ 656",
+   "R$ 984 + R$ 984"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para colação e festa de formatura:\n\nPacote Completo\n- 4h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.830\nPix à vista: R$ 1.739\nOu em até 3x de R$ 656 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 870 no Pix ou R$ 984 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "eventos, foto, pacote 1",
+  "preco": "R$ 940",
+  "recebe": "R$ 573",
+  "custos": "R$ 367",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.160",
+   "R$ 1.380"
+  ],
+  "pagamento": [
+   "R$ 893",
+   "R$ 447 + R$ 446",
+   "3x R$ 337",
+   "R$ 506 + R$ 505"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para o seu evento:\n\nPacote Essencial\n- 2h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 940\nPix à vista: R$ 893\nOu em até 3x de R$ 337 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 447 no Pix ou R$ 506 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "eventos, foto, pacote 3",
+  "preco": "R$ 1.380",
+  "recebe": "R$ 969",
+  "custos": "R$ 411",
+  "hora": "R$ 108/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.160",
+   "R$ 1.380"
+  ],
+  "pagamento": [
+   "R$ 1.311",
+   "R$ 656 + R$ 655",
+   "3x R$ 495",
+   "R$ 743 + R$ 742"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para o seu evento:\n\nPacote Completo\n- 4h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 1.380\nPix à vista: R$ 1.311\nOu em até 3x de R$ 495 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 656 no Pix ou R$ 743 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "eventos, video, pacote 1",
+  "preco": "R$ 2.050",
+  "recebe": "R$ 1.572",
+  "custos": "R$ 478",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.050",
+   "R$ 2.160",
+   "R$ 2.270"
+  ],
+  "pagamento": [
+   "R$ 1.948",
+   "R$ 974 + R$ 974",
+   "3x R$ 735",
+   "R$ 1.103 + R$ 1.102"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para o seu evento:\n\nPacote Essencial\n- 2h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.050\nPix à vista: R$ 1.948\nOu em até 3x de R$ 735 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 974 no Pix ou R$ 1.103 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "eventos, video, pacote 3",
+  "preco": "R$ 2.270",
+  "recebe": "R$ 1.770",
+  "custos": "R$ 500",
+  "hora": "R$ 104/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.050",
+   "R$ 2.160",
+   "R$ 2.270"
+  ],
+  "pagamento": [
+   "R$ 2.157",
+   "R$ 1.079 + R$ 1.078",
+   "3x R$ 814",
+   "R$ 1.221 + R$ 1.221"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para o seu evento:\n\nPacote Completo\n- 4h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.270\nPix à vista: R$ 2.157\nOu em até 3x de R$ 814 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.079 no Pix ou R$ 1.221 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "eventos, ambos, pacote 1",
+  "preco": "R$ 1.270",
+  "recebe": "R$ 870",
+  "custos": "R$ 400",
+  "hora": "R$ 109/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.270",
+   "R$ 1.550",
+   "R$ 1.830"
+  ],
+  "pagamento": [
+   "R$ 1.207",
+   "R$ 604 + R$ 603",
+   "3x R$ 455,33",
+   "R$ 683 + R$ 683"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para o seu evento:\n\nPacote Essencial\n- 2h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.270\nPix à vista: R$ 1.207\nOu em até 3x de R$ 455,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 604 no Pix ou R$ 683 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "eventos, ambos, pacote 3",
+  "preco": "R$ 1.830",
+  "recebe": "R$ 1.374",
+  "custos": "R$ 456",
+  "hora": "R$ 106/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.270",
+   "R$ 1.550",
+   "R$ 1.830"
+  ],
+  "pagamento": [
+   "R$ 1.739",
+   "R$ 870 + R$ 869",
+   "3x R$ 656",
+   "R$ 984 + R$ 984"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para o seu evento:\n\nPacote Completo\n- 4h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.830\nPix à vista: R$ 1.739\nOu em até 3x de R$ 656 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 870 no Pix ou R$ 984 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "corporativo, foto, pacote 1",
+  "preco": "R$ 940",
+  "recebe": "R$ 573",
+  "custos": "R$ 367",
+  "hora": "R$ 115/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.160",
+   "R$ 1.380"
+  ],
+  "pagamento": [
+   "R$ 893",
+   "R$ 447 + R$ 446",
+   "3x R$ 337",
+   "R$ 506 + R$ 505"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para corporativo:\n\nPacote Essencial\n- 2h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 940\nPix à vista: R$ 893\nOu em até 3x de R$ 337 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 447 no Pix ou R$ 506 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "corporativo, foto, pacote 3",
+  "preco": "R$ 1.380",
+  "recebe": "R$ 969",
+  "custos": "R$ 411",
+  "hora": "R$ 108/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 940",
+   "R$ 1.160",
+   "R$ 1.380"
+  ],
+  "pagamento": [
+   "R$ 1.311",
+   "R$ 656 + R$ 655",
+   "3x R$ 495",
+   "R$ 743 + R$ 742"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para corporativo:\n\nPacote Completo\n- 4h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 1.380\nPix à vista: R$ 1.311\nOu em até 3x de R$ 495 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 656 no Pix ou R$ 743 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "corporativo, video, pacote 1",
+  "preco": "R$ 2.050",
+  "recebe": "R$ 1.572",
+  "custos": "R$ 478",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.050",
+   "R$ 2.160",
+   "R$ 2.270"
+  ],
+  "pagamento": [
+   "R$ 1.948",
+   "R$ 974 + R$ 974",
+   "3x R$ 735",
+   "R$ 1.103 + R$ 1.102"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para corporativo:\n\nPacote Essencial\n- 2h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.050\nPix à vista: R$ 1.948\nOu em até 3x de R$ 735 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 974 no Pix ou R$ 1.103 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "corporativo, video, pacote 3",
+  "preco": "R$ 2.270",
+  "recebe": "R$ 1.770",
+  "custos": "R$ 500",
+  "hora": "R$ 104/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.050",
+   "R$ 2.160",
+   "R$ 2.270"
+  ],
+  "pagamento": [
+   "R$ 2.157",
+   "R$ 1.079 + R$ 1.078",
+   "3x R$ 814",
+   "R$ 1.221 + R$ 1.221"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para corporativo:\n\nPacote Completo\n- 4h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.270\nPix à vista: R$ 2.157\nOu em até 3x de R$ 814 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.079 no Pix ou R$ 1.221 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "corporativo, ambos, pacote 1",
+  "preco": "R$ 1.270",
+  "recebe": "R$ 870",
+  "custos": "R$ 400",
+  "hora": "R$ 109/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.270",
+   "R$ 1.550",
+   "R$ 1.830"
+  ],
+  "pagamento": [
+   "R$ 1.207",
+   "R$ 604 + R$ 603",
+   "3x R$ 455,33",
+   "R$ 683 + R$ 683"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para corporativo:\n\nPacote Essencial\n- 2h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.270\nPix à vista: R$ 1.207\nOu em até 3x de R$ 455,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 604 no Pix ou R$ 683 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "corporativo, ambos, pacote 3",
+  "preco": "R$ 1.830",
+  "recebe": "R$ 1.374",
+  "custos": "R$ 456",
+  "hora": "R$ 106/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.270",
+   "R$ 1.550",
+   "R$ 1.830"
+  ],
+  "pagamento": [
+   "R$ 1.739",
+   "R$ 870 + R$ 869",
+   "3x R$ 656",
+   "R$ 984 + R$ 984"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para corporativo:\n\nPacote Completo\n- 4h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.830\nPix à vista: R$ 1.739\nOu em até 3x de R$ 656 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 870 no Pix ou R$ 984 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "civil, foto, pacote 1",
+  "preco": "R$ 720",
+  "recebe": "R$ 375",
+  "custos": "R$ 345",
+  "hora": "R$ 125/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 720",
+   "R$ 940",
+   "R$ 1.160"
+  ],
+  "pagamento": [
+   "R$ 684",
+   "R$ 342 + R$ 342",
+   "3x R$ 258,33",
+   "R$ 388 + R$ 387"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para casamento civil:\n\nPacote Essencial\n- 1h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 720\nPix à vista: R$ 684\nOu em até 3x de R$ 258,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 342 no Pix ou R$ 388 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "civil, foto, pacote 3",
+  "preco": "R$ 1.160",
+  "recebe": "R$ 771",
+  "custos": "R$ 389",
+  "hora": "R$ 110/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 720",
+   "R$ 940",
+   "R$ 1.160"
+  ],
+  "pagamento": [
+   "R$ 1.102",
+   "R$ 551 + R$ 551",
+   "3x R$ 416",
+   "R$ 624 + R$ 624"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para casamento civil:\n\nPacote Completo\n- 3h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 1.160\nPix à vista: R$ 1.102\nOu em até 3x de R$ 416 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 551 no Pix ou R$ 624 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "civil, video, pacote 1",
+  "preco": "R$ 1.940",
+  "recebe": "R$ 1.473",
+  "custos": "R$ 467",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.050",
+   "R$ 2.160"
+  ],
+  "pagamento": [
+   "R$ 1.843",
+   "R$ 922 + R$ 921",
+   "3x R$ 695,67",
+   "R$ 1.044 + R$ 1.043"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para casamento civil:\n\nPacote Essencial\n- 1h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 1.940\nPix à vista: R$ 1.843\nOu em até 3x de R$ 695,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 922 no Pix ou R$ 1.044 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "civil, video, pacote 3",
+  "preco": "R$ 2.160",
+  "recebe": "R$ 1.671",
+  "custos": "R$ 489",
+  "hora": "R$ 104/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.940",
+   "R$ 2.050",
+   "R$ 2.160"
+  ],
+  "pagamento": [
+   "R$ 2.052",
+   "R$ 1.026 + R$ 1.026",
+   "3x R$ 774,33",
+   "R$ 1.162 + R$ 1.161"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para casamento civil:\n\nPacote Completo\n- 3h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.160\nPix à vista: R$ 2.052\nOu em até 3x de R$ 774,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.026 no Pix ou R$ 1.162 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "civil, ambos, pacote 1",
+  "preco": "R$ 1.000",
+  "recebe": "R$ 627",
+  "custos": "R$ 373",
+  "hora": "R$ 114/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.000",
+   "R$ 1.270",
+   "R$ 1.550"
+  ],
+  "pagamento": [
+   "R$ 950",
+   "R$ 475 + R$ 475",
+   "3x R$ 358,67",
+   "R$ 538 + R$ 538"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para casamento civil:\n\nPacote Essencial\n- 1h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.000\nPix à vista: R$ 950\nOu em até 3x de R$ 358,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 475 no Pix ou R$ 538 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "civil, ambos, pacote 3",
+  "preco": "R$ 1.550",
+  "recebe": "R$ 1.122",
+  "custos": "R$ 428",
+  "hora": "R$ 107/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.000",
+   "R$ 1.270",
+   "R$ 1.550"
+  ],
+  "pagamento": [
+   "R$ 1.473",
+   "R$ 737 + R$ 736",
+   "3x R$ 555,67",
+   "R$ 834 + R$ 833"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para casamento civil:\n\nPacote Completo\n- 3h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.550\nPix à vista: R$ 1.473\nOu em até 3x de R$ 555,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 737 no Pix ou R$ 834 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "casamento, foto, pacote 1",
+  "preco": "R$ 1.800",
+  "recebe": "R$ 1.347",
+  "custos": "R$ 453",
+  "hora": "R$ 122/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.800",
+   "R$ 2.420",
+   "R$ 3.040"
+  ],
+  "pagamento": [
+   "R$ 1.710",
+   "R$ 855 + R$ 855",
+   "3x R$ 645,33",
+   "R$ 968 + R$ 968"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para casamento tradicional:\n\nPacote Essencial\n- 4h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 1.800\nPix à vista: R$ 1.710\nOu em até 3x de R$ 645,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 855 no Pix ou R$ 968 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "casamento, foto, pacote 3",
+  "preco": "R$ 3.040",
+  "recebe": "R$ 2.463",
+  "custos": "R$ 577",
+  "hora": "R$ 117/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.800",
+   "R$ 2.420",
+   "R$ 3.040"
+  ],
+  "pagamento": [
+   "R$ 2.888",
+   "R$ 1.444 + R$ 1.444",
+   "3x R$ 1.090",
+   "R$ 1.635 + R$ 1.635"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para casamento tradicional:\n\nPacote Completo\n- 8h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Local: Docas\n\nInvestimento: R$ 3.040\nPix à vista: R$ 2.888\nOu em até 3x de R$ 1.090 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.444 no Pix ou R$ 1.635 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "casamento, video, pacote 1",
+  "preco": "R$ 2.550",
+  "recebe": "R$ 2.022",
+  "custos": "R$ 528",
+  "hora": "R$ 119/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.550",
+   "R$ 2.790",
+   "R$ 3.040"
+  ],
+  "pagamento": [
+   "R$ 2.423",
+   "R$ 1.212 + R$ 1.211",
+   "3x R$ 914,33",
+   "R$ 1.372 + R$ 1.371"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para casamento tradicional:\n\nPacote Essencial\n- 4h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.550\nPix à vista: R$ 2.423\nOu em até 3x de R$ 914,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.212 no Pix ou R$ 1.372 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "casamento, video, pacote 3",
+  "preco": "R$ 3.040",
+  "recebe": "R$ 2.463",
+  "custos": "R$ 577",
+  "hora": "R$ 117/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.550",
+   "R$ 2.790",
+   "R$ 3.040"
+  ],
+  "pagamento": [
+   "R$ 2.888",
+   "R$ 1.444 + R$ 1.444",
+   "3x R$ 1.090",
+   "R$ 1.635 + R$ 1.635"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para casamento tradicional:\n\nPacote Completo\n- 8h de cobertura\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 3.040\nPix à vista: R$ 2.888\nOu em até 3x de R$ 1.090 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.444 no Pix ou R$ 1.635 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "casamento, ambos, pacote 1",
+  "preco": "R$ 2.300",
+  "recebe": "R$ 1.797",
+  "custos": "R$ 503",
+  "hora": "R$ 120/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.300",
+   "R$ 3.040",
+   "R$ 3.790"
+  ],
+  "pagamento": [
+   "R$ 2.185",
+   "R$ 1.093 + R$ 1.092",
+   "3x R$ 824,67",
+   "R$ 1.237 + R$ 1.237"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para casamento tradicional:\n\nPacote Essencial\n- 4h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 2.300\nPix à vista: R$ 2.185\nOu em até 3x de R$ 824,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.093 no Pix ou R$ 1.237 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "casamento, ambos, pacote 3",
+  "preco": "R$ 3.790",
+  "recebe": "R$ 3.138",
+  "custos": "R$ 652",
+  "hora": "R$ 116/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.300",
+   "R$ 3.040",
+   "R$ 3.790"
+  ],
+  "pagamento": [
+   "R$ 3.601",
+   "R$ 1.801 + R$ 1.800",
+   "3x R$ 1.358,67",
+   "R$ 2.038 + R$ 2.038"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para casamento tradicional:\n\nPacote Completo\n- 8h de cobertura\n- Você recebe todas as fotos selecionadas e tratadas do período contratado.\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 3.790\nPix à vista: R$ 3.601\nOu em até 3x de R$ 1.358,67 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.801 no Pix ou R$ 2.038 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "produto, foto, pacote 1",
+  "preco": "R$ 750",
+  "recebe": "R$ 402",
+  "custos": "R$ 348",
+  "hora": "R$ 121/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 750",
+   "R$ 900",
+   "R$ 1.200"
+  ],
+  "pagamento": [
+   "R$ 713",
+   "R$ 357 + R$ 356",
+   "3x R$ 269",
+   "R$ 404 + R$ 403"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para o seu negócio:\n\nPacote Essencial\n- 1h30 de ensaio\n- 10 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 750\nPix à vista: R$ 713\nOu em até 3x de R$ 269 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 357 no Pix ou R$ 404 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "produto, foto, pacote 3",
+  "preco": "R$ 1.200",
+  "recebe": "R$ 807",
+  "custos": "R$ 393",
+  "hora": "R$ 110/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 750",
+   "R$ 900",
+   "R$ 1.200"
+  ],
+  "pagamento": [
+   "R$ 1.140",
+   "R$ 570 + R$ 570",
+   "3x R$ 430,33",
+   "R$ 646 + R$ 645"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia para o seu negócio:\n\nPacote Completo\n- 3h de ensaio\n- 40 fotos editadas\n- Local: Docas\n\nInvestimento: R$ 1.200\nPix à vista: R$ 1.140\nOu em até 3x de R$ 430,33 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 570 no Pix ou R$ 646 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "produto, video, pacote 1",
+  "preco": "R$ 2.000",
+  "recebe": "R$ 1.527",
+  "custos": "R$ 473",
+  "hora": "R$ 105/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.000",
+   "R$ 2.050",
+   "R$ 2.160"
+  ],
+  "pagamento": [
+   "R$ 1.900",
+   "R$ 950 + R$ 950",
+   "3x R$ 717",
+   "R$ 1.076 + R$ 1.075"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para o seu negócio:\n\nPacote Essencial\n- 1h30 de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.000\nPix à vista: R$ 1.900\nOu em até 3x de R$ 717 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 950 no Pix ou R$ 1.076 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "produto, video, pacote 3",
+  "preco": "R$ 2.160",
+  "recebe": "R$ 1.671",
+  "custos": "R$ 489",
+  "hora": "R$ 104/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 2.000",
+   "R$ 2.050",
+   "R$ 2.160"
+  ],
+  "pagamento": [
+   "R$ 2.052",
+   "R$ 1.026 + R$ 1.026",
+   "3x R$ 774,33",
+   "R$ 1.162 + R$ 1.161"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de vídeo para o seu negócio:\n\nPacote Completo\n- 3h de ensaio\n- Vídeo: 2 Reels, Vídeo curto (3–5 min)\n- Local: Docas\n\nInvestimento: R$ 2.160\nPix à vista: R$ 2.052\nOu em até 3x de R$ 774,33 no cartão\n\nPara reservar a data, o sinal é de 50%: R$ 1.026 no Pix ou R$ 1.162 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "produto, ambos, pacote 1",
+  "preco": "R$ 1.060",
+  "recebe": "R$ 681",
+  "custos": "R$ 379",
+  "hora": "R$ 112/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.060",
+   "R$ 1.240",
+   "R$ 1.590"
+  ],
+  "pagamento": [
+   "R$ 1.007",
+   "R$ 504 + R$ 503",
+   "3x R$ 380",
+   "R$ 570 + R$ 570"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para o seu negócio:\n\nPacote Essencial\n- 1h30 de ensaio\n- 10 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.060\nPix à vista: R$ 1.007\nOu em até 3x de R$ 380 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 504 no Pix ou R$ 570 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "produto, ambos, pacote 3",
+  "preco": "R$ 1.590",
+  "recebe": "R$ 1.158",
+  "custos": "R$ 432",
+  "hora": "R$ 107/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 1.060",
+   "R$ 1.240",
+   "R$ 1.590"
+  ],
+  "pagamento": [
+   "R$ 1.511",
+   "R$ 756 + R$ 755",
+   "3x R$ 570",
+   "R$ 855 + R$ 855"
+  ],
+  "mensagem": "Olá, Ana! Tudo bem?\nSegue o orçamento de fotografia e vídeo para o seu negócio:\n\nPacote Completo\n- 3h de ensaio\n- 40 fotos editadas\n- Vídeo: Reels\n- Local: Docas\n\nInvestimento: R$ 1.590\nPix à vista: R$ 1.511\nOu em até 3x de R$ 570 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 756 no Pix ou R$ 855 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"km\":30}",
+  "preco": "R$ 910",
+  "recebe": "R$ 446",
+  "custos": "R$ 464",
+  "hora": "R$ 127/h",
+  "deslocamento": "R$ 160",
+  "pacotes": [
+   "R$ 800",
+   "R$ 910",
+   "R$ 1.020"
+  ],
+  "pagamento": [
+   "R$ 865",
+   "R$ 433 + R$ 432",
+   "3x R$ 326,33",
+   "R$ 490 + R$ 489"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 910\nPix à vista: R$ 865\nOu em até 3x de R$ 326,33 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 433 no Pix ou R$ 490 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"km\":30}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 160",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"km\":0}",
+  "preco": "R$ 690",
+  "recebe": "R$ 407",
+  "custos": "R$ 283",
+  "hora": "R$ 116/h",
+  "deslocamento": "R$ 0",
+  "pacotes": [
+   "R$ 580",
+   "R$ 690",
+   "R$ 800"
+  ],
+  "pagamento": [
+   "R$ 656",
+   "R$ 328 + R$ 328",
+   "3x R$ 247,67",
+   "R$ 372 + R$ 371"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 690\nPix à vista: R$ 656\nOu em até 3x de R$ 247,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 328 no Pix ou R$ 372 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"km\":0}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 0",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"noite\":true}",
+  "preco": "R$ 780",
+  "recebe": "R$ 423",
+  "custos": "R$ 357",
+  "hora": "R$ 121/h",
+  "deslocamento": "R$ 65",
+  "pacotes": [
+   "R$ 670",
+   "R$ 780",
+   "R$ 890"
+  ],
+  "pagamento": [
+   "R$ 741",
+   "R$ 371 + R$ 370",
+   "3x R$ 279,67",
+   "R$ 420 + R$ 419"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 780\nPix à vista: R$ 741\nOu em até 3x de R$ 279,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 371 no Pix ou R$ 420 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"noite\":true}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 65",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"viagem\":true,\"vTransp\":200,\"vAlim\":80,\"vHosp\":150}",
+  "preco": "R$ 1.290",
+  "recebe": "R$ 517",
+  "custos": "R$ 773",
+  "hora": "R$ 148/h",
+  "deslocamento": "R$ 430",
+  "pacotes": [
+   "R$ 1.180",
+   "R$ 1.290",
+   "R$ 1.400"
+  ],
+  "pagamento": [
+   "R$ 1.226",
+   "R$ 613 + R$ 613",
+   "3x R$ 462,67",
+   "R$ 694 + R$ 694"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 1.290\nPix à vista: R$ 1.226\nOu em até 3x de R$ 462,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 613 no Pix ou R$ 694 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"viagem\":true,\"vTransp\":200,\"vAlim\":80,\"vHosp\":150}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 430",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"margem\":0}",
+  "preco": "R$ 620",
+  "recebe": "R$ 285",
+  "custos": "R$ 335",
+  "hora": "R$ 81/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 530",
+   "R$ 620",
+   "R$ 710"
+  ],
+  "pagamento": [
+   "R$ 589",
+   "R$ 295 + R$ 294",
+   "3x R$ 222,33",
+   "R$ 334 + R$ 333"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 620\nPix à vista: R$ 589\nOu em até 3x de R$ 222,33 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 295 no Pix ou R$ 334 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"margem\":0}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"margem\":80}",
+  "preco": "R$ 1.110",
+  "recebe": "R$ 726",
+  "custos": "R$ 384",
+  "hora": "R$ 207/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 950",
+   "R$ 1.110",
+   "R$ 1.270"
+  ],
+  "pagamento": [
+   "R$ 1.055",
+   "R$ 528 + R$ 527",
+   "3x R$ 398",
+   "R$ 597 + R$ 597"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 1.110\nPix à vista: R$ 1.055\nOu em até 3x de R$ 398 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 528 no Pix ou R$ 597 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"margem\":80}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"semestre\":\"s2\"}",
+  "preco": "R$ 870",
+  "recebe": "R$ 510",
+  "custos": "R$ 360",
+  "hora": "R$ 146/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 730",
+   "R$ 870",
+   "R$ 1.010"
+  ],
+  "pagamento": [
+   "R$ 827",
+   "R$ 414 + R$ 413",
+   "3x R$ 312",
+   "R$ 468 + R$ 468"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 870\nPix à vista: R$ 827\nOu em até 3x de R$ 312 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 414 no Pix ou R$ 468 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"semestre\":\"s2\"}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"arredondar\":\"50\"}",
+  "preco": "R$ 800",
+  "recebe": "R$ 447",
+  "custos": "R$ 353",
+  "hora": "R$ 128/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 700",
+   "R$ 800",
+   "R$ 900"
+  ],
+  "pagamento": [
+   "R$ 760",
+   "R$ 380 + R$ 380",
+   "3x R$ 287",
+   "R$ 431 + R$ 430"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 800\nPix à vista: R$ 760\nOu em até 3x de R$ 287 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 380 no Pix ou R$ 431 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"arredondar\":\"50\"}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"arredondar\":\"final7\"}",
+  "preco": "R$ 777",
+  "recebe": "R$ 426",
+  "custos": "R$ 351",
+  "hora": "R$ 122/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 657",
+   "R$ 777",
+   "R$ 887"
+  ],
+  "pagamento": [
+   "R$ 738",
+   "R$ 369 + R$ 369",
+   "3x R$ 278,67",
+   "R$ 418 + R$ 418"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 777\nPix à vista: R$ 738\nOu em até 3x de R$ 278,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 369 no Pix ou R$ 418 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"arredondar\":\"final7\"}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"imposto\":0}",
+  "preco": "R$ 700",
+  "recebe": "R$ 427",
+  "custos": "R$ 273",
+  "hora": "R$ 122/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 600",
+   "R$ 700",
+   "R$ 800"
+  ],
+  "pagamento": [
+   "R$ 665",
+   "R$ 333 + R$ 332",
+   "3x R$ 251",
+   "R$ 377 + R$ 376"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 700\nPix à vista: R$ 665\nOu em até 3x de R$ 251 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 333 no Pix ou R$ 377 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"imposto\":0}",
+  "preco": "R$ 770",
+  "recebe": "R$ 436",
+  "custos": "R$ 264",
+  "hora": "R$ 109/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"pix\":0}",
+  "preco": "R$ 770",
+  "recebe": "R$ 420",
+  "custos": "R$ 350",
+  "hora": "R$ 120/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 770",
+   "R$ 385 + R$ 385",
+   "3x R$ 276,33",
+   "R$ 415 + R$ 414"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 770\nOu em até 3x de R$ 276,33 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 385 no Pix ou R$ 415 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"pix\":0}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"parcelas\":1}",
+  "preco": "R$ 770",
+  "recebe": "R$ 420",
+  "custos": "R$ 350",
+  "hora": "R$ 120/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 732",
+   "R$ 366 + R$ 366",
+   "R$ 804",
+   "R$ 402 + R$ 402"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 770\nPix à vista: R$ 732\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 366 no Pix.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"parcelas\":1}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "R$ 770",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"parcelas\":12}",
+  "preco": "R$ 770",
+  "recebe": "R$ 420",
+  "custos": "R$ 350",
+  "hora": "R$ 120/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 732",
+   "R$ 366 + R$ 366",
+   "12x R$ 77",
+   "R$ 462 + R$ 462"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 770\nPix à vista: R$ 732\nOu em até 12x de R$ 77 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 366 no Pix ou R$ 462 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"parcelas\":12}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "12x R$ 70",
+   "R$ 420 + R$ 420"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\nOu em 12x de R$ 70 (total R$ 840)\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 420 no cartão em 12x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"sinal\":0}",
+  "preco": "R$ 770",
+  "recebe": "R$ 420",
+  "custos": "R$ 350",
+  "hora": "R$ 120/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 732",
+   "R$ 0 + R$ 732",
+   "3x R$ 276,33",
+   "R$ 0 + R$ 829"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 770\nPix à vista: R$ 732\nOu em até 3x de R$ 276,33 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"sinal\":0}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 0 + R$ 700",
+   "3x R$ 256,67",
+   "R$ 0 + R$ 770"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"ajustes\":{\"captacao\":4,\"edFoto\":0.5}}",
+  "preco": "R$ 1.000",
+  "recebe": "R$ 627",
+  "custos": "R$ 373",
+  "hora": "R$ 114/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 1.000",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 950",
+   "R$ 475 + R$ 475",
+   "3x R$ 358,67",
+   "R$ 538 + R$ 538"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 4h de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 1.000\nPix à vista: R$ 950\nOu em até 3x de R$ 358,67 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 475 no Pix ou R$ 538 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"ajustes\":{\"captacao\":4,\"edFoto\":0.5}}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "horas: {\"estado\":\"SP\",\"porte\":\"pequeno\"}",
+  "preco": "R$ 770",
+  "recebe": "R$ 420",
+  "custos": "R$ 350",
+  "hora": "R$ 120/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 660",
+   "R$ 770",
+   "R$ 880"
+  ],
+  "pagamento": [
+   "R$ 732",
+   "R$ 366 + R$ 366",
+   "3x R$ 276,33",
+   "R$ 415 + R$ 414"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 1h30 de ensaio\n- 20 fotos editadas\n\nInvestimento: R$ 770\nPix à vista: R$ 732\nOu em até 3x de R$ 276,33 no cartão\n\nFoto extra: R$ 20 cada (a partir de 10 fotos: R$ 15 cada).\n\nPara reservar a data, o sinal é de 50%: R$ 366 no Pix ou R$ 415 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: {\"estado\":\"SP\",\"porte\":\"pequeno\"}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "3x R$ 256,67",
+   "R$ 385 + R$ 385"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 385 no cartão.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 1, adicionais {}",
+  "preco": "R$ 550",
+  "recebe": "R$ 186",
+  "custos": "R$ 314",
+  "hora": "R$ 47/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 500",
+   "R$ 250 + R$ 250",
+   "6x R$ 92,33",
+   "R$ 277 + R$ 277"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Pocket\n- 10 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 500\nCartão: R$ 550 em até 3x de R$ 183,33\nOu em 6x de R$ 92,33 (total R$ 554)\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 250 no Pix ou R$ 277 no cartão em 6x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 1, adicionais {\"reels\":2,\"foto-extra\":3}",
+  "preco": "R$ 1.044",
+  "recebe": "R$ 587",
+  "custos": "R$ 358",
+  "hora": "R$ 65/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 945",
+   "R$ 473 + R$ 472",
+   "6x R$ 174,50",
+   "R$ 524 + R$ 523"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia e vídeo para gestante:\n\nPacote Pocket\n- 10 fotos editadas, 1h30 de ensaio, 2 looks\n- Adicional: 2 × Reels\n- Adicional: 3 fotos extras\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 945\nCartão: R$ 1.044 em até 3x de R$ 348\nOu em 6x de R$ 174,50 (total R$ 1.047)\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 473 no Pix ou R$ 524 no cartão em 6x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 1, adicionais {\"album-digital\":1}",
+  "preco": "R$ 715",
+  "recebe": "R$ 321",
+  "custos": "R$ 329",
+  "hora": "R$ 64/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 650",
+   "R$ 325 + R$ 325",
+   "6x R$ 120",
+   "R$ 360 + R$ 360"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Pocket\n- 10 fotos editadas, 1h30 de ensaio, 2 looks\n- Adicional: Álbum digital\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 650\nCartão: R$ 715 em até 3x de R$ 238,33\nOu em 6x de R$ 120 (total R$ 720)\n\nÁlbum digital em até 7 dias depois que você escolher as fotos.\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 325 no Pix ou R$ 360 no cartão em 6x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 2, adicionais {}",
+  "preco": "R$ 770",
+  "recebe": "R$ 366",
+  "custos": "R$ 334",
+  "hora": "R$ 92/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 700",
+   "R$ 350 + R$ 350",
+   "6x R$ 129,17",
+   "R$ 388 + R$ 387"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 700\nCartão: R$ 770 em até 3x de R$ 256,67\nOu em 6x de R$ 129,17 (total R$ 775)\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 350 no Pix ou R$ 388 no cartão em 6x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 2, adicionais {\"reels\":2,\"foto-extra\":3}",
+  "preco": "R$ 1.264",
+  "recebe": "R$ 767",
+  "custos": "R$ 378",
+  "hora": "R$ 85/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 1.145",
+   "R$ 573 + R$ 572",
+   "6x R$ 211,33",
+   "R$ 634 + R$ 634"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia e vídeo para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Adicional: 2 × Reels\n- Adicional: 3 fotos extras\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 1.145\nCartão: R$ 1.264 em até 3x de R$ 421,33\nOu em 6x de R$ 211,33 (total R$ 1.268)\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 573 no Pix ou R$ 634 no cartão em 6x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 2, adicionais {\"album-digital\":1}",
+  "preco": "R$ 935",
+  "recebe": "R$ 501",
+  "custos": "R$ 349",
+  "hora": "R$ 100/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 850",
+   "R$ 425 + R$ 425",
+   "6x R$ 156,83",
+   "R$ 471 + R$ 470"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia para gestante:\n\nPacote Clássico\n- 20 fotos editadas, 1h30 de ensaio, 2 looks\n- Adicional: Álbum digital\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 850\nCartão: R$ 935 em até 3x de R$ 311,67\nOu em 6x de R$ 156,83 (total R$ 941)\n\nÁlbum digital em até 7 dias depois que você escolher as fotos.\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 425 no Pix ou R$ 471 no cartão em 6x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 3, adicionais {}",
+  "preco": "R$ 1.090",
+  "recebe": "R$ 627",
+  "custos": "R$ 363",
+  "hora": "R$ 157/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 990",
+   "R$ 495 + R$ 495",
+   "6x R$ 182,67",
+   "R$ 548 + R$ 548"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia e vídeo para gestante:\n\nPacote Completo\n- 40 fotos editadas, 1h30 de ensaio, 2 looks\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 990\nCartão: R$ 1.090 em até 3x de R$ 363,33\nOu em 6x de R$ 182,67 (total R$ 1.096)\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 495 no Pix ou R$ 548 no cartão em 6x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 3, adicionais {\"reels\":2,\"foto-extra\":3}",
+  "preco": "R$ 1.584",
+  "recebe": "R$ 1.028",
+  "custos": "R$ 407",
+  "hora": "R$ 114/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 1.435",
+   "R$ 718 + R$ 717",
+   "6x R$ 264,83",
+   "R$ 795 + R$ 794"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia e vídeo para gestante:\n\nPacote Completo\n- 40 fotos editadas, 1h30 de ensaio, 2 looks\n- Adicional: 2 × Reels\n- Adicional: 3 fotos extras\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 1.435\nCartão: R$ 1.584 em até 3x de R$ 528\nOu em 6x de R$ 264,83 (total R$ 1.589)\n\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 718 no Pix ou R$ 795 no cartão em 6x.\nOrçamento válido por 7 dias."
+ },
+ {
+  "nome": "tabela: pacote 3, adicionais {\"album-digital\":1}",
+  "preco": "R$ 1.255",
+  "recebe": "R$ 762",
+  "custos": "R$ 378",
+  "hora": "R$ 152/h",
+  "deslocamento": "R$ 59",
+  "pacotes": [
+   "R$ 550Pix R$ 500",
+   "R$ 770Pix R$ 700",
+   "R$ 1.090Pix R$ 990"
+  ],
+  "pagamento": [
+   "R$ 1.140",
+   "R$ 570 + R$ 570",
+   "6x R$ 210,50",
+   "R$ 632 + R$ 631"
+  ],
+  "mensagem": "Olá! Tudo bem?\nSegue o orçamento de fotografia e vídeo para gestante:\n\nPacote Completo\n- 40 fotos editadas, 1h30 de ensaio, 2 looks\n- Adicional: Álbum digital\n- Entrega: galeria online\n\nPix ou dinheiro: R$ 1.140\nCartão: R$ 1.255 em até 3x de R$ 418,33\nOu em 6x de R$ 210,50 (total R$ 1.263)\n\nÁlbum digital em até 7 dias depois que você escolher as fotos.\nFoto extra: R$ 15 cada, no Pix.\n\nPara reservar a data, o sinal é de 50%: R$ 570 no Pix ou R$ 632 no cartão em 6x.\nOrçamento válido por 7 dias."
+ }
+]

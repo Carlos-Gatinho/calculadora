@@ -6,4 +6,25 @@ Site estático (HTML, CSS e JavaScript, sem build), instalável como app (PWA) e
 
 Para testar localmente: `python -m http.server 8080` nesta pasta e abrir http://localhost:8080.
 
-Versões no padrão [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`), com histórico em [CHANGELOG.md](CHANGELOG.md). Ao publicar, aumente `VERSAO` em `sw.js` e o `?v=` dos arquivos em `index.html` e `sw.js`, para os aparelhos baixarem a atualização, e crie a tag `vX.Y.Z`.
+## Verificação automática
+
+A cada pull request e a cada envio para a `main`, o GitHub confere:
+
+- **Cálculo:** 107 orçamentos com preço, custos, pagamento e mensagem já conferidos (`testes/esperado.json`).
+- **Uso:** serviços, ajustes, envio, dados salvos, larguras de tela e uso sem internet.
+- **Segurança:** backups estragados ou mal-intencionados, política de segurança da página e análise do código (CodeQL, também toda semana).
+- **Projeto:** mesma versão em todos os arquivos e nada pessoal no repositório.
+
+Todo mês, o Dependabot propõe a atualização das ferramentas de teste. O app em si não tem dependências.
+
+Para rodar no computador (Node 22 ou mais novo): `npm install`, `npx playwright install chromium` e `npm test`.
+
+Se você mudar um valor padrão ou a fórmula de propósito, rode `npm run test:gravar` e confira os preços novos no `git diff`.
+
+## Publicar uma versão
+
+1. `npm run versao X.Y.Z` troca o número em `sw.js` e `index.html`, para os aparelhos baixarem a atualização, e abre a entrada no [CHANGELOG.md](CHANGELOG.md).
+2. Escreva o que mudou no CHANGELOG e abra o pull request.
+3. Depois do merge na `main`, a tag `vX.Y.Z` é criada sozinha quando a verificação passa.
+
+Versões no padrão [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).

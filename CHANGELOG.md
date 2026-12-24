@@ -8,6 +8,10 @@ Versões no padrão [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORRE
 
 Até a 2.1.0 o app usava só um número (v7, v8, v9). As versões equivalentes estão indicadas abaixo.
 
+## 3.0.1 (24/12/2026)
+- Backup: um arquivo com dados estragados não derruba mais o app. O que não serve é trocado pelo padrão e, se o arquivo não puder ser usado, nada muda no aparelho. Antes, ele era gravado mesmo com a mensagem de erro.
+- Verificação automática a cada mudança: cálculo, uso, segurança, versão e dados pessoais.
+
 ## 3.0.0 (23/12/2026)
 - Nova tela Orçar: serviço, mídia, pacote e ajustes juntos, com o preço, o mercado e o que você recebe sempre no rodapé. As abas saíram.
 - Serviços em uma lista só, separada em Ensaios, Eventos e Negócios.

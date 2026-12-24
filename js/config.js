@@ -22,11 +22,16 @@ const Config = (() => {
   }
 
   // Listas são trocadas inteiras; objetos são mesclados campo a campo.
+  // Um valor de outro tipo no lugar de uma lista ou de um grupo é ignorado, e nomes internos do JavaScript também.
+  const RESERVADOS = ['__proto__', 'constructor', 'prototype'];
+  const ehGrupo = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
   function mescla(base, salvo) {
     Object.keys(salvo || {}).forEach((k) => {
+      if (RESERVADOS.includes(k)) return;
       const v = salvo[k];
+      if (Array.isArray(base[k]) !== Array.isArray(v) && base[k] && typeof base[k] === 'object') return;
       if (Array.isArray(v)) base[k] = v;
-      else if (v && typeof v === 'object' && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) mescla(base[k], v);
+      else if (ehGrupo(base[k])) { if (ehGrupo(v)) mescla(base[k], v); }
       else if (v !== undefined) base[k] = v;
     });
     return base;
@@ -66,7 +71,13 @@ const Config = (() => {
     return !!t && Array.isArray(t.servicos) && Array.isArray(t.extras) && t.extras.every(preco)
       && t.servicos.every((s) => s && typeof s.id === 'string' && Array.isArray(s.pacotes) && s.pacotes.every(preco));
   }
-  const objeto = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+  const objeto = (x) => (ehGrupo(x) ? x : {});
+  const numero = (v) => (typeof v === 'string' && v.trim() ? +v : v);
+  // Números de cada lista e o que vale quando o arquivo traz algo que não é número
+  const NUMEROS_LISTA = {
+    fixos: { mensal: 0 }, equipamentos: { valor: null, vidaMeses: 1 }, compras: { valor: null, meses: 1 }, atalhos: { km: 0 },
+  };
+  const parValido = (m) => Array.isArray(m) && m.length === 2 && m.every((v) => Number.isFinite(v) && v >= 0);
   const horasValidas = (l) => Array.isArray(l) && l.length > 0
     && l.every((p) => p && typeof p.nome === 'string' && Number.isFinite(p.captacao) && p.captacao > 0 && Number.isFinite(p.fotos) && p.fotos >= 0);
   // Conserta números inválidos que já estavam salvos ou vieram de um backup.
@@ -82,6 +93,21 @@ const Config = (() => {
       const v = lePath(c, k);
       if (v !== undefined && !aceita(k, v)) gravaPath(c, k, lePath(p, k) ?? null);
     });
+    Object.entries(NUMEROS_LISTA).forEach(([lista, campos]) => {
+      c[lista] = c[lista].filter(ehGrupo);
+      c[lista].forEach((x) => Object.entries(campos).forEach(([k, reserva]) => {
+        const v = numero(x[k]);
+        x[k] = Number.isFinite(v) && aceita(`${lista}.0.${k}`, v) ? v : reserva;
+      }));
+    });
+    SERVICOS.forEach((s) => { if (!parValido(c.mercado[s.id])) c.mercado[s.id] = p.mercado[s.id]; });
+    VIDEOS.forEach((v) => {
+      const x = c.videos[v.id];
+      if (!parValido(x.mercado)) x.mercado = p.videos[v.id].mercado;
+      if (!Number.isFinite(x.edicao) || x.edicao < 0) x.edicao = p.videos[v.id].edicao;
+    });
+    if (!['10', '50', 'final7'].includes(String(c.arredondar))) c.arredondar = p.arredondar;
+    if (c.horaDesign !== null && !Number.isFinite(c.horaDesign)) c.horaDesign = null;
     return c;
   }
 
@@ -199,9 +225,17 @@ const Config = (() => {
       // arquivo parcial (a tabela do ano) entra por cima do que já está no aparelho
       const parcial = dados.tipo === 'parcial';
       const tabela = cfg.tabela && clone(cfg.tabela);
-      cfg = conserta(mescla(parcial ? clone(cfg) : padrao(), atualiza(c)));
-      if (!cfg.tabela) cfg.tabela = tabela;   // backup de antes da tabela não a apaga
-      else if (parcial && tabela && c.tabela) devolveCriados(tabela, cfg.tabela);
+      const antes = cfg;
+      try {
+        cfg = conserta(mescla(parcial ? clone(cfg) : padrao(), atualiza(c)));
+        if (!cfg.tabela) cfg.tabela = tabela;   // backup de antes da tabela não a apaga
+        else if (parcial && tabela && c.tabela) devolveCriados(tabela, cfg.tabela);
+        avisa();   // redesenha a tela antes de gravar: se o arquivo não servir, nada muda
+      } catch (e) {
+        cfg = antes;
+        avisa();
+        throw new Error('O arquivo tem dados que a calculadora não entende. Nada foi mudado.');
+      }
       salva();
       return parcial;
     },

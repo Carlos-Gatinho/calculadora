@@ -1,16 +1,16 @@
 /* Funciona offline: guarda os arquivos do app e as fontes.
    Ao publicar uma versão nova, aumente VERSAO e o ?v= aqui e no index.html.
    Versão no padrão SemVer (MAIOR.MENOR.CORREÇÃO); ver CHANGELOG.md. */
-const VERSAO = 'calc-cg-3.0.0';
+const VERSAO = 'calc-cg-3.0.1';
 const ARQUIVOS = [
   './',
   './index.html',
-  './css/style.css?v=3.0.0',
-  './js/dados.js?v=3.0.0',
-  './js/anima.js?v=3.0.0',
-  './js/config.js?v=3.0.0',
-  './js/pacotes.js?v=3.0.0',
-  './js/app.js?v=3.0.0',
+  './css/style.css?v=3.0.1',
+  './js/dados.js?v=3.0.1',
+  './js/anima.js?v=3.0.1',
+  './js/config.js?v=3.0.1',
+  './js/pacotes.js?v=3.0.1',
+  './js/app.js?v=3.0.1',
   './manifest.webmanifest',
   './assets/logo-icone.png',
   './assets/logo-texto.png',
