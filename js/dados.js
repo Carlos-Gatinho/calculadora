@@ -74,29 +74,31 @@ const KM_PADRAO = 10;
    mercado: faixa de foto em Belém (capital do Pará), R$.
    tabela: id do serviço na tabela de pacotes, quando é diferente do daqui.
    curto: nome para espaços pequenos. cliente: como o serviço aparece no texto do WhatsApp.
-   desc: frase curta que aparece abaixo dos chips quando o serviço está escolhido. */
+   grupo: onde aparece na lista de serviços (GRUPOS).
+   desc: frase curta que aparece na lista quando o serviço está escolhido. */
+const GRUPOS = [['ensaios', 'Ensaios'], ['eventos', 'Eventos'], ['negocios', 'Negócios']];
 const SERVICOS = [
-  { id: 'gestante', nome: 'Gestante', tipo: 'ensaio', mercado: [350, 1100],
+  { id: 'gestante', grupo: 'ensaios', nome: 'Gestante', tipo: 'ensaio', mercado: [350, 1100],
     desc: 'Ensaio da gravidez, sozinha, em casal ou com os filhos. Direção leve e afetiva.' },
-  { id: 'newborn', nome: 'Newborn', tipo: 'ensaio', mercado: [450, 1500], captacao: [2, 2.5, 3], minPorFoto: 4,
+  { id: 'newborn', grupo: 'ensaios', nome: 'Newborn', tipo: 'ensaio', mercado: [450, 1500], captacao: [2, 2.5, 3], minPorFoto: 4,
     desc: 'Bebê nos primeiros dias de vida. Sessão sem pressa e edição mais cuidadosa.' },
-  { id: 'prewedding', nome: 'Pre wedding', tipo: 'ensaio', mercado: [400, 1700],
+  { id: 'prewedding', grupo: 'ensaios', nome: 'Pre wedding', tipo: 'ensaio', mercado: [400, 1700],
     desc: 'Ensaio do casal antes do casamento, em um lugar que combine com a história dos dois.' },
-  { id: 'book', nome: 'Moda / Book', tipo: 'ensaio', mercado: [300, 1100],
+  { id: 'book', grupo: 'ensaios', nome: 'Moda / Book', tipo: 'ensaio', mercado: [300, 1100],
     desc: 'Ensaio para portfólio de modelo ou artista. Exige mais domínio de iluminação e direção de poses.' },
-  { id: 'formatura', nome: 'Formatura: ensaio de beca', curto: 'Ensaio de beca', cliente: 'ensaio de beca', tabela: 'formatura-ensaio', tipo: 'ensaio', mercado: [350, 1000],
+  { id: 'formatura', grupo: 'ensaios', nome: 'Formatura: ensaio de beca', curto: 'Ensaio de beca', cliente: 'ensaio de beca', tabela: 'formatura-ensaio', tipo: 'ensaio', mercado: [350, 1000],
     desc: 'Ensaio externo de formando, com beca e roupa casual. A cerimônia e a festa ficam em Colação e festa.' },
-  { id: 'colacao', nome: 'Formatura: colação e festa', curto: 'Colação e festa', cliente: 'colação e festa de formatura', tabela: 'formatura-cobertura', tipo: 'evento', mercado: [500, 1800], cobertura: [2, 3, 4],
+  { id: 'colacao', grupo: 'eventos', nome: 'Formatura: colação e festa', curto: 'Colação e festa', cliente: 'colação e festa de formatura', tabela: 'formatura-cobertura', tipo: 'evento', mercado: [500, 1800], cobertura: [2, 3, 4],
     desc: 'Cobertura da cerimônia e da festa para um formando e a família, sozinha ou junto com o ensaio de beca.' },
-  { id: 'eventos', nome: 'Eventos e aniversários', curto: 'Eventos', cliente: 'o seu evento', tipo: 'evento', mercado: [500, 1800], cobertura: [2, 3, 4],
+  { id: 'eventos', grupo: 'eventos', nome: 'Eventos e aniversários', curto: 'Eventos', cliente: 'o seu evento', tipo: 'evento', mercado: [500, 1800], cobertura: [2, 3, 4],
     desc: 'Aniversários, festas e comemorações. Cobertura dinâmica e espontânea.' },
-  { id: 'corporativo', nome: 'Corporativo', tipo: 'evento', mercado: [600, 2000], cobertura: [2, 3, 4],
+  { id: 'corporativo', grupo: 'eventos', nome: 'Corporativo', tipo: 'evento', mercado: [600, 2000], cobertura: [2, 3, 4],
     desc: 'Palestras, inaugurações e festas de empresa. Entrega mais rápida.' },
-  { id: 'civil', nome: 'Casamento civil', tipo: 'evento', mercado: [400, 1500], cobertura: [1, 2, 3],
+  { id: 'civil', grupo: 'eventos', nome: 'Casamento civil', tipo: 'evento', mercado: [400, 1500], cobertura: [1, 2, 3],
     desc: 'Cerimônia no cartório ou celebração pequena. Cobertura curta: assinatura, alianças e família.' },
-  { id: 'casamento', nome: 'Casamento tradicional', tipo: 'evento', mercado: [1500, 8500], cobertura: [4, 6, 8], edicaoPorHora: 1.5,
+  { id: 'casamento', grupo: 'eventos', nome: 'Casamento tradicional', tipo: 'evento', mercado: [1500, 8500], cobertura: [4, 6, 8], edicaoPorHora: 1.5,
     desc: 'Cobertura longa: preparativos, cerimônia e festa. Exige mais horas de captação e de edição.' },
-  { id: 'produto', nome: 'Consultório, gastronomia e comércio', curto: 'Comércio', cliente: 'o seu negócio', tabela: 'comercial', tipo: 'ensaio', mercado: [400, 2200], captacao: [1.5, 2, 3], minPorFoto: 5,
+  { id: 'produto', grupo: 'negocios', nome: 'Consultório, gastronomia e comércio', curto: 'Comércio', cliente: 'o seu negócio', tabela: 'comercial', tipo: 'ensaio', mercado: [400, 2200], captacao: [1.5, 2, 3], minPorFoto: 5,
     desc: 'Consultórios, restaurantes e lojas: espaço, equipe, pratos e produtos para site, cardápio, redes sociais e anúncios. Luz controlada e edição detalhada.' },
 ];
 
